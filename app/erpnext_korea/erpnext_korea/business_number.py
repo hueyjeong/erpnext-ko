@@ -9,6 +9,12 @@ def digits(value):
 	return re.sub(r"\D", "", value or "")
 
 
+def local_digits(phone):
+	"""+82 10-1234-5678을 01012345678로 바꿉니다."""
+	value = digits(phone)
+	return "0" + value[2:].lstrip("0") if value.startswith("82") and len(value) >= 11 else value
+
+
 def is_valid(value):
 	"""국세청 사업자등록번호의 검증번호를 확인합니다."""
 	n = [int(c) for c in digits(value)]

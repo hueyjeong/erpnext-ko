@@ -28,7 +28,7 @@ async function issue_cash_receipt(frm) {
 	const won = (value) => format_currency(value, "KRW");
 	const kinds = ["소득공제 (휴대폰)", "지출증빙 (휴대폰)", "지출증빙 (사업자등록번호)", "자진발급"];
 	const default_number = (kind) => (kind === kinds[2] ? p.tax_id : p.phone) || "";
-	const unpaid = p.outstanding > 0 ? `<p class="text-warning">아직 받지 않은 금액이 ${won(p.outstanding)} 있습니다.</p>` : "";
+	const unpaid = p.outstanding > 0 ? `<p class="text-danger">아직 받지 않은 금액이 ${won(p.outstanding)} 있습니다.</p>` : "";
 	const dialog = new frappe.ui.Dialog({
 		title: "현금영수증 발행",
 		fields: [
@@ -37,7 +37,7 @@ async function issue_cash_receipt(frm) {
 				fieldtype: "HTML",
 				options: `<p>${
 					p.test_mode ? "테스트 환경입니다. 국세청에는 신고되지 않습니다." : "<b>국세청에 실제로 신고되는 현금영수증을 발행합니다.</b>"
-				}</p>${unpaid}<p>공급가액 ${won(p.supply)}, 부가세 ${won(p.tax)}, 면세 ${won(p.exempt)}<br><b>합계 ${won(p.total)}</b></p>`,
+				}</p>${unpaid}<p>공급가액 ${won(p.supply)}, 부가세 ${won(p.tax)}, 면세 ${won(p.exempt)}<br><b>합계 ${won(p.total)}</b>${p.adjusted ? " (반품과 단가 조정을 반영한 금액)" : ""}</p>`,
 			},
 			{
 				fieldname: "kind",

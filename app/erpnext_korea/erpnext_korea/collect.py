@@ -68,7 +68,7 @@ def _bolta_settings(company=None):
 	filters = {"provider": "볼타"}
 	name = frappe.db.exists(SETTINGS, {**filters, "company": company}) if company else None
 	if not name:
-		frappe.throw("이 기능은 볼타를 사용합니다. 전자세금계산서 설정에서 기본 회사의 발행 서비스를 볼타로 등록하세요.")
+		frappe.throw("전자세금계산서 설정에서 회사의 볼타 API 키를 먼저 등록하세요.")
 	return frappe.get_doc(SETTINGS, name)
 
 

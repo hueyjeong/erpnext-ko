@@ -15,7 +15,7 @@ CONTENT = "#{고객명}님, 청구 금액은 #{금액}원입니다.\r\n감사합
 
 def template(code="TT_1", inspection="APR", content=CONTENT, **values):
 	return {
-		"templtCode": code, "templtName": "청구 안내", "templtContent": content, "status": "R", "inspStatus": inspection, "templtTitle": "",
+		"templtCode": code, "templtName": "청구 안내", "templtContent": content, "status": "R", "inspStatus": inspection, "templtTitle": "", "templtSubtitle": "",
 		"buttons": [{"ordering": "1", "name": "보기", "linkType": "WL", "linkTypeName": "웹링크", "linkMo": "https://a.kr/#{문서}", "linkPc": "", "linkIos": "", "linkAnd": ""}],
 		**values,
 	}
@@ -57,7 +57,7 @@ class TestAlimtalk(unittest.TestCase):
 			kwargs = enqueue.call_args.kwargs
 			with patch("requests.post", return_value=response, side_effect=error) as post:
 				for _ in range(2):  # 작업이 두 번 실행돼도 한 번만 보냅니다.
-					alimtalk.deliver(log.name, kwargs["title"], kwargs["buttons"])
+					alimtalk.deliver(log.name, kwargs["buttons"])
 			self.assertEqual(post.call_count, 1)
 			self.sent = post.call_args.kwargs["data"]
 		log.reload()
@@ -72,7 +72,7 @@ class TestAlimtalk(unittest.TestCase):
 
 		sending = reply(list=[{"msgid": "Q1", "phone": "01012345678", "rslt": "", "rslt_message": ""}])
 		done = reply(list=[{"msgid": "1", "phone": "01012345678", "rslt": "U", "rslt_message": "메시지가 템플릿과 일치하지않음", "smid": "5"}])
-		for response, status in ((sending, "발송 요청됨"), (done, "결과 수신")):
+		for response, status in ((sending, "발송 요청됨"), (done, "실패")):
 			with patch("requests.post", return_value=response):
 				alimtalk.refresh_results()
 			log.reload()
@@ -86,13 +86,51 @@ class TestAlimtalk(unittest.TestCase):
 		self.assertEqual(self.send(error=requests.Timeout()).status, "확인 필요")
 		self.assertFalse(frappe.db.exists("Error Log", {"error": ("like", "%secret-key%")}))
 
-	def test_empty_value_is_not_sent(self):
+	def test_empty_or_broken_value_is_not_sent(self):
+		for value in ("{{ doc.middle_name or '' }}", "{{ doc.middle_name }}", "{{ doc.no_such_field }}", "{{ customer_name }}"):
+			doc = frappe.get_doc(alimtalk.TEMPLATE, "TT_1")
+			doc.variables[0].value = value
+			doc.save()
+			log = self.send()
+			self.assertIsNone(self.sent, value)
+			self.assertIn("#{고객명}", log.result_message)
+
+	def test_text_is_sent_as_written(self):
 		doc = frappe.get_doc(alimtalk.TEMPLATE, "TT_1")
-		doc.variables[0].value = "{{ doc.middle_name or '' }}"
+		doc.variables[0].value = "<b>{{ '<주>한국 R&D' }}</b>"
 		doc.save()
-		log = self.send()
-		self.assertIsNone(self.sent)
-		self.assertIn("#{고객명}", log.result_message)
+		self.send(reply(info={"mid": 1}))
+		self.assertEqual(self.sent["message_1"], "<주>한국 R&D님, 청구 금액은 1,234,567원입니다.\r\n감사합니다.")
+
+	def test_highlighted_title(self):
+		self.sync(template(templtTitle="#{금액}번", templtSubtitle="신청이 완료되었습니다."))
+		log = self.send(reply(info={"mid": 1}))
+		self.assertEqual((self.sent["emtitle_1"], log.title), ("1,234,567번", "1,234,567번"))
+		self.assertTrue(self.sent["fmessage_1"].startswith("신청이 완료되었습니다.\n1,234,567번\nA&B상사님"))
+
+	def test_removed_variable_row_comes_back(self):
+		doc = frappe.get_doc(alimtalk.TEMPLATE, "TT_1")
+		doc.variables = doc.variables[1:]
+		doc.save()
+		self.assertEqual([v.variable for v in doc.variables], ["#{고객명}", "#{금액}", "#{문서}"])
+
+	def test_notification_can_be_disabled_after_rejection(self):
+		notification = self.notification().insert()
+		self.sync(template(inspection="REJ"))
+		notification.reload()
+		notification.enabled = 0
+		notification.save()
+
+	def test_one_failed_result_does_not_block_others(self):
+		logs = [self.send(reply(info={"mid": mid, "scnt": 1})) for mid in (901, 902)]
+		row = {"msgid": "1", "phone": "+82 10-1234-5678", "rslt": "0", "rslt_message": "전송완료"}
+
+		def post(url, data, **kwargs):
+			return reply(list=[row]) if str(data["mid"]) == "901" else reply(code=-1, message="x")
+
+		with patch("requests.post", post):
+			alimtalk.refresh_results()
+		self.assertEqual([frappe.db.get_value(alimtalk.LOG, log.name, "status") for log in logs], ["발송 성공", "발송 요청됨"])
 
 	def test_sync_keeps_values_and_marks_removed(self):
 		self.sync(template(content=CONTENT + "#{추가}"), template("TT_2", "REJ"))

@@ -41,7 +41,8 @@
    "label": "발행 서비스",
    "options": "팝빌\n볼타",
    "reqd": 1,
-   "in_list_view": 1
+   "hidden": 1,
+   "default": "볼타"
   },
   {
    "fieldname": "test_mode",
@@ -73,7 +74,8 @@
    "fieldname": "popbill_section",
    "fieldtype": "Section Break",
    "label": "팝빌 연동 정보",
-   "depends_on": "eval:doc.provider=='팝빌'"
+   "depends_on": "eval:doc.provider=='팝빌'",
+   "hidden": 1
   },
   {
    "fieldname": "popbill_link_id",
@@ -160,7 +162,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-23 22:30:00.000000",
+ "modified": "2026-12-24 02:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Tax Invoice Settings",

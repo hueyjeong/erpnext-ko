@@ -9,6 +9,7 @@
   "column_break_1",
   "status",
   "title",
+  "subtitle",
   "content_section",
   "content",
   "variables",
@@ -52,6 +53,13 @@
    "read_only": 1
   },
   {
+   "fieldname": "subtitle",
+   "fieldtype": "Data",
+   "label": "강조 보조문구",
+   "read_only": 1,
+   "depends_on": "subtitle"
+  },
+  {
    "fieldname": "content_section",
    "fieldtype": "Section Break",
    "label": "내용"
@@ -79,7 +87,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-23 23:30:00.000000",
+ "modified": "2026-12-24 02:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Alimtalk Template",

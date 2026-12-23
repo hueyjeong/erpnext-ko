@@ -90,12 +90,71 @@ class TestCashReceipt(unittest.TestCase):
 		mixed.append_taxes_from_master()
 		mixed.insert()
 		mixed.submit()
-		self.assertEqual(cash_receipt._amounts(mixed), {"supply": 10000, "tax": 1000, "exempt": 5000, "total": 16000})
+		self.assertEqual(cash_receipt._amounts(mixed), {"supply": 10000, "tax": 1000, "exempt": 5000, "total": 16000, "adjusted": False})
 		self.assertEqual(cash_receipt._recipient(cash_receipt.SELF, "010-1234-5678"), ({"type": "SELF"}, None))
 		self.assertEqual(cash_receipt._recipient(cash_receipt.PROOF_BUSINESS, "124-81-00998")[0]["value"], "1248100998")
 		for kind, number in ((cash_receipt.DEDUCTION, "02-123-4567"), (cash_receipt.PROOF_BUSINESS, "1234567890"), ("", "")):
 			with self.assertRaises(frappe.ValidationError):
 				cash_receipt._recipient(kind, number)
+
+	def test_accepted_request_is_never_reopened(self):
+		"""접수된 요청을 찾지 못해도(예: 다른 계정의 키로 교체) 실패로 바꾸지 않습니다."""
+		missing = response(400, code="INVALID_REQUEST", message="없는 요청")
+		doc = self.issue(self.with_address())
+		frappe.db.set_value(doc.doctype, doc.name, "modified", "2026-01-01", update_modified=False)
+		with self.assertRaisesRegex(frappe.ValidationError, "API 키를 확인"):
+			self.refresh(doc, missing)
+		self.refresh(doc, response(200, status="ISSUED", issuanceKey="KEY"))
+		with self.bolta(response(issuanceKey="CANCEL")):
+			cash_receipt.cancel(doc.name)
+		frappe.db.set_value(doc.doctype, doc.name, "modified", "2026-01-01", update_modified=False)
+		with self.assertRaisesRegex(frappe.ValidationError, "API 키를 확인"):
+			self.refresh(doc, missing)
+		doc.reload()
+		self.assertEqual(doc.status, "취소 중")
+
+	def test_cancelled_outside(self):
+		failed = response(200, status="CANCEL_FAILED", issuanceKey="C", failure={"code": "CANCELLATION_TARGET_NOT_FOUND", "message": "x"})
+		issued, gone = (response(200, status=s, issuanceKey="KEY") for s in ("ISSUED", "EXTERNALLY_CANCELED"))
+		for replies, status in (((failed, gone), "취소 완료"), ((failed, issued), "발행 완료")):
+			doc = self.issue(self.with_address())
+			self.refresh(doc, issued)
+			with self.bolta(response(issuanceKey="C")):
+				cash_receipt.cancel(doc.name)
+			self.assertEqual(self.refresh(doc, *replies), status)
+		self.assertEqual(self.refresh(doc, gone), "취소 완료")  # 발행 완료 상태에서도 다시 확인할 수 있습니다.
+
+	def test_long_names_returns_and_missing_template(self):
+		from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return
+
+		invoice = self.with_address([(10, 10000), (1, 5000)])
+		invoice.items[0].item_name = "사무용 복합기 정기 유지보수 서비스 이용료"
+		self.assertEqual((len(cash_receipt._item_name(invoice)), cash_receipt._item_name(invoice)[-5:]), (20, " 외 1건"))
+		back = make_sales_return(invoice.name)
+		back.items = back.items[:1]
+		back.items[0].qty = -4
+		back.insert()
+		back.submit()
+		self.issue(invoice)
+		self.assertEqual(self.request.kwargs["json"]["amount"], {"supplyAmount": 65000, "vatAmount": 6500, "taxFreeAmount": 0})
+
+		invoice.taxes, invoice.taxes_and_charges = [], None
+		with self.assertRaisesRegex(frappe.ValidationError, "세금 템플릿이 없습니다"):
+			cash_receipt._invoice_amounts(invoice)
+
+	def test_other_document_is_kept(self):
+		invoice = self.with_address()
+		frappe.db.set_value("Sales Invoice", invoice.name, "kr_tax_document", "신용카드")
+		with self.assertRaisesRegex(frappe.ValidationError, "신용카드"):
+			self.issue(invoice)
+
+	def test_broken_reply_and_phone_format(self):
+		frappe.form_dict.number = "010-1234-5678"
+		self.assertEqual(self.issue(self.with_address(), number="+82 10-1234-5678", reply=response(202)).status, "확인 필요")
+		self.assertNotIn("number", frappe.form_dict)
+		self.assertEqual(self.request.kwargs["json"]["recipient"]["value"], "01012345678")
+		company = frappe._dict(tax_id="1248100998", company_name="a", kr_ceo_name="b", phone_no="+82-2-1234-5678")
+		self.assertEqual(cash_receipt._issuer(company)["telephone"], "02-1234-5678")
 
 	def test_not_with_tax_invoice(self):
 		doc = self.with_address()

@@ -4,7 +4,7 @@ frappe.ui.form.on("Korea Cash Receipt", {
 			frappe
 				.call({ method: `erpnext_korea.cash_receipt.${method}`, args: { name: frm.doc.name }, type: "POST", freeze: true })
 				.then(() => frm.reload_doc());
-		if (["발행 요청", "확인 필요", "전송 중", "취소 중"].includes(frm.doc.status)) {
+		if (["발행 요청", "확인 필요", "전송 중", "취소 중", "발행 완료"].includes(frm.doc.status)) {
 			frm.add_custom_button("상태 확인", () => call("refresh"));
 		}
 		if (frm.doc.status === "발행 완료") {

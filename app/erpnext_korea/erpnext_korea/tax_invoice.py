@@ -112,6 +112,8 @@ def _tax_kind(row, tax, invoice):
 
 
 def item_taxes(invoice):
+	if not invoice.taxes and not invoice.taxes_and_charges:
+		frappe.throw("세금 템플릿이 없습니다. 과세, 영세율, 면세 중 맞는 템플릿을 고른 청구서만 발행할 수 있습니다.")
 	for row in invoice.taxes:
 		if frappe.get_cached_value("Account", row.account_head, "account_type") != "Tax":
 			frappe.throw(f"세금 표에 부가세가 아닌 항목이 있습니다: {row.description}. 품목으로 옮긴 뒤 발행하세요.")
@@ -160,8 +162,6 @@ def build(invoice, settings, reason=None, for_update=False):
 		frappe.throw("국세청에 전송된 당초 세금계산서를 찾을 수 없습니다. ERPNext 밖에서 발행했다면 그곳에서 수정세금계산서를 발행하세요.")
 	if invoice.currency != "KRW":
 		frappe.throw("원화 청구서만 발행할 수 있습니다.")
-	if not invoice.taxes and not invoice.taxes_and_charges:
-		frappe.throw("세금 템플릿이 없습니다. 과세, 영세율, 면세 중 맞는 템플릿을 고른 청구서만 발행할 수 있습니다.")
 	taxes = item_taxes(invoice)
 	items = [
 		{

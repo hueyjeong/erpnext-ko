@@ -6,7 +6,7 @@ import frappe
 from frappe.utils import cint, flt
 
 from erpnext_korea import tax_invoice
-from erpnext_korea.business_number import digits, is_valid
+from erpnext_korea.business_number import digits, is_valid, local_digits
 from erpnext_korea.collect import BoltaError, _bolta_settings, _call
 
 DOCTYPE = "Korea Cash Receipt"
@@ -14,6 +14,7 @@ PENDING = ("발행 요청", "확인 필요", "전송 중")
 CLOSED = ("발행 실패", "취소 완료")
 SELF, DEDUCTION, PROOF_PHONE, PROOF_BUSINESS = "자진발급", "소득공제 (휴대폰)", "지출증빙 (휴대폰)", "지출증빙 (사업자등록번호)"
 LIMIT = 999_999_999
+ITEM_NAME_LENGTH = 20
 
 
 
@@ -46,7 +47,7 @@ def get_state(sales_invoice: str):
 
 def _recipient(kind, number):
 	"""볼타에 보낼 수취인 정보와, 기록에 남길 가린 번호입니다."""
-	value = digits(number)
+	value = local_digits(number)
 	if kind == SELF:
 		return {"type": "SELF"}, None
 	if kind == PROOF_BUSINESS:
@@ -62,8 +63,19 @@ def _recipient(kind, number):
 
 
 def _amounts(invoice):
+	"""이 청구서에 연결된 반품과 단가 조정을 반영한 금액입니다."""
 	if invoice.docstatus != 1 or invoice.is_return or invoice.is_debit_note:
 		frappe.throw("확정한 매출 청구서만 발행할 수 있습니다.")
+	adjustments = frappe.get_all("Sales Invoice", {"return_against": invoice.name, "docstatus": 1}, pluck="name")
+	parts = [_invoice_amounts(doc) for doc in (invoice, *(frappe.get_doc("Sales Invoice", name) for name in adjustments))]
+	amounts = {key: sum(part[key] for part in parts) for key in ("supply", "tax", "exempt")}
+	total = sum(amounts.values())
+	if not 0 < total <= LIMIT or min(amounts.values()) < 0:
+		frappe.throw(f"발행할 수 없는 금액입니다: {total:,}원. 청구서와 반품 금액을 확인하세요.")
+	return {**amounts, "total": total, "adjusted": bool(adjustments)}
+
+
+def _invoice_amounts(invoice):
 	if invoice.currency != "KRW":
 		frappe.throw("원화 청구서만 발행할 수 있습니다.")
 	taxes = tax_invoice.item_taxes(invoice)
@@ -76,10 +88,14 @@ def _amounts(invoice):
 		"tax": whole(invoice.total_taxes_and_charges, "부가세"),
 		"exempt": whole(exempt, "면세금액"),
 	}
-	total = sum(amounts.values())
-	if total != whole(invoice.grand_total, "합계금액") or not 0 < total <= LIMIT:
-		frappe.throw("발행할 수 없는 금액입니다. 청구서 합계를 확인하세요.")
-	return {**amounts, "total": total}
+	if sum(amounts.values()) != whole(invoice.grand_total, "합계금액"):
+		frappe.throw(f"{invoice.name}의 품목 금액과 합계가 다릅니다. 청구서를 확인하세요.")
+	return amounts
+
+
+def _item_name(invoice):
+	name, suffix = invoice.items[0].item_name, f" 외 {len(invoice.items) - 1}건" if len(invoice.items) > 1 else ""
+	return name[: ITEM_NAME_LENGTH - len(suffix)] + suffix
 
 
 def _issuer(company):
@@ -87,7 +103,7 @@ def _issuer(company):
 		"businessRegistrationNumber": digits(company.tax_id),
 		"organizationName": (company.company_name or "")[:20],
 		"representativeName": (company.kr_ceo_name or "")[:10],
-		"telephone": company.phone_no,
+		"telephone": re.sub(r"^\+?82[-\s]*0?", "0", (company.phone_no or "").strip()),
 	}
 	for key, label in (("businessRegistrationNumber", "사업자등록번호"), ("representativeName", "대표자명"), ("telephone", "전화번호")):
 		if not issuer[key]:
@@ -111,6 +127,7 @@ def preview(sales_invoice: str):
 
 @frappe.whitelist(methods=["POST"])
 def issue(sales_invoice: str, test_mode: int, kind: str, number: str | None = None):
+	frappe.form_dict.pop("number", None)  # 오류가 나도 고객 번호가 오류 기록에 남지 않게 합니다.
 	invoice = frappe.get_doc("Sales Invoice", sales_invoice, for_update=True)
 	invoice.check_permission("submit")
 	settings = _bolta_settings(invoice.company)
@@ -121,15 +138,17 @@ def issue(sales_invoice: str, test_mode: int, kind: str, number: str | None = No
 	if existing := tax_invoice._blocks_issue(sales_invoice, settings.test_mode, for_update=True):
 		frappe.throw(f"전자세금계산서 {existing.name}을(를) 발행한 청구서에는 현금영수증을 발행할 수 없습니다.")
 
+	if invoice.kr_tax_document not in (None, "", "현금영수증"):
+		frappe.throw(f"증빙 종류가 '{invoice.kr_tax_document}'인 청구서입니다. 현금영수증을 발행하려면 증빙 종류를 먼저 비우세요.")
+
 	recipient, masked = _recipient(kind, number)
 	amounts = _amounts(invoice)
 	company = frappe.get_doc("Company", invoice.company)
 	address = frappe.utils.strip_html((invoice.company_address_display or "").replace("<br>", " "))
 	if not (address := " ".join(address.split())[:512]):
 		frappe.throw("청구서에 회사 주소가 없습니다. 회사 주소를 등록하고 청구서에 지정하세요.")
-	name = invoice.items[0].item_name
 	body = {
-		"itemName": f"{name[:80]} 외 {len(invoice.items) - 1}건" if len(invoice.items) > 1 else name[:100],
+		"itemName": _item_name(invoice),
 		"issuer": {**_issuer(company), "address": address},
 		"recipient": recipient,
 		"amount": {"supplyAmount": amounts["supply"], "vatAmount": amounts["tax"], "taxFreeAmount": amounts["exempt"]},
@@ -155,22 +174,25 @@ def issue(sales_invoice: str, test_mode: int, kind: str, number: str | None = No
 
 
 def _send(settings, path, reference, accepted, rejected, **kwargs):
+	cancelling = accepted == "취소 중"
 	try:
-		result = _call(settings, "POST", path, headers={"Bolta-Client-Reference-Id": reference}, **kwargs)
+		key = _call(settings, "POST", path, headers={"Bolta-Client-Reference-Id": reference}, **kwargs)["issuanceKey"]
 	except BoltaError as e:
 		if e.status and e.status < 500:  # 볼타가 접수를 거절한 것이 확실합니다.
 			return {"status": rejected, "message": str(e)}
-		return {"status": "취소 중" if accepted == "취소 중" else "확인 필요", "message": f"접수됐는지 확인하지 못했습니다. 10분 뒤 상태를 확인하세요. {e}"}
-	values = {"status": accepted, "message": ""}
-	if accepted == "전송 중":
-		values["external_key"] = result["issuanceKey"]
-	return values
+		reason = str(e)
+	except Exception as e:
+		reason = f"볼타의 응답을 이해하지 못했습니다. ({type(e).__name__})"
+	else:
+		return {"status": accepted, "message": "", "cancel_key" if cancelling else "external_key": key}
+	return {"status": accepted if cancelling else "확인 필요", "message": f"접수됐는지 확인하지 못했습니다. 10분 뒤 상태를 확인하세요. {reason}"}
 
 
 def _save(doc, values):
 	doc.db_set({k: v for k, v in values.items() if v is not None})
-	if not doc.is_test and doc.status in ("발행 완료", "취소 완료"):
-		document = "현금영수증" if doc.status == "발행 완료" else ""
+	current = frappe.db.get_value("Sales Invoice", doc.sales_invoice, "kr_tax_document") or ""
+	document = {"발행 완료": "현금영수증", "취소 완료": ""}.get(doc.status, current)
+	if not doc.is_test and current in ("", "현금영수증") and current != document:
 		frappe.db.set_value("Sales Invoice", doc.sales_invoice, "kr_tax_document", document, update_modified=False)
 	frappe.db.commit()
 	return {"name": doc.name, "status": doc.status, "message": doc.message}
@@ -186,12 +208,12 @@ def _get(name):
 
 @frappe.whitelist(methods=["POST"])
 def cancel(name: str):
-	"""볼타는 전액 취소만 지원합니다. 일부 반품이면 취소한 뒤 남은 금액으로 다시 발행합니다."""
+	"""볼타는 전액 취소만 지원합니다. 일부 반품이면 취소한 뒤 다시 발행합니다. 이때 반품 금액이 빠집니다."""
 	doc, settings = _get(name)
 	frappe.get_doc("Sales Invoice", doc.sales_invoice).check_permission("submit")
 	if doc.status != "발행 완료":
 		frappe.throw("발행이 끝난 현금영수증만 취소할 수 있습니다.")
-	doc.db_set({"status": "취소 중", "cancel_count": cint(doc.cancel_count) + 1})
+	doc.db_set({"status": "취소 중", "cancel_count": cint(doc.cancel_count) + 1, "cancel_key": None})
 	frappe.db.commit()
 	doc = frappe.get_doc(DOCTYPE, name, for_update=True)
 	reference = f"{doc.name}-C{doc.cancel_count}"
@@ -204,35 +226,54 @@ def refresh(name: str):
 	return _refresh(name)
 
 
+def _status(settings, reference):
+	return _call(settings, "GET", "/cashReceipts/status", params={"clientReferenceId": reference})
+
+
 def _refresh(name):
 	doc, settings = _get(name)
-	cancelling = doc.status == "취소 중"
-	if not cancelling and doc.status not in PENDING:
+	if doc.status in CLOSED:
 		return {"name": doc.name, "status": doc.status, "message": doc.message}
-	reference = f"{doc.name}-C{doc.cancel_count}" if cancelling else doc.name
+	cancelling = doc.status == "취소 중"
+	before = "발행 완료" if cancelling else "발행 실패"  # 접수되지 않았거나 실패했을 때의 상태
 	try:
-		result = _call(settings, "GET", "/cashReceipts/status", params={"clientReferenceId": reference})
+		result = _status(settings, f"{doc.name}-C{doc.cancel_count}" if cancelling else doc.name)
 	except BoltaError as e:
 		if e.code != "INVALID_REQUEST":
 			raise
+		if doc.cancel_key if cancelling else doc.external_key:
+			# 볼타가 접수한 요청입니다. 다른 계정의 키로 바꿨을 때도 이렇게 되므로 실패로 보지 않습니다.
+			frappe.throw("볼타에 접수된 요청이지만 지금 설정한 API 키로는 찾을 수 없습니다. API 키를 확인하세요.")
 		if frappe.utils.time_diff_in_seconds(frappe.utils.now(), doc.modified) < 600:
 			frappe.throw("아직 접수 여부를 판단할 수 없습니다. 10분 뒤 다시 확인하세요.")
-		status = "발행 완료" if cancelling else "발행 실패"
-		return _save(doc, {"status": status, "message": "볼타에 접수되지 않았습니다. 다시 요청할 수 있습니다."})
-	failure = result.get("failure") or {}
-	reason = f"{failure.get('message')} ({failure.get('code')})" if failure else None
-	status = result["status"]
+		return _save(doc, {"status": before, "message": "볼타에 접수되지 않았습니다. 다시 요청할 수 있습니다."})
+
+	status, failure = result["status"], result.get("failure") or {}
+	reason = f"{failure.get('message')} ({failure.get('code')})" if failure else result.get("message")
+	if cancelling and status in ("REQUEST_FAILURE", "CANCEL_FAILED"):
+		# 홈택스 등에서 먼저 취소했으면 원본 상태로 알 수 있습니다.
+		status = _status(settings, doc.name)["status"]
+		if status not in ("CANCELED", "EXTERNALLY_CANCELED"):
+			return _save(doc, {"status": before, "message": f"취소하지 못했습니다. {reason} 홈택스에서 먼저 취소했다면 잠시 뒤 상태를 확인하세요."})
 	if status in ("CANCELED", "EXTERNALLY_CANCELED"):
 		return _save(doc, {"status": "취소 완료", "message": ""})
 	if status == "ISSUED":
-		return _save(doc, {"status": "발행 완료", "approval_number": result.get("cashReceiptApprovalNumber"), "external_key": result["issuanceKey"], "message": ""})
-	if status in ("REQUEST_FAILURE", "ISSUE_FAILED", "CANCEL_FAILED"):
-		return _save(doc, {"status": "발행 완료" if cancelling else "발행 실패", "message": reason or result.get("message")})
-	return _save(doc, {"status": "취소 중" if cancelling else "전송 중", "external_key": None if cancelling else result["issuanceKey"]})
+		message = doc.message if doc.status == "발행 완료" else ""
+		return _save(doc, {"status": "발행 완료", "approval_number": result.get("cashReceiptApprovalNumber"), "external_key": result["issuanceKey"], "message": message})
+	if status in ("REQUEST_FAILURE", "ISSUE_FAILED"):
+		return _save(doc, {"status": before, "message": reason})
+	if cancelling:
+		return _save(doc, {"cancel_key": result["issuanceKey"]})
+	return _save(doc, {"status": "전송 중", "external_key": result["issuanceKey"]})
 
 
 def refresh_pending():
-	for name in frappe.get_all(DOCTYPE, {"status": ("in", (*PENDING, "취소 중"))}, pluck="name"):
+	for name, company, is_test in frappe.get_all(
+		DOCTYPE, {"status": ("in", (*PENDING, "취소 중"))}, ["name", "company", "is_test"], as_list=True
+	):
+		settings = tax_invoice._settings(company)
+		if not settings or settings.provider != "볼타" or cint(settings.test_mode) != cint(is_test):
+			continue
 		try:
 			_refresh(name)
 		except Exception:
