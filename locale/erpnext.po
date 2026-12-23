@@ -92,7 +92,7 @@ msgstr "\"SN-01::10\"은 \"SN-01\"부터 \"SN-10\"까지"
 
 #: erpnext/manufacturing/report/work_order_stock_report/work_order_stock_report.py:258
 msgid "# In Stock"
-msgstr "재고 보유 수"
+msgstr "재고 있는 품목 수"
 
 #: erpnext/manufacturing/report/work_order_stock_report/work_order_stock_report.py:251
 msgid "# Req'd Items"
@@ -144,7 +144,7 @@ msgstr "원가 배분 비율(%)"
 #: erpnext/stock/doctype/pick_list/pick_list.json:244
 #: erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json:197
 msgid "% Delivered"
-msgstr "% 납품됨"
+msgstr "납품 비율"
 
 #: erpnext/manufacturing/doctype/bom/bom.js:1297
 #, python-format
@@ -154,7 +154,7 @@ msgstr "완제품 수량 대비 비율(%)"
 #. Label of the per_installed (Percent) field in DocType 'Delivery Note'
 #: erpnext/stock/doctype/delivery_note/delivery_note.json:1095
 msgid "% Installed"
-msgstr "% 설치됨"
+msgstr "설치 비율"
 
 #: erpnext/stock/page/warehouse_capacity_summary/warehouse_capacity_summary.js:70
 #: erpnext/stock/page/warehouse_capacity_summary/warehouse_capacity_summary_header.html:16
@@ -169,7 +169,7 @@ msgstr "총 합계 대비 %"
 #. Label of the per_ordered (Percent) field in DocType 'Material Request'
 #: erpnext/stock/doctype/material_request/material_request.json:200
 msgid "% Ordered"
-msgstr "% 발주됨"
+msgstr "발주 비율"
 
 #. Label of the per_picked (Percent) field in DocType 'Sales Order'
 #: erpnext/selling/doctype/sales_order/sales_order.json:1497
@@ -197,7 +197,7 @@ msgstr "공정 손실률(%)"
 #. Order'
 #: erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json:218
 msgid "% Produced"
-msgstr "% 생산됨"
+msgstr "생산 비율"
 
 #. Label of the progress (Percent) field in DocType 'Task'
 #: erpnext/projects/doctype/task/task.json:207
@@ -208,13 +208,13 @@ msgstr "진행률(%)"
 #. 'Subcontracting Inward Order'
 #: erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json:281
 msgid "% Raw Material Received"
-msgstr "% 원자재 입고됨"
+msgstr "원자재 입고 비율"
 
 #. Label of the per_raw_material_returned (Percent) field in DocType
 #. 'Subcontracting Inward Order'
 #: erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json:271
 msgid "% Raw Material Returned"
-msgstr "% 원자재 반환됨"
+msgstr "원자재 반환 비율"
 
 #. Label of the per_received (Percent) field in DocType 'Purchase Order'
 #. Label of the per_received (Percent) field in DocType 'Material Request'
@@ -236,7 +236,7 @@ msgstr "입고 비율"
 #: erpnext/subcontracting/doctype/subcontracting_inward_order/subcontracting_inward_order.json:262
 #: erpnext/subcontracting/doctype/subcontracting_receipt/subcontracting_receipt.json:572
 msgid "% Returned"
-msgstr "% 반품됨"
+msgstr "반품 비율"
 
 #. Option for the 'Valuation Type' (Select) field in DocType 'BOM Secondary
 #. Item'
@@ -773,7 +773,7 @@ msgstr "{0}의 <b>시작 시간</b>은 <b>종료 시간</b>보다 늦을 수 없
 #: erpnext/accounts/doctype/pos_invoice/pos_invoice.py:481
 #, python-brace-format
 msgid "<b>Row #{0}:</b> Bundle {1} in warehouse {2} has insufficient packed items:<br><div style='margin-top: 15px;'><ul style='line-height: 0.8;'>{3}</ul></div>"
-msgstr "<b>행 #{0}:</b> 창고 {2}의 번들 {1}에 포장 품목이 부족합니다:<br><div style='margin-top: 15px;'><ul style='line-height: 0.8;'>{3}</ul></div>"
+msgstr "<b>행 #{0}:</b> 창고 {2}의 묶음 상품 {1}에 포장 품목이 부족합니다:<br><div style='margin-top: 15px;'><ul style='line-height: 0.8;'>{3}</ul></div>"
 
 #. Content of the 'Help Text' (HTML) field in DocType 'Process Statement Of
 #. Accounts'
@@ -806,9 +806,9 @@ msgstr "<br>\n"
 "<h4> 예시</h4>\n"
 "<!-- {% raw %} -->\n"
 "<ul>\n"
-"    <li><b>제목</b>:<br><br><pre><code>{{ customer.customer_name }} 거래명세서</code></pre><br></li>\n"
+"    <li><b>제목</b>:<br><br><pre><code>{{ customer.customer_name }} 거래처 계정 명세서</code></pre><br></li>\n"
 "    <li><b>본문</b>: <br><br>\n"
-"<pre><code>안녕하세요, {{ customer.customer_name }}님.<br>{{ doc.from_date }}부터 {{ doc.to_date }}까지의 거래명세서를 첨부합니다.</code> </pre></li>\n"
+"<pre><code>안녕하세요, {{ customer.customer_name }}님.<br>{{ doc.from_date }}부터 {{ doc.to_date }}까지의 거래처 계정 명세서를 첨부합니다.</code> </pre></li>\n"
 "</ul>\n"
 "<!-- {% endraw %} -->"
 
@@ -1496,7 +1496,7 @@ msgstr "본사나 자회사처럼 별도의 장부를 갖는 법인입니다."
 #. Description of a DocType
 #: erpnext/accounts/doctype/bank_transaction/bank_transaction.json:6
 msgid "A line from your bank statement, ready to be matched with a payment."
-msgstr "입출금 전표와 대조할 은행 거래내역서의 거래 한 건입니다."
+msgstr "입출금 전표와 대조할 은행 거래 내역서의 거래 한 건입니다."
 
 #: erpnext/public/js/setup_wizard.js:30
 msgid "A little about you"
@@ -2041,13 +2041,13 @@ msgstr "계정 잔액"
 #: erpnext/accounts/doctype/account_category/account_category.json:55
 #: erpnext/accounts/sidebar/accounts/accounts.json:594
 msgid "Account Category"
-msgstr "계정 카테고리"
+msgstr "계정 분류"
 
 #. Label of the account_category_name (Data) field in DocType 'Account
 #. Category'
 #: erpnext/accounts/doctype/account_category/account_category.json:21
 msgid "Account Category Name"
-msgstr "계정 카테고리 이름"
+msgstr "계정 분류 이름"
 
 #. Name of a DocType
 #: erpnext/accounts/doctype/account_closing_balance/account_closing_balance.json:156
@@ -2209,7 +2209,7 @@ msgstr "입금 계정"
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.py:80
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.py:253
 msgid "Account Pay Only"
-msgstr "계정 입금 전용"
+msgstr "계좌 입금 전용"
 
 #. Label of the account_subtype (Link) field in DocType 'Bank Account'
 #. Label of the account_subtype (Data) field in DocType 'Bank Account Subtype'
@@ -3560,7 +3560,7 @@ msgstr "행 {0}의 실제 금액 유형 세금은 품목 단가에 포함할 수
 
 #: erpnext/manufacturing/report/material_requirements_planning_report/material_requirements_planning_report.py:1075
 msgid "Ad-hoc Qty"
-msgstr "임시 수량"
+msgstr "계획 외 수량"
 
 #: erpnext/stock/doctype/price_list/price_list.js:7
 msgid "Add / Edit Prices"
@@ -3972,7 +3972,7 @@ msgstr "이동 중으로 처리"
 #: erpnext/stock/doctype/stock_entry_type/stock_entry_type.py:59
 #, python-brace-format
 msgid "Add to Transit cannot be enabled on the standard Stock Entry Type {0}. Create a separate Stock Entry Type for transit transfers."
-msgstr "표준 재고 전표 유형 {0}에는 이동 중 창고로 추가를 사용할 수 없습니다. 이동 중 재고용 재고 전표 유형을 따로 만드세요."
+msgstr "표준 재고 전표 유형 {0}에는 '이동 중으로 처리'를 사용할 수 없습니다. 이동 중 재고용 재고 전표 유형을 따로 만드세요."
 
 #: erpnext/accounts/doctype/repost_accounting_ledger/repost_accounting_ledger.py:178
 msgid "Add vouchers to generate preview."
@@ -5780,7 +5780,7 @@ msgstr "허용된 회사"
 
 #: erpnext/stock/doctype/company_restriction/company_restriction.py:220
 msgid "Allowed Companies is required when Restrict to Companies is checked"
-msgstr "'회사로 제한' 옵션을 선택하면 허용된 회사를 입력해야 합니다"
+msgstr "'특정 회사로 제한' 옵션을 선택하면 허용된 회사를 입력해야 합니다"
 
 #. Name of a DocType
 #: erpnext/accounts/doctype/allowed_dimension/allowed_dimension.json:32
@@ -10897,7 +10897,7 @@ msgstr "고장"
 #. Description of a DocType
 #: erpnext/accounts/doctype/bank_statement_import/bank_statement_import.json:5
 msgid "Bring in a bank statement to match its lines against your books."
-msgstr "은행 거래내역서를 가져와 각 거래를 장부와 대조합니다."
+msgstr "은행 거래 내역서를 가져와 각 거래를 장부와 대조합니다."
 
 #. Description of a DocType
 #: erpnext/accounts/doctype/chart_of_accounts_importer/chart_of_accounts_importer.json:5
@@ -11172,11 +11172,11 @@ msgstr "일괄 이체"
 #. 'Quotation'
 #: erpnext/selling/doctype/quotation/quotation.json:915
 msgid "Bundle Items"
-msgstr "번들 품목"
+msgstr "묶음 품목"
 
 #: erpnext/stock/report/product_bundle_balance/product_bundle_balance.py:109
 msgid "Bundle Qty"
-msgstr "번들 수량"
+msgstr "묶음 수량"
 
 #. Name of a UOM
 #: erpnext/setup/setup_wizard/data/uom_data.json
@@ -11662,7 +11662,7 @@ msgstr "{0}이(가) 승인할 수 있습니다"
 #: erpnext/manufacturing/doctype/work_order/work_order.py:4011
 #, python-brace-format
 msgid "Can not close Work Order. Since {0} Job Cards are in Work In Progress state."
-msgstr "작업지시서를 마감할 수 없습니다. 작업 카드 {0}개가 진행 중입니다."
+msgstr "작업지시서를 마감할 수 없습니다. 작업 카드 {0}이(가) 진행 중 상태입니다."
 
 #: erpnext/accounts/report/pos_register/pos_register.py:157
 msgid "Can not filter based on Cashier, if grouped by Cashier"
@@ -12039,7 +12039,7 @@ msgstr "계정 유형이 선택되어 있으므로 그룹으로 변환할 수 �
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.py:3126
 #, python-brace-format
 msgid "Cannot create Intercompany Sales Invoice. Purchase Invoice {0} already has Sales Invoice {1}."
-msgstr "관계사 간 매출 청구서를 생성할 수 없습니다. 매입 청구서 {0}에 이미 매출 청구서 {1}이(가) 있습니다."
+msgstr "회사 간 매출 청구서를 생성할 수 없습니다. 매입 청구서 {0}에 이미 매출 청구서 {1}이(가) 있습니다."
 
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.py:3350
 #, python-brace-format
@@ -12049,12 +12049,12 @@ msgstr "회사 간 {0}을(를) 생성할 수 없습니다. 원본 {1}의 모든 
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.py:3355
 #, python-brace-format
 msgid "Cannot create Intercompany {0}. All items in the source {1} have already been fully ordered. Please check the existing linked {2}s."
-msgstr "관계사 간 {0}을(를) 생성할 수 없습니다. 원본 {1}의 모든 품목이 이미 전량 주문되었습니다. 연결된 기존 {2}을(를) 확인하세요."
+msgstr "회사 간 {0}을(를) 생성할 수 없습니다. 원본 {1}의 모든 품목이 이미 전량 주문되었습니다. 연결된 기존 {2}을(를) 확인하세요."
 
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.py:3369
 #, python-brace-format
 msgid "Cannot create Intercompany {0}. {1} {2} was created from {0} {3}."
-msgstr "관계사 간 {0}을(를) 생성할 수 없습니다. {1} {2}은(는) {0} {3}에서 생성되었습니다."
+msgstr "회사 간 {0}을(를) 생성할 수 없습니다. {1} {2}은(는) {0} {3}에서 생성되었습니다."
 
 #: erpnext/manufacturing/doctype/production_plan/production_plan.py:1250
 #, python-brace-format
@@ -12446,7 +12446,7 @@ msgstr "{2}에서 {1}이(가) 사용 중지되어 있어 {0}을(를) 사용할 �
 #: erpnext/accounts/doctype/payment_entry/payment_entry.py:2173
 #, python-brace-format
 msgid "Cannot {0} from {1} without any negative outstanding invoice"
-msgstr "음수인 미결제 청구서가 없으면 {1}에서 {0}할 수 없습니다"
+msgstr "음수인 미결제 청구서가 없으면 결제를 처리할 수 없습니다. 결제 유형: {0}, 거래처 유형: {1}"
 
 #. Label of the canonical_uri (Data) field in DocType 'Code List'
 #. Label of the canonical_uri (Data) field in DocType 'Common Code'
@@ -12734,7 +12734,7 @@ msgstr "주의: 이로 인해 동결된 계정이 변경될 수 있습니다."
 #. Label of the cell_number (Data) field in DocType 'Driver'
 #: erpnext/setup/doctype/driver/driver.json:75
 msgid "Cellphone Number"
-msgstr "휴대폰 번호"
+msgstr "휴대전화 번호"
 
 #. Name of a UOM
 #: erpnext/setup/setup_wizard/data/uom_data.json
@@ -13878,7 +13878,7 @@ msgstr "회사 계정"
 
 #: erpnext/accounts/doctype/bank_account/bank_account.py:72
 msgid "Company Account is mandatory"
-msgstr "회사 계좌는 필수입니다"
+msgstr "회사 계정은 필수입니다"
 
 #. Label of the company_address (Link) field in DocType 'Dunning'
 #. Label of the company_address_display (Text Editor) field in DocType 'POS
@@ -14611,7 +14611,7 @@ msgstr "회계 차원 고려"
 #. Plan'
 #: erpnext/manufacturing/doctype/production_plan/production_plan.json:445
 msgid "Consider Minimum Order Qty"
-msgstr "최소 주문 수량 고려"
+msgstr "최소 발주 수량 고려"
 
 #. Label of the consider_process_loss (Check) field in DocType 'Production
 #. Plan'
@@ -14943,7 +14943,7 @@ msgstr "연락처 목록"
 #. Label of the contact_mobile (Data) field in DocType 'Opportunity'
 #: erpnext/crm/doctype/opportunity/opportunity.json:328
 msgid "Contact Mobile"
-msgstr "연락처 휴대폰"
+msgstr "연락처 휴대전화"
 
 #. Label of the contact_mobile (Small Text) field in DocType 'Purchase Order'
 #. Label of the contact_mobile (Small Text) field in DocType 'Subcontracting
@@ -14951,7 +14951,7 @@ msgstr "연락처 휴대폰"
 #: erpnext/buying/doctype/purchase_order/purchase_order.json:361
 #: erpnext/subcontracting/doctype/subcontracting_order/subcontracting_order.json:212
 msgid "Contact Mobile No"
-msgstr "연락처 휴대폰 번호"
+msgstr "연락처 휴대전화 번호"
 
 #. Label of the contact_display (Small Text) field in DocType 'Purchase Order'
 #. Label of the contact (Link) field in DocType 'Delivery Stop'
@@ -17752,7 +17752,7 @@ msgstr "고객 원장 요약"
 #. Order'
 #: erpnext/buying/doctype/purchase_order/purchase_order.json:315
 msgid "Customer Mobile No"
-msgstr "고객 휴대폰 번호"
+msgstr "고객 휴대전화 번호"
 
 #. Label of the customer_name (Data) field in DocType 'Dunning'
 #. Label of the customer_name (Data) field in DocType 'POS Invoice'
@@ -18885,7 +18885,7 @@ msgstr "기본 제조 차이 계정"
 #. Label of the default_material_request_type (Select) field in DocType 'Item'
 #: erpnext/stock/doctype/item/item.json:392
 msgid "Default Material Request Type"
-msgstr "기본 자재 요청 유형"
+msgstr "기본 자재 요청서 유형"
 
 #. Label of the default_operating_cost_account (Link) field in DocType
 #. 'Company'
@@ -20285,7 +20285,7 @@ msgstr "이 재고 실사는 기초 전표이므로 차액 계정은 자산/부�
 #: erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py:1290
 #, python-brace-format
 msgid "Difference Account {0} cannot be a Stock account"
-msgstr "차이 계정 {0}은(는) 재고 계정일 수 없습니다"
+msgstr "차액 계정 {0}은(는) 재고 계정일 수 없습니다"
 
 #. Label of the difference_amount (Currency) field in DocType 'Payment
 #. Reconciliation Allocation'
@@ -20959,7 +20959,7 @@ msgstr "발송 주소 템플릿"
 #: erpnext/stock/doctype/delivery_settings/delivery_settings.py:33
 #, python-brace-format
 msgid "Dispatch Attachment {0} must be a Print Format for Delivery Note"
-msgstr "출하 첨부 파일 {0}은(는) 납품서의 인쇄 양식이어야 합니다"
+msgstr "발송 알림 첨부 파일 {0}은(는) 납품서의 인쇄 양식이어야 합니다"
 
 #. Label of the section_break_9 (Section Break) field in DocType 'Delivery
 #. Stop'
@@ -21010,7 +21010,7 @@ msgstr "처분일"
 #: erpnext/assets/doctype/asset/depreciation.py:922
 #, python-brace-format
 msgid "Disposal date {0} cannot be before {1} date {2} of the asset."
-msgstr "처분일 {0}은(는) 자산의 {1} 일자 {2}보다 빠를 수 없습니다."
+msgstr "처분일 {0}은(는) 자산의 기준일 {2}({1})보다 빠를 수 없습니다."
 
 #. Name of a list layout for Asset
 #: erpnext/assets/doctype/asset/list_filter/asset_disposed.json:6
@@ -22154,7 +22154,7 @@ msgstr "사용자를 생성하려면 이메일 주소가 필요합니다."
 
 #: erpnext/stock/doctype/shipment/shipment.js:199
 msgid "Email or Phone/Mobile of the Contact are mandatory to continue."
-msgstr "계속하려면 연락처의 이메일 또는 전화번호/휴대폰 번호가 필요합니다."
+msgstr "계속하려면 연락처의 이메일 또는 전화번호/휴대전화 번호가 필요합니다."
 
 #: erpnext/selling/page/point_of_sale/pos_past_order_summary.js:327
 msgid "Email sent successfully."
@@ -22192,7 +22192,7 @@ msgstr "이메일이 대기열에 추가됨"
 #. Description of a DocType
 #: erpnext/accounts/doctype/process_statement_of_accounts/process_statement_of_accounts.json:6
 msgid "Emails customers their statements on a schedule."
-msgstr "정해진 일정에 따라 고객에게 거래명세서를 이메일로 보냅니다."
+msgstr "정해진 일정에 따라 고객에게 거래처 계정 명세서를 이메일로 보냅니다."
 
 #. Description of the 'Email users for progress updates' (Check) field in
 #. DocType 'Project'
@@ -22777,8 +22777,8 @@ msgid "Enabling this will do the following:\n"
 "Note: If this is enabled, updating the rate of the Product Bundle in the Items table will not change its price. It will get reset to the price based on its Child Items on saving the doc."
 msgstr "이 옵션을 활성화하면 다음 작업이 수행됩니다:\n"
 "<ul style=\"padding-left:16px\">\n"
-"<li>모든 포장/번들 품목 테이블의 단가 열을 편집할 수 있게 됩니다.</li>\n"
-"<li>품목 테이블의 모든 <a href=\"/desk/product-bundle\" rel=\"noopener noreferrer\">묶음 상품</a>의 가격을 포장/번들 품목 테이블에 지정된 하위 품목의 가격을 기준으로 계산합니다. </li>\n"
+"<li>모든 포장/묶음 품목 테이블의 단가 열을 편집할 수 있게 됩니다.</li>\n"
+"<li>품목 테이블의 모든 <a href=\"/desk/product-bundle\" rel=\"noopener noreferrer\">묶음 상품</a>의 가격을 포장/묶음 품목 테이블에 지정된 하위 품목의 가격을 기준으로 계산합니다. </li>\n"
 "</ul>\n"
 "참고: 이 옵션을 활성화하면 품목 테이블에서 묶음 상품의 단가를 업데이트해도 가격은 변경되지 않습니다. 문서를 저장하면 하위 품목을 기준으로 한 가격으로 재설정됩니다."
 
@@ -24177,7 +24177,7 @@ msgstr "패덤"
 #. Feedback'
 #: erpnext/quality_management/doctype/quality_feedback/quality_feedback.json:54
 msgid "Feedback By"
-msgstr "피드백 대상"
+msgstr "피드백 제공자"
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
@@ -24777,7 +24777,7 @@ msgstr "완제품 반품"
 
 #: erpnext/manufacturing/report/process_loss_report/process_loss_report.py:140
 msgid "Finished Goods Value"
-msgstr "완제품 가치"
+msgstr "완제품 금액"
 
 #. Label of the fg_warehouse (Link) field in DocType 'BOM Operation'
 #. Label of the warehouse (Link) field in DocType 'Production Plan Item'
@@ -25238,7 +25238,7 @@ msgstr "생산용"
 
 #: erpnext/manufacturing/doctype/work_order/work_order.js:1555
 msgid "For Qty"
-msgstr "대상 수량"
+msgstr "제조할 수량"
 
 #: erpnext/stock/doctype/stock_entry/stock_entry.py:1348
 msgid "For Quantity (Manufactured Qty) is mandatory"
@@ -25247,7 +25247,7 @@ msgstr "수량(제조 수량)은 필수입니다"
 #: erpnext/stock/doctype/stock_entry/stock_entry.py:1412
 #, python-brace-format
 msgid "For Quantity ({0}) cannot be more than {1}, the qty transferred to Work Order {2} that is not yet produced."
-msgstr "대상 수량({0})은 작업지시서 {2}(으)로 이동했으나 아직 생산하지 않은 수량 {1}을(를) 초과할 수 없습니다."
+msgstr "제조 수량({0})은 작업지시서 {2}(으)로 이동했으나 아직 생산하지 않은 수량 {1}을(를) 초과할 수 없습니다."
 
 #. Label of the material_request_planning (Section Break) field in DocType
 #. 'Production Plan'
@@ -26061,7 +26061,7 @@ msgstr "확정 후에는 이행 조건을 추가하거나 제거할 수 없습�
 
 #: erpnext/stock/doctype/shipment/shipment.js:305
 msgid "Full Name, Email or Phone/Mobile of the user are mandatory to continue."
-msgstr "계속하려면 사용자의 전체 이름, 이메일 또는 전화번호/휴대폰 번호가 필요합니다."
+msgstr "계속하려면 사용자의 전체 이름, 이메일 또는 전화번호/휴대전화 번호가 필요합니다."
 
 #. Option for the 'Reference Type' (Select) field in DocType 'Journal Entry
 #. Account'
@@ -27979,7 +27979,7 @@ msgstr "유휴"
 #. DocType 'Accounts Settings'
 #: erpnext/accounts/doctype/accounts_settings/accounts_settings.json:263
 msgid "If \"Months\" is selected, a fixed amount will be booked as deferred revenue or expense for each month irrespective of the number of days in a month. It will be prorated if deferred revenue or expense is not booked for an entire month"
-msgstr "\"월\"을 선택하면 월의 일수와 관계없이 매월 고정 금액을 이연수익 또는 이연비용으로 기장합니다. 한 달 전체에 대해 기장하지 않는 경우에는 일할 계산합니다"
+msgstr "\"개월\"을 선택하면 월의 일수와 관계없이 매월 고정 금액을 이연수익 또는 이연비용으로 기장합니다. 한 달 전체에 대해 기장하지 않는 경우에는 일할 계산합니다"
 
 #. Description of the 'Reconcile on Advance Payment Date' (Check) field in
 #. DocType 'Company'
@@ -28495,12 +28495,12 @@ msgstr "공정을 병렬로 실행하려면 해당 공정에 같은 순서 ID를
 #: erpnext/accounts/doctype/pricing_rule/utils.py:419
 #, python-brace-format
 msgid "If you {0} {1} quantities of the item {2}, the scheme {3} will be applied on the item."
-msgstr "품목 {2}을(를) 수량 {1}만큼 {0}하면 이 품목에 프로모션 {3}이(가) 적용됩니다."
+msgstr "품목 {2}의 {0} 수량이 {1}이(가) 되면 이 품목에 프로모션 {3}이(가) 적용됩니다."
 
 #: erpnext/accounts/doctype/pricing_rule/utils.py:423
 #, python-brace-format
 msgid "If you {0} {1} worth item {2}, the scheme {3} will be applied on the item."
-msgstr "품목 {2}을(를) {1}만큼 {0}하면 이 품목에 프로모션 {3}이(가) 적용됩니다."
+msgstr "품목 {2}의 {0} 금액이 {1}이(가) 되면 이 품목에 프로모션 {3}이(가) 적용됩니다."
 
 #: banking/src/components/features/BankReconciliation/BankBalance.tsx:140
 msgid "If your bank statement shows a different closing balance, it is because all transactions have not reconciled yet."
@@ -28535,7 +28535,7 @@ msgstr "계정 기말 잔액 무시"
 #: erpnext/public/js/stock_balance_report.js:130
 #: erpnext/stock/report/stock_balance/stock_balance.js:131
 msgid "Ignore Closing Balance"
-msgstr "기말 잔량 무시"
+msgstr "기말 잔액 무시"
 
 #. Label of the ignore_default_payment_terms_template (Check) field in DocType
 #. 'Purchase Invoice'
@@ -29854,7 +29854,7 @@ msgstr "회사 간 주문 참조"
 
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.js:186
 msgid "Inter Company Purchase Invoice"
-msgstr "관계사 간 매입 청구서"
+msgstr "회사 간 매입 청구서"
 
 #: erpnext/selling/doctype/sales_order/sales_order.js:1196
 msgid "Inter Company Purchase Order"
@@ -30888,13 +30888,13 @@ msgstr "입금·입고"
 #. Label of a Sidebar Item
 #: erpnext/manufacturing/sidebar/manufacturing/manufacturing.json:310
 msgid "Inward Order Summary"
-msgstr "외주 수주 요약"
+msgstr "외주 수탁 요약"
 
 #. Label of the is_account_payable (Check) field in DocType 'Cheque Print
 #. Template'
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.json:134
 msgid "Is Account Payable"
-msgstr "매입채무 계정 여부"
+msgstr "계좌 입금 전용 여부"
 
 #. Label of the is_additional_item (Check) field in DocType 'Work Order Item'
 #. Label of the is_additional_item (Check) field in DocType 'Subcontracting
@@ -32719,7 +32719,7 @@ msgstr "시행일 {1} 이후에 품목 {0}의 재고 거래가 있어 품목 표
 #: erpnext/stock/doctype/item_standard_cost/item_standard_cost.py:164
 #, python-brace-format
 msgid "Item Standard Cost {0} was created by Stock Reconciliation {1}. Cancel the Stock Reconciliation instead."
-msgstr "품목 표준원가 {0}은(는) 재고 실사 {1}에서 생성되었습니다. 재고 실사를 취소하세요."
+msgstr "품목 표준 원가 {0}은(는) 재고 실사 {1}에서 생성되었습니다. 재고 실사를 취소하세요."
 
 #. Label of the supplier_items (Table) field in DocType 'Item'
 #. Name of a DocType
@@ -33651,7 +33651,7 @@ msgstr "작업 카드 {0}은(는) 작업장 {1}의 작업 카드가 아닙니다
 #: erpnext/manufacturing/doctype/workstation/workstation.py:234
 #, python-brace-format
 msgid "Job Card {0} is not open"
-msgstr "작업 카드 {0}은(는) 진행 중 상태가 아닙니다"
+msgstr "작업 카드 {0}은(는) 임시 저장 상태가 아닙니다"
 
 #: erpnext/manufacturing/doctype/job_card/job_card.py:1834
 #, python-brace-format
@@ -35446,7 +35446,7 @@ msgstr "전공/선택 과목"
 #: erpnext/setup/doctype/vehicle/vehicle.json:53
 #: erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.js:251
 msgid "Make"
-msgstr "생성"
+msgstr "제조사"
 
 #: erpnext/stock/report/stock_valuation_comparison/stock_valuation_comparison.js:220
 msgid "Make Adjustment Entry"
@@ -35701,7 +35701,7 @@ msgstr "제조 수량(공정 손실 포함)"
 #: erpnext/manufacturing/doctype/work_order/work_order.py:1128
 #, python-brace-format
 msgid "Manufactured Qty ({0}) cannot be less than the Disassembled Qty ({1}) of Work Order {2}. Cancel the disassembly first."
-msgstr "생산 수량({0})은 작업지시서 {2}의 분해 수량({1})보다 적을 수 없습니다. 먼저 분해를 취소하세요."
+msgstr "제조 수량({0})은 작업지시서 {2}의 분해 수량({1})보다 적을 수 없습니다. 먼저 분해를 취소하세요."
 
 #. Option for the 'Complete Work Order Based On' (Select) field in DocType
 #. 'Manufacturing Settings'
@@ -35710,7 +35710,7 @@ msgstr "생산 수량({0})은 작업지시서 {2}의 분해 수량({1})보다 �
 #: erpnext/manufacturing/doctype/manufacturing_settings/manufacturing_settings.json:106
 #: erpnext/manufacturing/doctype/work_order/work_order.json:628
 msgid "Manufactured Qty + Process Loss Qty"
-msgstr "생산 수량 + 공정 손실 수량"
+msgstr "제조 수량 + 공정 손실 수량"
 
 #. Label of the manufacturer (Link) field in DocType 'Purchase Invoice Item'
 #. Label of the manufacturer (Link) field in DocType 'Purchase Order Item'
@@ -37095,13 +37095,13 @@ msgstr "최소 공급 단가"
 #. Label of the min_order_qty (Float) field in DocType 'Item'
 #: erpnext/stock/doctype/item/item.json:620
 msgid "Minimum Order Qty"
-msgstr "최소 주문 수량"
+msgstr "최소 발주 수량"
 
 #. Label of the min_order_qty (Float) field in DocType 'Material Request Plan
 #. Item'
 #: erpnext/manufacturing/doctype/material_request_plan_item/material_request_plan_item.json:110
 msgid "Minimum Order Quantity"
-msgstr "최소 주문 수량"
+msgstr "최소 발주 수량"
 
 #. Label of the minimum_payment_amount (Currency) field in DocType 'Payment
 #. Reconciliation'
@@ -43669,7 +43669,7 @@ msgstr "매입채무 연령 분석"
 #. Template'
 #: erpnext/accounts/doctype/cheque_print_template/cheque_print_template.json:186
 msgid "Payer Settings"
-msgstr "지급인 설정"
+msgstr "수취인 설정"
 
 #. Option for the 'Posting Date inheritance for exchange gain / loss' (Select)
 #. field in DocType 'Accounts Settings'
@@ -43851,7 +43851,7 @@ msgstr "결제 실패"
 #: erpnext/accounts/doctype/bank_transaction/bank_transaction.json:178
 #: erpnext/accounts/doctype/payment_entry/payment_entry.json:174
 msgid "Payment From / To"
-msgstr "결제 출처 / 대상"
+msgstr "입금처 / 지급처"
 
 #. Label of the payment_gateway (Link) field in DocType 'Payment Gateway
 #. Account'
@@ -44552,7 +44552,7 @@ msgstr "대기 수량"
 
 #: erpnext/manufacturing/doctype/job_card/job_card.py:2311
 msgid "Pending quantity cannot be greater than the for quantity."
-msgstr "대기 수량은 대상 수량보다 클 수 없습니다."
+msgstr "대기 수량은 제조할 수량보다 클 수 없습니다."
 
 #: erpnext/manufacturing/doctype/job_card/job_card.py:2305
 msgid "Pending quantity cannot be negative."
@@ -45045,7 +45045,7 @@ msgstr "픽업 날짜는 오늘 이전일 수 없습니다"
 
 #: erpnext/stock/doctype/shipment/shipment.py:126
 msgid "Pickup Date cannot be before today"
-msgstr "집하일은 오늘보다 빠를 수 없습니다"
+msgstr "픽업 날짜는 오늘보다 빠를 수 없습니다"
 
 #. Label of the pickup (Data) field in DocType 'Shipment'
 #: erpnext/stock/doctype/shipment/shipment.json:107
@@ -47349,7 +47349,7 @@ msgstr "이전 경력"
 #: erpnext/accounts/doctype/period_closing_voucher/period_closing_voucher.py:102
 #, python-brace-format
 msgid "Previous period is not closed. Close the period from {0} first."
-msgstr "이전 기간이 마감되지 않았습니다. 먼저 {0}에서 해당 기간을 마감하세요."
+msgstr "이전 기간이 마감되지 않았습니다. 먼저 {0}부터 시작하는 기간을 마감하세요."
 
 #. Option for the 'Price or Product Discount' (Select) field in DocType
 #. 'Pricing Rule'
@@ -51602,7 +51602,7 @@ msgstr "원자재명"
 
 #: erpnext/manufacturing/report/process_loss_report/process_loss_report.py:146
 msgid "Raw Material Value"
-msgstr "원자재 가치"
+msgstr "원자재 금액"
 
 #: erpnext/stock/report/landed_cost_report/landed_cost_report.js:36
 msgid "Raw Material Voucher No"
@@ -53022,7 +53022,7 @@ msgstr "이름 변경 도구"
 #: erpnext/utilities/doctype/rename_tool/rename_tool.py:87
 #, python-brace-format
 msgid "Rename Tool: {0} of {1} {2} rows could not be renamed"
-msgstr "이름 변경 도구: {1} {2}행 중 {0}행의 이름을 변경할 수 없습니다"
+msgstr "이름 변경 도구: {2} {1}행 중 {0}행의 이름을 변경할 수 없습니다"
 
 #: erpnext/utilities/doctype/rename_tool/rename_tool.js:27
 #, python-brace-format
@@ -55348,7 +55348,7 @@ msgstr "행 #{0}: 소비 자산 {1}은(는) 취소된 상태일 수 없습니다
 #: erpnext/assets/doctype/asset_capitalization/asset_capitalization.py:318
 #, python-brace-format
 msgid "Row #{0}: Consumed Asset {1} cannot be capitalized before its last depreciation entry dated {2}"
-msgstr "행 #{0}: 투입 자산 {1}은(는) 마지막 감가상각 전표일({2}) 이전 날짜로 자본화할 수 없습니다"
+msgstr "행 #{0}: 소비 자산 {1}은(는) 마지막 감가상각 전표일({2}) 이전 날짜로 자본화할 수 없습니다"
 
 #: erpnext/assets/doctype/asset_capitalization/asset_capitalization.py:277
 #, python-brace-format
@@ -55368,7 +55368,7 @@ msgstr "행 #{0}: 소비 자산 {1}은(는) 회사 {2}에 속하지 않습니다
 #: erpnext/assets/doctype/asset_capitalization/asset_capitalization.py:309
 #, python-brace-format
 msgid "Row #{0}: Consumed Asset {1} is added more than once"
-msgstr "행 #{0}: 투입 자산 {1}이(가) 두 번 이상 추가되었습니다"
+msgstr "행 #{0}: 소비 자산 {1}이(가) 두 번 이상 추가되었습니다"
 
 #: erpnext/stock/doctype/delivery_trip/delivery_trip.py:114
 #, python-brace-format
@@ -56100,7 +56100,7 @@ msgstr "행 #{0}: 매출 청구서 {1}의 {2} 값이 이 독촉장과 같아야 
 #: erpnext/assets/doctype/asset_depreciation_schedule/asset_depreciation_schedule.py:106
 #, python-brace-format
 msgid "Row #{0}: Schedule Date cannot be before the Available-for-use Date {1}"
-msgstr "행 #{0}: 예정일은 사용 개시 가능일 {1}보다 빠를 수 없습니다"
+msgstr "행 #{0}: 예정일은 사용 가능일 {1}보다 빠를 수 없습니다"
 
 #: erpnext/subcontracting/doctype/subcontracting_receipt/subcontracting_receipt.py:1373
 #, python-brace-format
@@ -56688,7 +56688,7 @@ msgstr "{1}의 행 {0}과(와) {3}의 행 {2}이(가) 같은 수량과 금액에
 #: erpnext/manufacturing/doctype/production_plan/work_order_quantities.py:52
 #, python-brace-format
 msgid "Row {0} in {1} {2}: Work Order quantity after process loss {3} exceeds the remaining allowed quantity {4}."
-msgstr "{1} {2}의 행 {0}: 공정 손실 {3}을(를) 반영한 작업지시서 수량이 남은 허용 수량 {4}을(를) 초과합니다."
+msgstr "{1} {2}의 행 {0}: 공정 손실을 반영한 작업지시서 수량 {3}이(가) 남은 허용 수량 {4}을(를) 초과합니다."
 
 #: erpnext/stock/doctype/stock_entry/stock_entry.py:7353
 #, python-brace-format
@@ -57262,7 +57262,7 @@ msgstr "행 {0}: 품목 {1}은(는) 피킹 목록 {2}에 대한 것이므로 '�
 #: erpnext/accounts/doctype/bank_clearance/bank_clearance.py:113
 #, python-brace-format
 msgid "Row {0}: Voucher is not eligible for clearance with the selected filters."
-msgstr "행 {0}: 선택한 필터 조건에 맞지 않아 결제 확인 처리할 수 없는 전표입니다."
+msgstr "행 {0}: 선택한 필터 조건에 맞지 않아 정산 처리할 수 없는 전표입니다."
 
 #: erpnext/stock/doctype/pick_list/pick_list.py:244
 #, python-brace-format
@@ -57339,7 +57339,7 @@ msgstr "행 {0}: {1} {2}은(는) 회사 {3}에 연결되어 있습니다. 회사
 #: erpnext/maintenance/doctype/maintenance_schedule/maintenance_schedule.py:88
 #, python-brace-format
 msgid "Row {0}: {1} {2} visits need an End Date of {3}. Change the End Date or the Number of Visits."
-msgstr "행 {0}: {1} {2}회 방문하려면 종료일이 {3}이어야 합니다. 종료일이나 방문 횟수를 변경하세요."
+msgstr "행 {0}: {1}회(주기: {2}) 방문하려면 종료일이 {3}이어야 합니다. 종료일이나 방문 횟수를 변경하세요."
 
 #: erpnext/stock/doctype/landed_cost_voucher/landed_cost_voucher.py:130
 #, python-brace-format
@@ -57512,7 +57512,7 @@ msgstr "SLA 실패"
 #. Agreement'
 #: erpnext/support/doctype/service_level_agreement/service_level_agreement.json:162
 msgid "SLA Fulfilled On"
-msgstr "SLA 이행 일시"
+msgstr "SLA 이행 완료 상태"
 
 #. Name of a DocType
 #: erpnext/support/doctype/sla_fulfilled_on_status/sla_fulfilled_on_status.json:24
@@ -58629,7 +58629,7 @@ msgstr "샘플 보관 재고 전표"
 #: erpnext/setup/doctype/company/company.json:755
 #: erpnext/stock/doctype/stock_entry/stock_entry.py:6801
 msgid "Sample Retention Warehouse"
-msgstr "시료 보관 창고"
+msgstr "샘플 보관 창고"
 
 #: erpnext/stock/doctype/stock_entry/stock_entry.py:6803
 msgid "Sample Retention Warehouse Missing"
@@ -63971,7 +63971,7 @@ msgstr "구조"
 
 #: erpnext/setup/setup_wizard/operations/install_fixtures.py:61
 msgid "Sub Assemblies"
-msgstr "반조립품"
+msgstr "하위 조립품"
 
 #. Label of the production_item (Link) field in DocType 'Production Plan Sub
 #. Assembly Item'
@@ -67036,7 +67036,7 @@ msgstr "일련번호·배치 묶음 {0}은(는) 이 거래에 유효하지 않�
 #: erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py:358
 #, python-brace-format
 msgid "The Standard Cost of Item {0} applies to the whole company. Add rows for warehouses {1} that hold its stock, or change the rate through Item Standard Cost."
-msgstr "품목 {0}의 표준원가는 회사 전체에 적용됩니다. 재고가 있는 창고 {1}의 행을 추가하거나 품목 표준원가에서 단가를 변경하세요."
+msgstr "품목 {0}의 표준 원가는 회사 전체에 적용됩니다. 재고가 있는 창고 {1}의 행을 추가하거나 품목 표준 원가에서 단가를 변경하세요."
 
 #: erpnext/accounts/doctype/period_closing_voucher/period_closing_voucher.py:308
 #, python-brace-format
@@ -67198,7 +67198,7 @@ msgstr "납품 포장별 내용물과 중량입니다."
 #: erpnext/assets/doctype/asset_capitalization/asset_capitalization.py:627
 #, python-brace-format
 msgid "The cost of items consumed in Asset Capitalization {0} has changed, but its Target Asset {1} is already submitted. Cancel the Target Asset and this Asset Capitalization, then repost."
-msgstr "자산 자본화 {0}에 투입된 품목의 원가가 변경되었지만 대상 자산 {1}은(는) 이미 확정되었습니다. 대상 자산과 이 자산 자본화를 취소한 후 다시 재전기하세요."
+msgstr "자산 자본화 {0}에 투입된 품목의 원가가 변경되었지만 대상 자산 {1}은(는) 이미 확정되었습니다. 대상 자산과 이 자산 자본화를 취소한 후 재전기하세요."
 
 #: erpnext/manufacturing/doctype/bom/bom.py:507
 #, python-brace-format
@@ -68547,7 +68547,7 @@ msgstr "이 일정은 자산 {0}이(가) 폐기될 때 생성되었습니다."
 #: erpnext/assets/doctype/asset/asset.py:1785
 #, python-brace-format
 msgid "This schedule was created when Asset {0} was {1} into new Asset {2}."
-msgstr "이 일정은 자산 {0}이(가) 새 자산 {2}(으)로 {1}될 때 생성되었습니다."
+msgstr "이 일정은 자산 {0}에서 새 자산 {2}이(가) 생길 때 생성되었습니다(처리: {1})."
 
 #: erpnext/accounts/doctype/sales_invoice/sales_invoice.py:1874
 #, python-brace-format
@@ -72141,7 +72141,7 @@ msgstr "'시간 기록'을 통해 업데이트됨(분 단위)"
 #: erpnext/accounts/doctype/account_category/account_category.py:55
 #, python-brace-format
 msgid "Updated {0} Financial Report Row(s) with new category name"
-msgstr "새 카테고리 이름으로 재무 보고서 행 {0}개를 업데이트했습니다"
+msgstr "새 분류 이름으로 재무 보고서 행 {0}개를 업데이트했습니다"
 
 #: erpnext/projects/doctype/project/project.js:612
 msgid "Updating Costing and Billing fields against this Project..."
@@ -72475,7 +72475,7 @@ msgstr "사용자 {0}이(가) 존재하지 않습니다"
 #: erpnext/accounts/doctype/pos_profile/pos_profile.py:143
 #, python-brace-format
 msgid "User {0} doesn't have any default POS Profile. Check Default at Row {1} for this User."
-msgstr "사용자 {0}에게 기본 POS 프로필이 없습니다. 이 사용자의 행 {1}에서 기본값을 확인하세요."
+msgstr "사용자 {0}에게 기본 POS 프로필이 없습니다. 이 사용자의 행 {1}에서 기본값을 선택하세요."
 
 #: erpnext/selling/report/inactive_customers/inactive_customers.py:133
 #, python-brace-format
@@ -74056,7 +74056,7 @@ msgstr "경고: 재고 전표 {2}에 대한 다른 {0} # {1}이(가) 이미 있�
 
 #: erpnext/stock/doctype/material_request/material_request.js:728
 msgid "Warning: Material Requested Qty is less than Minimum Order Qty"
-msgstr "경고: 자재 요청 수량이 최소 주문 수량보다 적습니다"
+msgstr "경고: 자재 요청 수량이 최소 발주 수량보다 적습니다"
 
 #: erpnext/manufacturing/doctype/work_order/work_order.py:2086
 #, python-brace-format
@@ -75660,7 +75660,7 @@ msgstr "결제 없이 주문을 확정할 수 없습니다."
 #: erpnext/accounts/doctype/period_closing_voucher/period_closing_voucher.py:140
 #, python-brace-format
 msgid "You cannot {0} this document because another Period Closing Entry {1} exists after {2}"
-msgstr "{2} 이후에 다른 기간 마감 전표 {1}이(가) 있으므로 이 문서를 {0}할 수 없습니다"
+msgstr "{2} 이후에 다른 기간 마감 전표 {1}이(가) 있으므로 이 문서에는 {0} 작업을 할 수 없습니다"
 
 #: erpnext/accounts/doctype/payment_reconciliation/payment_reconciliation.py:180
 #, python-brace-format
@@ -76879,7 +76879,7 @@ msgstr "이번 주 만료 {0}건"
 #: erpnext/projects/doctype/activity_cost/activity_cost.py:38
 #, python-brace-format
 msgid "{0} for {1}"
-msgstr "{0} (회사: {1})"
+msgstr "{0} ({1})"
 
 #: erpnext/stock/page/valuation_rate_breakdown/valuation_rate_breakdown.js:1030
 #, python-brace-format
@@ -76919,7 +76919,7 @@ msgstr "{0}은(는) 결제 조건 기준 배분을 사용합니다. 결제 참�
 #: erpnext/accounts/doctype/payment_reconciliation/payment_reconciliation.py:868
 #, python-brace-format
 msgid "{0} has been modified after you pulled it. Please pull it again."
-msgstr "{0}을(를) 가져온 후 수정되었습니다. 다시 가져오세요."
+msgstr "가져온 이후에 {0}이(가) 수정되었습니다. 다시 가져오세요."
 
 #: erpnext/setup/default_success_action.py:15
 #, python-brace-format
@@ -77697,7 +77697,7 @@ msgstr "{0}, 금액 {1}."
 #: erpnext/public/js/utils/serial_no_batch_selector.js:276
 #, python-brace-format
 msgid "{0} {1} Manually"
-msgstr "{0} {1} 직접 입력"
+msgstr "{1} 직접 {0}"
 
 #: erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.py:1245
 #, python-brace-format
@@ -77946,7 +77946,7 @@ msgstr "{0} {1}의 상태는 {2}입니다."
 #: erpnext/public/js/utils/serial_no_batch_selector.js:252
 #, python-brace-format
 msgid "{0} {1} via CSV File"
-msgstr "{0} {1} CSV 파일로 입력"
+msgstr "CSV 파일로 {1} {0}"
 
 #: erpnext/public/js/bank_reconciliation_tool/dialog_manager.js:704
 #, python-brace-format
@@ -78141,7 +78141,7 @@ msgstr "{0}: 찾을 수 없음"
 #: erpnext/accounts/doctype/bank_clearance/bank_clearance.py:192
 #, python-brace-format
 msgid "{0}: Only submitted vouchers can be cleared."
-msgstr "{0}: 확정된 전표만 결제 확인 처리할 수 있습니다."
+msgstr "{0}: 확정된 전표만 정산 처리할 수 있습니다."
 
 #: erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py:557
 #, python-brace-format
@@ -78151,7 +78151,7 @@ msgstr "{0}: 보호된 DocType"
 #: erpnext/accounts/doctype/bank_clearance/bank_clearance.py:237
 #, python-brace-format
 msgid "{0}: Unreconcile the voucher from its Bank Transaction before changing the clearance date."
-msgstr "{0}: 정산일을 변경하려면 먼저 은행 거래에서 이 전표의 대사를 해제하세요."
+msgstr "{0}: 정산일을 변경하려면 먼저 은행 거래에서 이 전표의 대사를 취소하세요."
 
 #: erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py:575
 #, python-brace-format

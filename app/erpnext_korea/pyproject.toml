@@ -1,0 +1,10 @@
+[project]
+name = "erpnext_korea"
+description = "ERPNext 한국 업무 설정"
+requires-python = ">=3.14"
+license = { text = "GPL-3.0" }
+dynamic = ["version"]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"

@@ -1,3 +1,5 @@
 *
 !locale
 !patches
+!app
+**/__pycache__

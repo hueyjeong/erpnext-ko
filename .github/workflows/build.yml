@@ -10,7 +10,7 @@ on:
         type: string
   push:
     branches: [main]
-    paths: ["locale/**", "patches/**", "tools/**", "Containerfile", ".github/workflows/build.yml"]
+    paths: ["locale/**", "patches/**", "app/**", "tools/**", "Containerfile", ".github/workflows/build.yml"]
 
 concurrency:
   group: build

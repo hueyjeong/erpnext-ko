@@ -1,0 +1,67 @@
+{#- 거래명세서, 견적서, 발주서, 청구서가 함께 쓰는 틀입니다. title은 각 인쇄 양식에서 정합니다. -#}
+{%- set company = frappe.get_doc("Company", doc.company) -%}
+{%- if doc.doctype == "Purchase Order" -%}
+	{%- set other = frappe.get_doc("Supplier", doc.supplier) -%}{%- set other_name = doc.supplier_name -%}
+	{%- set other_role, our_role = "공급자", "발주자" -%}{%- set our_address = doc.billing_address_display -%}
+{%- else -%}
+	{%- set other = frappe.get_doc(doc.quotation_to or "Customer", doc.party_name or doc.customer) -%}{%- set other_name = doc.customer_name -%}
+	{%- set other_role, our_role = "공급받는자", "공급자" -%}{%- set our_address = doc.company_address_display -%}
+{%- endif -%}
+{%- set won = doc.currency == "KRW" -%}
+{%- macro money(v) -%}{{ frappe.utils.fmt_money(v or 0, precision=0 if won else 2) }}{%- endmacro -%}
+{%- macro day(v) -%}{{ frappe.utils.formatdate(v, "yyyy년 MM월 dd일") if v else "" }}{%- endmacro -%}
+{%- macro address(v) -%}{{ (v or "") | replace("<br>", " ") | striptags }}{%- endmacro -%}
+{%- macro party(title, tax_id, name, ceo, addr, type, item, tel) -%}
+<table class="party">
+	<tr><th class="side" rowspan="5">{{ title }}</th><th>등록번호</th><td colspan="3"><b>{{ tax_id or "" }}</b></td></tr>
+	<tr><th>상호</th><td>{{ name }}</td><th>성명</th><td>{{ ceo or "" }}</td></tr>
+	<tr><th>주소</th><td colspan="3">{{ addr }}</td></tr>
+	<tr><th>업태</th><td>{{ type or "" }}</td><th>종목</th><td>{{ item or "" }}</td></tr>
+	<tr><th>전화</th><td colspan="3">{{ tel or "" }}</td></tr>
+</table>
+{%- endmacro -%}
+{%- set tax = {} -%}
+{%- for t in doc.item_wise_tax_details or [] -%}{%- set _ = tax.update({t.item_row: (tax.get(t.item_row) or 0) + (t.amount or 0)}) -%}{%- endfor -%}
+<style>
+.action-banner { display: none !important; }
+.stmt, .stmt table { font-family: "NanumGothic", "Malgun Gothic", sans-serif; font-size: 9pt; color: #000; }
+.stmt h1 { text-align: center; font-size: 20pt; letter-spacing: 12px; margin: 0 0 10px; color: #000; }
+.stmt table { width: 100%; border-collapse: collapse; }
+.stmt .party th, .stmt .party td, .stmt .lines th, .stmt .lines td, .stmt .sum th, .stmt .sum td { border: 1px solid #444; padding: 4px 5px; vertical-align: middle; }
+.stmt th { background: #f2f2f2 !important; color: #000 !important; font-weight: bold; text-align: center; white-space: nowrap; }
+.stmt .side { width: 20px; white-space: normal; }
+.stmt .lines { margin-top: 8px; }
+.stmt .lines tr { page-break-inside: avoid; }
+.stmt .n { text-align: right; white-space: nowrap; }
+.stmt .c { text-align: center; }
+.stmt .sum { margin-top: 8px; }
+</style>
+<div class="stmt">
+	<h1>{{ title }}</h1>
+	<table style="margin-bottom: 6px"><tr><td>
+		{%- if doc.doctype == "Delivery Note" %}거래일자: {{ day(doc.posting_date) }}
+		{%- elif doc.doctype == "Quotation" %}견적일자: {{ day(doc.transaction_date) }}{% if doc.valid_till %} (유효기간: {{ day(doc.valid_till) }}까지){% endif %}
+		{%- elif doc.doctype == "Sales Invoice" %}청구일자: {{ day(doc.posting_date) }}{% if doc.due_date %} (결제 기한: {{ day(doc.due_date) }}){% endif %}
+		{%- else %}발주일자: {{ day(doc.transaction_date) }}{% if doc.schedule_date %} (납기일: {{ day(doc.schedule_date) }}){% endif %}{% endif -%}
+	</td><td class="n">문서번호: {{ doc.name }}</td></tr></table>
+	<table><tr>
+		<td style="width: 50%; padding: 0 3px 0 0; vertical-align: top">{{ party(other_role, doc.tax_id or other.tax_id, other_name, other.kr_ceo_name, address(doc.address_display), other.kr_business_type, other.kr_business_item, doc.contact_mobile) }}</td>
+		<td style="width: 50%; padding: 0 0 0 3px; vertical-align: top">{{ party(our_role, company.tax_id, company.company_name, company.kr_ceo_name, address(our_address), company.kr_business_type, company.kr_business_item, company.phone_no) }}</td>
+	</tr></table>
+	<table class="lines">
+		<thead><tr><th>번호</th><th>품목</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th></tr></thead>
+		<tbody>
+		{%- for row in doc.items %}
+			<tr><td class="c">{{ row.idx }}</td><td>{{ row.item_name }}</td><td class="c">{{ _(row.uom) }}</td><td class="n">{{ frappe.utils.fmt_money(row.qty, precision=0 if row.qty == row.qty | int else 3) }}</td><td class="n">{{ money(row.net_rate) }}</td><td class="n">{{ money(row.net_amount) }}</td><td class="n">{{ money(tax.get(row.name)) }}</td></tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+	<table class="sum">
+		<tr><th>공급가액</th><td class="n">{{ money(doc.net_total) }}</td><th>세액</th><td class="n">{{ money(doc.total_taxes_and_charges) }}</td><th>합계금액</th><td class="n"><b>{{ "₩" if won else doc.currency }} {{ money(doc.grand_total) }}</b></td></tr>
+		{%- if doc.doctype == "Delivery Note" %}
+		<tr><th>비고</th><td colspan="3">{{ (doc.instructions or "") | striptags }}</td><th>인수자</th><td class="n">(인)</td></tr>
+		{%- else %}
+		<tr><th>비고</th><td colspan="5">{{ doc.terms or "" }}</td></tr>
+		{%- endif %}
+	</table>
+</div>

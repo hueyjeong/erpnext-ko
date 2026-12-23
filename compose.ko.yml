@@ -6,7 +6,13 @@ x-image: &image
 services:
   backend: *image
   configurator: *image
-  create-site: *image
+  create-site:
+    <<: *image
+    command:
+      - >
+        wait-for-it -t 120 db:3306 && wait-for-it -t 120 redis-cache:6379 && wait-for-it -t 120 redis-queue:6379;
+        [ -d sites/frontend ] || bench new-site frontend --mariadb-user-host-login-scope='%' --admin-password=admin
+        --db-root-username=root --db-root-password=admin --install-app erpnext --install-app erpnext_korea --set-default
   queue-long: *image
   queue-short: *image
   scheduler: *image

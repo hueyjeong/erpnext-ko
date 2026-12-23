@@ -1,0 +1,518 @@
+diff --git a/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json b/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json
+new file mode 100644
+index 0000000..6d05a37
+--- /dev/null
++++ b/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json
+@@ -0,0 +1,363 @@
++{
++ "country_code": "kr",
++ "name": "\ud55c\uad6d \uacc4\uc815\uacfc\ubaa9\ud45c",
++ "tree": {
++  "\uc790\uc0b0": {
++   "root_type": "Asset",
++   "\uc720\ub3d9\uc790\uc0b0": {
++    "\ub2f9\uc88c\uc790\uc0b0": {
++     "\ud604\uae08": {
++      "account_number": "101",
++      "account_type": "Cash"
++     },
++     "\ub2f9\uc88c\uc608\uae08": {
++      "account_number": "102",
++      "account_type": "Bank"
++     },
++     "\ubcf4\ud1b5\uc608\uae08": {
++      "account_number": "103",
++      "account_type": "Bank"
++     },
++     "\uc815\uae30\uc608\uae08": {
++      "account_number": "105"
++     },
++     "\uc678\uc0c1\ub9e4\ucd9c\uae08": {
++      "account_number": "108",
++      "account_type": "Receivable"
++     },
++     "\ub300\uc190\ucda9\ub2f9\uae08(\uc678\uc0c1\ub9e4\ucd9c\uae08)": {
++      "account_number": "109"
++     },
++     "\ubc1b\uc744\uc5b4\uc74c": {
++      "account_number": "110"
++     },
++     "\ubbf8\uc218\uae08": {
++      "account_number": "120"
++     },
++     "\uc120\uae09\uae08": {
++      "account_number": "131"
++     },
++     "\uc120\uae09\ube44\uc6a9": {
++      "account_number": "133"
++     },
++     "\uac00\uc9c0\uae09\uae08": {
++      "account_number": "134"
++     },
++     "\ubd80\uac00\uc138 \uc790\uc0b0": {
++      "account_type": "Tax",
++      "\ubd80\uac00\uc138\ub300\uae09\uae08": {
++       "account_number": "135",
++       "account_type": "Tax"
++      },
++      "\uc120\ub0a9\uc138\uae08": {
++       "account_number": "136",
++       "account_type": "Tax"
++      }
++     },
++     "\uc784\uc2dc \uae30\ucd08 \uacc4\uc815": {
++      "account_type": "Temporary"
++     }
++    },
++    "\uc7ac\uace0\uc790\uc0b0": {
++     "account_type": "Stock",
++     "\uc81c\ud488": {
++      "account_number": "150",
++      "account_type": "Stock"
++     },
++     "\uc6d0\uc7ac\ub8cc": {
++      "account_number": "153",
++      "account_type": "Stock"
++     },
++     "\uc7ac\uacf5\ud488": {
++      "account_number": "169",
++      "account_type": "Stock"
++     },
++     "\uc0c1\ud488": {
++      "account_number": "146",
++      "account_type": "Stock"
++     }
++    }
++   },
++   "\ube44\uc720\ub3d9\uc790\uc0b0": {
++    "\ud22c\uc790\uc790\uc0b0": {
++     "\uc7a5\uae30\uc131\uc608\uae08": {
++      "account_number": "176"
++     },
++     "\uc7a5\uae30\ub300\uc5ec\uae08": {
++      "account_number": "179"
++     }
++    },
++    "\uc720\ud615\uc790\uc0b0": {
++     "\ud1a0\uc9c0": {
++      "account_number": "201",
++      "account_type": "Fixed Asset"
++     },
++     "\uac74\ubb3c": {
++      "account_number": "202",
++      "account_type": "Fixed Asset"
++     },
++     "\uac10\uac00\uc0c1\uac01\ub204\uacc4\uc561(\uac74\ubb3c)": {
++      "account_number": "203",
++      "account_type": "Accumulated Depreciation"
++     },
++     "\uae30\uacc4\uc7a5\uce58": {
++      "account_number": "206",
++      "account_type": "Fixed Asset"
++     },
++     "\uac10\uac00\uc0c1\uac01\ub204\uacc4\uc561(\uae30\uacc4\uc7a5\uce58)": {
++      "account_number": "207",
++      "account_type": "Accumulated Depreciation"
++     },
++     "\ucc28\ub7c9\uc6b4\ubc18\uad6c": {
++      "account_number": "208",
++      "account_type": "Fixed Asset"
++     },
++     "\uac10\uac00\uc0c1\uac01\ub204\uacc4\uc561(\ucc28\ub7c9\uc6b4\ubc18\uad6c)": {
++      "account_number": "209",
++      "account_type": "Accumulated Depreciation"
++     },
++     "\ube44\ud488": {
++      "account_number": "212",
++      "account_type": "Fixed Asset"
++     },
++     "\uac10\uac00\uc0c1\uac01\ub204\uacc4\uc561(\ube44\ud488)": {
++      "account_number": "213",
++      "account_type": "Accumulated Depreciation"
++     },
++     "\uac74\uc124\uc911\uc778\uc790\uc0b0": {
++      "account_number": "214",
++      "account_type": "Capital Work in Progress"
++     }
++    },
++    "\ubb34\ud615\uc790\uc0b0": {
++     "\uc18c\ud504\ud2b8\uc6e8\uc5b4": {
++      "account_number": "227",
++      "account_type": "Fixed Asset"
++     }
++    },
++    "\uae30\ud0c0\ube44\uc720\ub3d9\uc790\uc0b0": {
++     "\uc784\ucc28\ubcf4\uc99d\uae08": {
++      "account_number": "232"
++     }
++    }
++   }
++  },
++  "\ubd80\ucc44": {
++   "root_type": "Liability",
++   "\uc720\ub3d9\ubd80\ucc44": {
++    "\uc678\uc0c1\ub9e4\uc785\uae08": {
++     "account_number": "251",
++     "account_type": "Payable"
++    },
++    "\uc9c0\uae09\uc5b4\uc74c": {
++     "account_number": "252"
++    },
++    "\ubbf8\uc9c0\uae09\uae08": {
++     "account_number": "253"
++    },
++    "\uc608\uc218\uae08": {
++     "account_number": "254"
++    },
++    "\ubd80\uac00\uc138 \ubd80\ucc44": {
++     "account_type": "Tax",
++     "\ubd80\uac00\uc138\uc608\uc218\uae08": {
++      "account_number": "255",
++      "account_type": "Tax"
++     },
++     "\ubbf8\uc9c0\uae09\uc138\uae08": {
++      "account_number": "261",
++      "account_type": "Tax"
++     }
++    },
++    "\uac00\uc218\uae08": {
++     "account_number": "257"
++    },
++    "\uc120\uc218\uae08": {
++     "account_number": "259"
++    },
++    "\ub2e8\uae30\ucc28\uc785\uae08": {
++     "account_number": "260"
++    },
++    "\ubbf8\uc9c0\uae09\ube44\uc6a9": {
++     "account_number": "262"
++    },
++    "\ubbf8\uccad\uad6c \uc785\uace0 \uc7ac\uace0": {
++     "account_type": "Stock Received But Not Billed"
++    },
++    "\ubbf8\uccad\uad6c \uc785\uace0 \uc790\uc0b0": {
++     "account_type": "Asset Received But Not Billed"
++    }
++   },
++   "\ube44\uc720\ub3d9\ubd80\ucc44": {
++    "\uc7a5\uae30\ucc28\uc785\uae08": {
++     "account_number": "293"
++    },
++    "\ud1f4\uc9c1\uae09\uc5ec\ucda9\ub2f9\ubd80\ucc44": {
++     "account_number": "295"
++    }
++   }
++  },
++  "\uc790\ubcf8": {
++   "root_type": "Equity",
++   "\uc790\ubcf8\uae08": {
++    "account_number": "331",
++    "account_type": "Equity"
++   },
++   "\uc774\uc775\uc900\ube44\uae08": {
++    "account_number": "351",
++    "account_type": "Equity"
++   },
++   "\uc774\uc6d4\uc774\uc775\uc789\uc5ec\uae08": {
++    "account_number": "375",
++    "account_type": "Equity"
++   },
++   "\uae30\ucd08 \uc794\uc561 \uc790\ubcf8": {
++    "account_type": "Equity"
++   }
++  },
++  "\uc218\uc775": {
++   "root_type": "Income",
++   "\ub9e4\ucd9c\uc561": {
++    "\uc0c1\ud488\ub9e4\ucd9c": {
++     "account_number": "401",
++     "account_type": "Income Account"
++    },
++    "\uc81c\ud488\ub9e4\ucd9c": {
++     "account_number": "404"
++    },
++    "\uc6a9\uc5ed\ub9e4\ucd9c": {
++     "account_number": "412"
++    }
++   },
++   "\uc601\uc5c5\uc678\uc218\uc775": {
++    "\uc774\uc790\uc218\uc775": {
++     "account_number": "901"
++    },
++    "\uc784\ub300\ub8cc\uc218\uc775": {
++     "account_number": "904"
++    },
++    "\uc678\ud658\ucc28\uc775": {
++     "account_number": "907"
++    },
++    "\uc678\ud654\ud658\uc0b0\uc774\uc775": {
++     "account_number": "910"
++    },
++    "\uc7a1\uc774\uc775": {
++     "account_number": "930"
++    }
++   }
++  },
++  "\ube44\uc6a9": {
++   "root_type": "Expense",
++   "\ub9e4\ucd9c\uc6d0\uac00": {
++    "\uc0c1\ud488\ub9e4\ucd9c\uc6d0\uac00": {
++     "account_number": "451",
++     "account_type": "Cost of Goods Sold"
++    },
++    "\uc81c\ud488\ub9e4\ucd9c\uc6d0\uac00": {
++     "account_number": "455"
++    },
++    "\uc7ac\uace0 \uc870\uc815": {
++     "account_type": "Stock Adjustment"
++    },
++    "\uc7ac\uace0 \ud3c9\uac00\uc5d0 \ud3ec\ud568\ub41c \ube44\uc6a9": {
++     "account_type": "Expenses Included In Valuation"
++    },
++    "\uc790\uc0b0 \ud3c9\uac00\uc5d0 \ud3ec\ud568\ub41c \ube44\uc6a9": {
++     "account_type": "Expenses Included In Asset Valuation"
++    }
++   },
++   "\ud310\ub9e4\ube44\uc640\uad00\ub9ac\ube44": {
++    "\uae09\uc5ec": {
++     "account_number": "801"
++    },
++    "\uc0c1\uc5ec\uae08": {
++     "account_number": "803"
++    },
++    "\ud1f4\uc9c1\uae09\uc5ec": {
++     "account_number": "806"
++    },
++    "\ubcf5\ub9ac\ud6c4\uc0dd\ube44": {
++     "account_number": "811"
++    },
++    "\uc5ec\ube44\uad50\ud1b5\ube44": {
++     "account_number": "812"
++    },
++    "\uae30\uc5c5\uc5c5\ubb34\ucd94\uc9c4\ube44": {
++     "account_number": "813"
++    },
++    "\ud1b5\uc2e0\ube44": {
++     "account_number": "814"
++    },
++    "\uc218\ub3c4\uad11\uc5f4\ube44": {
++     "account_number": "815"
++    },
++    "\uc138\uae08\uacfc\uacf5\uacfc": {
++     "account_number": "817"
++    },
++    "\uac10\uac00\uc0c1\uac01\ube44": {
++     "account_number": "818",
++     "account_type": "Depreciation"
++    },
++    "\uc9c0\uae09\uc784\ucc28\ub8cc": {
++     "account_number": "819"
++    },
++    "\uc218\uc120\ube44": {
++     "account_number": "820"
++    },
++    "\ubcf4\ud5d8\ub8cc": {
++     "account_number": "821"
++    },
++    "\ucc28\ub7c9\uc720\uc9c0\ube44": {
++     "account_number": "822"
++    },
++    "\uc6b4\ubc18\ube44": {
++     "account_number": "824"
++    },
++    "\uad50\uc721\ud6c8\ub828\ube44": {
++     "account_number": "825"
++    },
++    "\ub3c4\uc11c\uc778\uc1c4\ube44": {
++     "account_number": "826"
++    },
++    "\uc18c\ubaa8\ud488\ube44": {
++     "account_number": "830"
++    },
++    "\uc9c0\uae09\uc218\uc218\ub8cc": {
++     "account_number": "831"
++    },
++    "\uad11\uace0\uc120\uc804\ube44": {
++     "account_number": "833"
++    },
++    "\ub300\uc190\uc0c1\uac01\ube44": {
++     "account_number": "835"
++    }
++   },
++   "\uc601\uc5c5\uc678\ube44\uc6a9": {
++    "\uc774\uc790\ube44\uc6a9": {
++     "account_number": "931"
++    },
++    "\uc678\ud658\ucc28\uc190\uc775": {},
++    "\uc678\ud654\ud658\uc0b0\uc190\uc2e4": {
++     "account_number": "955"
++    },
++    "\uc790\uc0b0\ucc98\ubd84\uc190\uc775": {},
++    "\uae30\ubd80\uae08": {
++     "account_number": "933"
++    },
++    "\uc81c\uac01": {},
++    "\ub2e8\uc218 \uc870\uc815": {
++     "account_type": "Round Off"
++    },
++    "\uc7a1\uc190\uc2e4": {
++     "account_number": "980"
++    }
++   },
++   "\ubc95\uc778\uc138 \ub4f1": {
++    "\ubc95\uc778\uc138\ube44\uc6a9": {
++     "account_number": "998"
++    }
++   }
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/erpnext/setup/setup_wizard/data/country_wise_tax.json b/erpnext/setup/setup_wizard/data/country_wise_tax.json
+index 469b5c7..4ec54b8 100644
+--- a/erpnext/setup/setup_wizard/data/country_wise_tax.json
++++ b/erpnext/setup/setup_wizard/data/country_wise_tax.json
+@@ -4712,10 +4712,139 @@
+ 		}
+ 	},
+ 
+-	"South Korea": {
+-		"South Korea Tax": {
+-			"account_name": "VAT",
+-			"tax_rate": 10.00
++	"Korea, Republic of": {
++		"chart_of_accounts": {
++			"*": {
++				"sales_tax_templates": [
++					{
++						"title": "\uacfc\uc138 \ub9e4\ucd9c (10%)",
++						"is_default": 1,
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\uc608\uc218\uae08",
++									"account_number": "255",
++									"root_type": "Liability",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 10%",
++								"rate": 10.0
++							}
++						]
++					},
++					{
++						"title": "\uacfc\uc138 \ub9e4\ucd9c (10%, \ubd80\uac00\uc138 \ud3ec\ud568 \ub2e8\uac00)",
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\uc608\uc218\uae08",
++									"account_number": "255",
++									"root_type": "Liability",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 10%",
++								"rate": 10.0,
++								"included_in_print_rate": 1
++							}
++						]
++					},
++					{
++						"title": "\uc601\uc138\uc728 \ub9e4\ucd9c (0%)",
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\uc608\uc218\uae08",
++									"account_number": "255",
++									"root_type": "Liability",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 \uc601\uc138\uc728",
++								"rate": 0.0
++							}
++						]
++					},
++					{
++						"title": "\uba74\uc138 \ub9e4\ucd9c",
++						"taxes": []
++					}
++				],
++				"purchase_tax_templates": [
++					{
++						"title": "\uacfc\uc138 \ub9e4\uc785 (10%)",
++						"is_default": 1,
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\ub300\uae09\uae08",
++									"account_number": "135",
++									"root_type": "Asset",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 10%",
++								"rate": 10.0
++							}
++						]
++					},
++					{
++						"title": "\uacfc\uc138 \ub9e4\uc785 (10%, \ubd80\uac00\uc138 \ud3ec\ud568 \ub2e8\uac00)",
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\ub300\uae09\uae08",
++									"account_number": "135",
++									"root_type": "Asset",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 10%",
++								"rate": 10.0,
++								"included_in_print_rate": 1
++							}
++						]
++					},
++					{
++						"title": "\uc601\uc138\uc728 \ub9e4\uc785 (0%)",
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\ub300\uae09\uae08",
++									"account_number": "135",
++									"root_type": "Asset",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 \uc601\uc138\uc728",
++								"rate": 0.0
++							}
++						]
++					},
++					{
++						"title": "\uba74\uc138 \ub9e4\uc785",
++						"taxes": []
++					}
++				],
++				"item_tax_templates": [
++					{
++						"title": "\uba74\uc138 \ud488\ubaa9",
++						"taxes": [
++							{
++								"tax_type": {
++									"account_name": "\ubd80\uac00\uc138\uc608\uc218\uae08",
++									"account_number": "255",
++									"root_type": "Liability",
++									"tax_rate": 0.0
++								}
++							},
++							{
++								"tax_type": {
++									"account_name": "\ubd80\uac00\uc138\ub300\uae09\uae08",
++									"account_number": "135",
++									"root_type": "Asset",
++									"tax_rate": 0.0
++								}
++							}
++						]
++					}
++				]
++			}
+ 		}
+ 	},
+ 

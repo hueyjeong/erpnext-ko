@@ -20,7 +20,8 @@ bench set-config -g db_host db
 bench set-config -gp db_port 3306
 for k in redis_cache redis_queue redis_socketio; do bench set-config -g $k redis://redis:6379; done
 bench new-site smoke --mariadb-user-host-login-scope='%' --admin-password=smoke \
-  --db-root-username=root --db-root-password=smoke --install-app erpnext < /dev/null | tail -2
+  --db-root-username=root --db-root-password=smoke --install-app erpnext --install-app erpnext_korea < /dev/null | tail -2
+fc-list :lang=ko | grep -q Nanum || { echo "한글 글꼴 없음"; exit 1; }
 cd sites
 cat > /tmp/check.py <<'PY'
 import json
@@ -40,6 +41,28 @@ assert frappe.db.get_value("Currency", "KRW", "symbol") == "₩"
 bundle = json.load(open("assets/assets.json"))["controls.bundle.js"]
 text = open(bundle.lstrip("/"), encoding="utf-8").read()
 assert "월요일" in text or "\\uC6D4\\uC694\\uC77C" in text, "한국어 달력 없음"
+
+from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
+
+frappe.set_user("Administrator")
+setup_complete({
+    "language": "한국어", "country": "Korea, Republic of", "timezone": "Asia/Seoul", "currency": "KRW",
+    "company_name": "시험상사", "company_abbr": "T", "chart_of_accounts": "한국 계정과목표",
+    "fy_start_date": "2026-01-01", "fy_end_date": "2026-12-31", "full_name": "시험", "email": "test@example.com",
+})
+company = frappe.get_doc("Company", "시험상사")
+assert company.default_inventory_account == "146 - 상품 - T", company.default_inventory_account
+assert company.default_bank_account == "103 - 보통예금 - T", company.default_bank_account
+for doctype, account in (("Sales Taxes and Charges Template", "255 - 부가세예수금 - T"), ("Purchase Taxes and Charges Template", "135 - 부가세대급금 - T")):
+    tax = frappe.get_doc(doctype, {"company": company.name, "is_default": 1}).taxes[0]
+    assert (tax.account_head, tax.rate) == (account, 10), (tax.account_head, tax.rate)
+for name in ("거래명세서", "견적서", "발주서", "청구서"):
+    assert frappe.db.exists("Print Format", name), name
+import subprocess
+from frappe.utils.print_utils import find_or_download_chromium_executable
+
+subprocess.run([find_or_download_chromium_executable(), "--version"], check=True)
+assert frappe.db.exists("Custom Field", "Customer-kr_ceo_name")
 print("smoke OK")
 PY
 ../env/bin/python -W ignore /tmp/check.py
