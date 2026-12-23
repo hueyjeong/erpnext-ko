@@ -123,6 +123,26 @@ class TestBarobill(unittest.TestCase):
 		with self.server(GetTaxInvoiceStateEX={"BarobillState": -25102}, CheckMgtNumIsExists=2):
 			self.assertEqual(tax_invoice.refresh(result["name"])["status"], "발행 실패")
 
+	def test_amended_tax_invoice(self):
+		"""바로빌 규격: 수정사유 2 공급가액 변동, 3 환입, 4 계약의 해제. 비고1에 당초 승인번호를 넣고 금액은 음수입니다."""
+		make = base.TestTaxInvoice
+		for reason, code, qty, count in (("환입", "3", 3, "-3.00"), ("계약의 해제", "4", None, "-10.00"), ("공급가액 변동", "2", 1, None)):
+			helper = SimpleNamespace(settings=lambda provider: self.use(test_mode=1), invoice=self.invoice)
+			back = make.credit_note(self, make.issued(helper, "바로빌"), qty)
+			with self.server(RegistAndIssueTaxInvoice=1):
+				result = tax_invoice.issue(back.name, 1, reason)
+			self.assertEqual(result["status"], "전송 중", result)
+			sent = [self.fake.value("RegistAndIssueTaxInvoice", tag) for tag in ("ModifyCode", "Remark1", "ChargeableUnit", "AmountTotal", "TaxTotal")]
+			supply = -10000 * (qty or 10)
+			self.assertEqual(sent, [code, "ORG-NTS", count, str(supply), str(supply // 10)])
+
+	def test_tax_free_and_zero_rated(self):
+		for template, kind, tax_type in (("영세율 매출 (0%)", "1", "2"), ("면세 매출", "2", "3")):
+			with self.server(RegistAndIssueTaxInvoice=1):
+				self.assertEqual(self.issue_tax_invoice(self.invoice(template=template))["status"], "전송 중")
+			sent = [self.fake.value("RegistAndIssueTaxInvoice", tag) for tag in ("TaxInvoiceType", "TaxType", "TaxTotal")]
+			self.assertEqual(sent, [kind, tax_type, "0"])
+
 	def test_drafts_left_at_barobill_are_deleted(self):
 		draft = {"BarobillState": 1000}
 		with self.server(RegistAndIssueTaxInvoice="-10000"):

@@ -178,8 +178,9 @@ class BarobillTaxInvoice:
 					{
 						"PurchaseExpiry": date,
 						"Name": item["name"],
-						"ChargeableUnit": f"{item['qty']:.2f}",
-						"UnitPrice": f"{item['rate']:.2f}",
+						# 금액만 바꾸는 수정은 수량과 단가를 비웁니다.
+						"ChargeableUnit": None if data["reason"] == "공급가액 변동" else f"{item['qty']:.2f}",
+						"UnitPrice": None if data["reason"] == "공급가액 변동" else f"{item['rate']:.2f}",
 						"Amount": item["supply"],
 						"Tax": item["tax"],
 					}
