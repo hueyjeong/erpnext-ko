@@ -4,9 +4,11 @@ import frappe
 from frappe.utils import add_to_date, cint, flt, get_datetime, getdate, now_datetime, strip_html
 
 from erpnext_korea import cash_receipt
+from erpnext_korea.barobill import BarobillTaxInvoice
 from erpnext_korea.business_number import digits, is_valid
-from erpnext_korea.providers import PROVIDERS, IssueRejected
+from erpnext_korea.providers import Bolta, IssueRejected, Popbill
 
+PROVIDERS = {"팝빌": Popbill, "볼타": Bolta, "바로빌": BarobillTaxInvoice}
 PENDING = ("발행 요청", "확인 필요", "전송 중")
 RETRYABLE = ("발행 실패", "전송 실패", "발행 취소")
 AMEND_REASONS = ("환입", "계약의 해제", "공급가액 변동")
@@ -221,7 +223,7 @@ def build(invoice, settings, reason=None, for_update=False):
 
 
 def _required_settings(company):
-	return _settings(company) or frappe.throw("전자세금계산서 설정을 먼저 등록하세요.")
+	return _settings(company) or frappe.throw("외부 서비스 설정을 먼저 등록하세요.")
 
 
 @frappe.whitelist()

@@ -1,0 +1,361 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 04:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "card",
+  "company",
+  "used_at",
+  "used_date",
+  "store_name",
+  "column_break_1",
+  "status",
+  "note",
+  "journal_entry",
+  "amount_section",
+  "total_amount",
+  "tax_amount",
+  "column_break_2",
+  "supply_amount",
+  "service_charge",
+  "column_break_3",
+  "currency",
+  "foreign_amount",
+  "entry_section",
+  "expense_account",
+  "deductible",
+  "column_break_4",
+  "cost_center",
+  "remarks",
+  "store_section",
+  "store_tax_id",
+  "store_tax_type",
+  "store_business_type",
+  "store_address",
+  "column_break_5",
+  "approval_type",
+  "approval_number",
+  "installment",
+  "source",
+  "is_test",
+  "external_id",
+  "cancelled_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "card",
+   "fieldtype": "Link",
+   "label": "카드",
+   "options": "Korea Company Card",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "fetch_from": "card.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "used_at",
+   "fieldtype": "Datetime",
+   "label": "사용 일시",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:doc.status=='전표 완료'",
+   "columns": 2
+  },
+  {
+   "fieldname": "used_date",
+   "fieldtype": "Date",
+   "label": "사용일",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "store_name",
+   "fieldtype": "Data",
+   "label": "가맹점",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "상태",
+   "options": "미처리\n확인 필요\n전표 완료\n제외",
+   "default": "미처리",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "확인할 내용",
+   "depends_on": "note",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "전표",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "금액"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "합계",
+   "in_list_view": 1,
+   "description": "취소와 환불은 음수로 넣습니다.",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "부가세",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supply_amount",
+   "fieldtype": "Currency",
+   "label": "공급가액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "봉사료",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "통화",
+   "options": "Currency",
+   "default": "KRW",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "foreign_amount",
+   "fieldtype": "Float",
+   "label": "외화 금액",
+   "depends_on": "eval:doc.currency && doc.currency!='KRW'",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "entry_section",
+   "fieldtype": "Section Break",
+   "label": "회계 처리"
+  },
+  {
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "계정과목",
+   "options": "Account",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "link_filters": "[[\"Account\",\"is_group\",\"=\",0]]",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "deductible",
+   "fieldtype": "Check",
+   "label": "부가세 공제",
+   "in_list_view": 1,
+   "description": "공제받을 부가세를 부가세대급금으로 나눕니다. 세금계산서를 따로 받은 결제는 끄세요.",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "코스트 센터",
+   "options": "Cost Center",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "적요",
+   "read_only_depends_on": "eval:doc.status=='전표 완료'"
+  },
+  {
+   "fieldname": "store_section",
+   "fieldtype": "Section Break",
+   "label": "가맹점과 승인 정보",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "store_tax_id",
+   "fieldtype": "Data",
+   "label": "가맹점 사업자번호",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "store_tax_type",
+   "fieldtype": "Data",
+   "label": "가맹점 과세 유형"
+  },
+  {
+   "fieldname": "store_business_type",
+   "fieldtype": "Data",
+   "label": "가맹점 업종"
+  },
+  {
+   "fieldname": "store_address",
+   "fieldtype": "Small Text",
+   "label": "가맹점 주소"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_type",
+   "fieldtype": "Data",
+   "label": "승인 구분",
+   "default": "승인"
+  },
+  {
+   "fieldname": "approval_number",
+   "fieldtype": "Data",
+   "label": "승인번호",
+   "search_index": 1
+  },
+  {
+   "fieldname": "installment",
+   "fieldtype": "Data",
+   "label": "할부"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "입력 방법",
+   "read_only": 1,
+   "default": "직접 입력",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "is_test",
+   "fieldtype": "Check",
+   "label": "테스트",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "수집 내역 번호",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cancelled_entry",
+   "fieldtype": "Data",
+   "label": "취소한 전표",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 04:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Card Transaction",
+ "owner": "Administrator",
+ "sort_field": "used_at",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Orange",
+   "title": "미처리"
+  },
+  {
+   "color": "Red",
+   "title": "확인 필요"
+  },
+  {
+   "color": "Green",
+   "title": "전표 완료"
+  },
+  {
+   "color": "Gray",
+   "title": "제외"
+  }
+ ],
+ "autoname": "KCT-.YYYY.-.######",
+ "naming_rule": "Expression (old style)",
+ "title_field": "store_name",
+ "allow_import": 1,
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  }
+ ]
+}

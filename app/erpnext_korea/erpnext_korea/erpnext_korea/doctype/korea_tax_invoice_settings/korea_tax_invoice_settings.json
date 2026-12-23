@@ -5,8 +5,15 @@
  "engine": "InnoDB",
  "field_order": [
   "company",
-  "provider",
   "test_mode",
+  "services_section",
+  "provider",
+  "cash_provider",
+  "status_provider",
+  "column_break_services",
+  "purchase_provider",
+  "bank_provider",
+  "card_provider",
   "contact_section",
   "contact_name",
   "contact_email",
@@ -16,12 +23,13 @@
   "popbill_user_id",
   "bolta_section",
   "bolta_api_key",
+  "barobill_section",
+  "barobill_cert_key",
+  "barobill_user_id",
   "collect_section",
-  "collect_purchases",
-  "collect_bank",
-  "column_break_collect",
   "collect_from",
   "collect_error",
+  "card_error",
   "expense_cursor",
   "bank_cursor"
  ],
@@ -36,21 +44,65 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "provider",
-   "fieldtype": "Select",
-   "label": "발행 서비스",
-   "options": "팝빌\n볼타",
-   "reqd": 1,
-   "hidden": 1,
-   "default": "볼타"
-  },
-  {
    "fieldname": "test_mode",
    "fieldtype": "Check",
    "label": "테스트 환경",
    "default": "1",
    "in_list_view": 1,
-   "description": "선택하면 국세청에 신고하지 않습니다. 해제하면 실제 세금계산서가 발행됩니다."
+   "description": "선택하면 국세청에 신고하지 않습니다. 해제하면 실제 세금계산서와 현금영수증이 발행됩니다."
+  },
+  {
+   "fieldname": "services_section",
+   "fieldtype": "Section Break",
+   "label": "기능별 서비스",
+   "description": "기능마다 사용할 서비스를 고릅니다. 비워 두면 그 기능을 쓰지 않습니다."
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "전자세금계산서",
+   "options": "볼타\n바로빌\n팝빌",
+   "reqd": 1,
+   "default": "볼타",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cash_provider",
+   "fieldtype": "Select",
+   "label": "현금영수증",
+   "options": "\n볼타\n바로빌",
+   "default": "볼타"
+  },
+  {
+   "fieldname": "status_provider",
+   "fieldtype": "Select",
+   "label": "휴폐업 조회",
+   "options": "\n볼타\n바로빌",
+   "default": "볼타",
+   "description": "사업자 정보 채우기는 볼타에서만 됩니다."
+  },
+  {
+   "fieldname": "column_break_services",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_provider",
+   "fieldtype": "Select",
+   "label": "매입 세금계산서 수집",
+   "options": "\n볼타\n바로빌"
+  },
+  {
+   "fieldname": "bank_provider",
+   "fieldtype": "Select",
+   "label": "은행 입출금 수집",
+   "options": "\n볼타\n바로빌",
+   "description": "은행 계좌에 등록한 계좌번호와 같은 계좌만 가져옵니다."
+  },
+  {
+   "fieldname": "card_provider",
+   "fieldtype": "Select",
+   "label": "법인카드 수집",
+   "options": "\n바로빌"
   },
   {
    "fieldname": "contact_section",
@@ -98,43 +150,48 @@
    "fieldname": "bolta_section",
    "fieldtype": "Section Break",
    "label": "볼타 연동 정보",
-   "depends_on": "eval:doc.provider=='볼타'"
+   "depends_on": "eval:[doc.provider,doc.cash_provider,doc.purchase_provider,doc.bank_provider,doc.status_provider,doc.card_provider].includes('볼타')"
   },
   {
    "fieldname": "bolta_api_key",
    "fieldtype": "Password",
    "label": "API 키",
-   "mandatory_depends_on": "eval:doc.provider=='볼타'",
+   "mandatory_depends_on": "eval:[doc.provider,doc.cash_provider,doc.purchase_provider,doc.bank_provider,doc.status_provider,doc.card_provider].includes('볼타')",
    "description": "테스트 키는 test_, 운영 키는 live_로 시작합니다."
+  },
+  {
+   "fieldname": "barobill_section",
+   "fieldtype": "Section Break",
+   "label": "바로빌 연동 정보",
+   "depends_on": "eval:[doc.provider,doc.cash_provider,doc.purchase_provider,doc.bank_provider,doc.status_provider,doc.card_provider].includes('바로빌')",
+   "description": "회사가 바로빌 연동회원으로 가입되어 있어야 합니다. 공동인증서, 홈택스, 계좌, 카드는 저장한 뒤 위쪽 버튼으로 바로빌 화면에서 등록합니다."
+  },
+  {
+   "fieldname": "barobill_cert_key",
+   "fieldtype": "Password",
+   "label": "연동인증키",
+   "mandatory_depends_on": "eval:[doc.provider,doc.cash_provider,doc.purchase_provider,doc.bank_provider,doc.status_provider,doc.card_provider].includes('바로빌')",
+   "description": "테스트 환경과 운영 환경의 인증키가 다릅니다."
+  },
+  {
+   "fieldname": "barobill_user_id",
+   "fieldtype": "Data",
+   "label": "바로빌 아이디",
+   "mandatory_depends_on": "eval:[doc.provider,doc.cash_provider,doc.purchase_provider,doc.bank_provider,doc.status_provider,doc.card_provider].includes('바로빌')"
   },
   {
    "fieldname": "collect_section",
    "fieldtype": "Section Break",
    "label": "자료 수집",
-   "depends_on": "eval:doc.provider=='볼타'",
-   "description": "볼타 스탠다드 플랜 이상이 필요합니다. 볼타 대시보드에서 홈택스와 은행 계좌를 먼저 연결하세요. 운영 환경에서는 한 시간마다 자동으로 가져옵니다."
-  },
-  {
-   "fieldname": "collect_purchases",
-   "fieldtype": "Check",
-   "label": "매입 세금계산서 가져오기"
-  },
-  {
-   "fieldname": "collect_bank",
-   "fieldtype": "Check",
-   "label": "은행 입출금 가져오기",
-   "description": "은행 계좌에 등록한 계좌번호와 같은 계좌만 가져옵니다."
-  },
-  {
-   "fieldname": "column_break_collect",
-   "fieldtype": "Column Break"
+   "depends_on": "eval:doc.purchase_provider || doc.bank_provider || doc.card_provider",
+   "description": "운영 환경에서는 매입 세금계산서와 은행 입출금을 한 시간마다, 카드 내역을 하루 한 번 자동으로 가져옵니다. 볼타 수집에는 스탠다드 플랜 이상이 필요합니다."
   },
   {
    "fieldname": "collect_from",
    "fieldtype": "Date",
    "label": "수집 시작일",
-   "mandatory_depends_on": "eval:doc.collect_purchases || doc.collect_bank",
-   "description": "이 날짜 이후의 작성일자와 거래일만 가져옵니다."
+   "mandatory_depends_on": "eval:doc.purchase_provider || doc.bank_provider || doc.card_provider",
+   "description": "이 날짜 이후의 자료만 가져옵니다."
   },
   {
    "fieldname": "collect_error",
@@ -143,6 +200,14 @@
    "read_only": 1,
    "no_copy": 1,
    "depends_on": "collect_error"
+  },
+  {
+   "fieldname": "card_error",
+   "fieldtype": "Small Text",
+   "label": "최근 카드 수집 오류",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "card_error"
   },
   {
    "fieldname": "expense_cursor",
@@ -162,7 +227,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-24 02:00:00.000000",
+ "modified": "2026-12-24 04:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Tax Invoice Settings",

@@ -57,7 +57,7 @@ class TestCollect(unittest.TestCase):
 			frappe.delete_doc("Korea Tax Invoice Settings", name, force=True)
 		self.settings = frappe.get_doc(
 			doctype="Korea Tax Invoice Settings", company=self.company, provider="볼타", test_mode=0, bolta_api_key="live_x", contact_name="담당",
-			contact_email="tax@example.com", collect_purchases=1, collect_bank=1, collect_from="2026-01-01",
+			contact_email="tax@example.com", purchase_provider="볼타", bank_provider="볼타", collect_from="2026-01-01",
 		).insert()
 
 	def pages(self, *pages):
@@ -186,7 +186,7 @@ class TestCollect(unittest.TestCase):
 			finally:
 				frappe.destroy()
 
-		self.settings.db_set("collect_bank", 0)
+		self.settings.db_set("bank_provider", "")
 		frappe.db.commit()
 		frappe.db.get_value("Korea Tax Invoice Settings", name, "expense_cursor")
 		with self.pages([expense(601, 61000, 6100)]):

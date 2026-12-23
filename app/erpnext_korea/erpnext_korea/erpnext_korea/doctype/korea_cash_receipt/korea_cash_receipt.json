@@ -9,6 +9,7 @@
   "customer",
   "column_break_1",
   "status",
+  "provider",
   "approval_number",
   "is_test",
   "message",
@@ -65,6 +66,12 @@
    "in_standard_filter": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Data",
+   "label": "발행 서비스",
+   "read_only": 1
   },
   {
    "fieldname": "approval_number",
@@ -135,7 +142,7 @@
   {
    "fieldname": "external_key",
    "fieldtype": "Data",
-   "label": "볼타 발행 키",
+   "label": "서비스 발행 키",
    "hidden": 1,
    "read_only": 1
   },
@@ -149,13 +156,13 @@
   {
    "fieldname": "cancel_key",
    "fieldtype": "Data",
-   "label": "볼타 취소 키",
+   "label": "서비스 취소 키",
    "hidden": 1,
    "read_only": 1
   }
  ],
  "links": [],
- "modified": "2026-12-24 01:00:00.000000",
+ "modified": "2026-12-24 04:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Cash Receipt",

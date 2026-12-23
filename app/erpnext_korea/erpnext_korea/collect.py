@@ -1,4 +1,4 @@
-"""볼타에 쌓인 매입 세금계산서와 은행 입출금을 가져오고, 거래처의 사업자등록 상태를 조회합니다."""
+"""볼타나 바로빌에 쌓인 매입 세금계산서와 은행 입출금을 가져오고, 거래처의 사업자등록 상태를 조회합니다."""
 
 import re
 
@@ -7,7 +7,9 @@ import requests
 from frappe.utils import cint, convert_utc_to_timezone, flt, get_datetime, getdate, today
 from frappe.utils.synchronization import filelock
 
+from erpnext_korea import barobill
 from erpnext_korea.business_number import digits, is_valid
+from erpnext_korea.providers import ServiceError
 from erpnext_korea.vat import KOREA
 
 URL = "https://xapi.bolta.io/v1"
@@ -40,17 +42,12 @@ DOCTYPE = "Korea Purchase Tax Invoice"
 SETTINGS = "Korea Tax Invoice Settings"
 
 
-class BoltaError(frappe.ValidationError):
-	code = None
-	status = None  # 응답을 받지 못했으면 비어 있습니다.
-
-
 def _call(settings, method, path, **kwargs):
 	auth = (settings.get_password("bolta_api_key"), "")
 	try:
 		response = requests.request(method, URL + path, auth=auth, timeout=30, **kwargs)
 	except requests.RequestException as e:
-		raise BoltaError(f"볼타에 연결하지 못했습니다. 잠시 후 다시 시도하세요. ({type(e).__name__})") from None
+		raise ServiceError(f"볼타에 연결하지 못했습니다. 잠시 후 다시 시도하세요. ({type(e).__name__})") from None
 	try:
 		body = response.json()
 	except ValueError:
@@ -58,18 +55,21 @@ def _call(settings, method, path, **kwargs):
 	if response.ok:
 		return body
 	message = "API 키가 올바르지 않습니다." if response.status_code == 401 else body.get("message") or "요청을 처리하지 못했습니다."
-	error = BoltaError(f"볼타: {message} ({body.get('code') or response.status_code})")
+	error = ServiceError(f"볼타: {message} ({body.get('code') or response.status_code})")
 	error.code, error.status = body.get("code"), response.status_code
 	raise error
 
 
-def _bolta_settings(company=None):
+def service_settings(company, field, provider=None):
+	"""기능마다 고른 서비스가 있는 설정입니다. provider를 주면 그 서비스를 골랐는지도 확인합니다."""
 	company = company or frappe.defaults.get_user_default("Company")
-	filters = {"provider": "볼타"}
-	name = frappe.db.exists(SETTINGS, {**filters, "company": company}) if company else None
-	if not name:
-		frappe.throw("전자세금계산서 설정에서 회사의 볼타 API 키를 먼저 등록하세요.")
-	return frappe.get_doc(SETTINGS, name)
+	name = frappe.db.exists(SETTINGS, {"company": company}) if company else None
+	settings = frappe.get_doc(SETTINGS, name) if name else None
+	if not settings or not settings.get(field) or (provider and settings.get(field) != provider):
+		label = frappe.get_meta(SETTINGS).get_label(field)
+		choice = f"를 {provider}(으)로" if provider else " 서비스를 먼저"
+		frappe.throw(f"외부 서비스 설정에서 {company or '회사'}의 '{label}'{choice} 고르세요.")
+	return settings
 
 
 # 수집
@@ -87,29 +87,17 @@ def _changes(settings, path, cursor_field, limit, save, errors):
 		params = {"limit": limit, "cursor": cursor, "from": str(settings.collect_from) if settings.collect_from else None}
 		try:
 			page = _call(settings, "GET", path, params=params)
-		except BoltaError as e:
+		except ServiceError as e:
 			if e.code != "INVALID_CURSOR" or restarted:
 				raise
 			cursor, restarted = None, True
 			continue
-		for item in page["items"]:
-			frappe.db.savepoint("korea_collect")
-			try:
-				count += save(item)
-			except BoltaError:  # 설정이 잘못된 경우라 더 받지 않습니다.
-				raise
-			except Exception as e:
-				frappe.db.rollback(save_point="korea_collect")
-				frappe.clear_last_message()
-				errors.append(f"볼타 내역 {item.get('id')}: {frappe.utils.strip_html(str(e))[:200] or type(e).__name__}")
-				failed = True
+		added, ok = _save_items(page["items"], save, errors)
+		count, failed = count + added, failed or not ok
 		following = page["nextCursor"]
 		if not failed:
-			# 수집하는 동안 은행 계좌를 등록하면 위치가 초기화됩니다. 그 값을 덮어쓰지 않고 다음 수집에 맡깁니다.
-			if (frappe.db.get_value(SETTINGS, settings.name, cursor_field, for_update=True) or None) != saved:
-				frappe.db.commit()
+			if not _advance(settings, cursor_field, saved, following):
 				return count
-			frappe.db.set_value(SETTINGS, settings.name, cursor_field, following, update_modified=False)
 			saved = following
 		frappe.db.commit()
 		if not page["hasMore"] or following == cursor:
@@ -117,13 +105,61 @@ def _changes(settings, path, cursor_field, limit, save, errors):
 		cursor = following
 
 
+def _save_items(items, save, errors):
+	"""항목마다 따로 저장합니다. 한 건이 잘못돼도 나머지는 저장합니다."""
+	count, ok = 0, True
+	for item in items:
+		frappe.db.savepoint("korea_collect")
+		try:
+			count += save(item)
+		except ServiceError:  # 설정이 잘못된 경우라 더 받지 않습니다.
+			raise
+		except Exception as e:
+			frappe.db.rollback(save_point="korea_collect")
+			frappe.clear_last_message()
+			errors.append(f"내역 {item.get('id')}: {frappe.utils.strip_html(str(e))[:200] or type(e).__name__}")
+			ok = False
+	return count, ok
+
+
+def _advance(settings, field, saved, value):
+	"""다음에 받을 위치를 저장합니다.
+
+	수집하는 동안 은행 계좌를 등록하면 위치가 초기화됩니다. 그 값을 덮어쓰지 않고 다음 수집에 맡깁니다.
+	"""
+	unchanged = (frappe.db.get_value(SETTINGS, settings.name, field, for_update=True) or None) == saved
+	if unchanged:
+		frappe.db.set_value(SETTINGS, settings.name, field, value, update_modified=False)
+	frappe.db.commit()
+	return unchanged
+
+
+def _dated_changes(settings, cursor_field, fetch, save, errors):
+	"""바로빌처럼 날짜로 조회하는 서비스입니다. 어디까지 받았는지 날짜로 기록합니다."""
+	saved = settings.get(cursor_field) or None
+	start, end = barobill.period(saved, settings.collect_from)
+	count, received, before = 0, False, len(errors)
+	for items in fetch(start, end):
+		count, received = count + _save_items(items, save, errors)[0], received or bool(items)
+		frappe.db.commit()
+	# 처음 한 건이라도 받기 전에는 홈택스나 계좌가 아직 연결되지 않은 것일 수 있어 시작일부터 다시 받습니다.
+	if len(errors) == before and (received or saved):
+		_advance(settings, cursor_field, saved, str(end))
+	return count
+
+
 def _comment_once(doc, text):
 	filters = {"reference_doctype": doc.doctype, "reference_name": doc.name, "comment_type": "Info", "content": text}
-	if not frappe.db.exists("Comment", filters):
-		doc.add_comment("Info", text)
+	if frappe.db.exists("Comment", filters):
+		return False
+	doc.add_comment("Info", text)
+	return True
 
 
 def collect_purchases(settings, errors):
+	if settings.purchase_provider == "바로빌":
+		fetch = lambda start, end: barobill.purchases(settings, start, end)  # noqa: E731
+		return _dated_changes(settings, "expense_cursor", fetch, lambda item: _save_purchase(settings, item), errors)
 	return _changes(settings, "/expenses", "expense_cursor", 200, lambda item: _save_purchase(settings, item), errors)
 
 
@@ -136,7 +172,7 @@ def _save_purchase(settings, item):
 	name = frappe.db.exists(DOCTYPE, key)
 	if item["status"] == "REMOVED":
 		if name and _linked_invoice(name):
-			_comment_once(frappe.get_doc(DOCTYPE, name), "볼타에서 삭제된 내역입니다. 연결된 매입 청구서를 확인하세요.")
+			_comment_once(frappe.get_doc(DOCTYPE, name), "수집 서비스에서 삭제된 내역입니다. 연결된 매입 청구서를 확인하세요.")
 		elif name:
 			frappe.delete_doc(DOCTYPE, name, ignore_permissions=True)
 		return 0
@@ -144,20 +180,27 @@ def _save_purchase(settings, item):
 		return 0
 
 	source, supplier = item["taxInvoice"], item["taxInvoice"]["supplier"]
+	# 서비스를 바꾸면 내역 번호가 달라지므로 국세청 승인번호로도 찾습니다.
+	same = {"company": settings.company, "nts_confirm_number": source["ntsTransactionId"], "is_test": key["is_test"]}
+	name = name or frappe.db.exists(DOCTYPE, same)
 	buyer = source["supplied"]
 	if (
 		not settings.test_mode
 		and buyer["identificationNumberType"] == "BUSINESS"
 		and buyer["identificationNumber"] != digits(frappe.get_cached_value("Company", settings.company, "tax_id"))
 	):
-		frappe.throw("볼타 API 키의 사업자와 회사의 사업자등록번호가 다릅니다. 설정을 확인하세요.", BoltaError)
+		frappe.throw("외부 서비스에 등록한 사업자와 회사의 사업자등록번호가 다릅니다. 설정을 확인하세요.", ServiceError)
 	doc = frappe.get_doc(DOCTYPE, name) if name else frappe.get_doc(doctype=DOCTYPE, status="미처리", **key)
 	before = (flt(doc.supply_amount), flt(doc.tax_amount))
+	if name and settings.purchase_provider == "바로빌" and before == (flt(source["totalSupplyCost"]), flt(source["totalTax"])):
+		doc.db_set("external_id", item["id"], update_modified=False)
+		return 0  # 같은 기간을 다시 조회한 것입니다. 볼타로 받은 품목 내역을 요약으로 덮어쓰지 않습니다.
 	number = supplier["identificationNumber"] or ""
 	# 개인의 주민등록번호는 저장하지 않습니다.
 	is_business = supplier["identificationNumberType"] == "BUSINESS"
 	doc.update(
 		{
+			"external_id": item["id"],
 			"nts_confirm_number": source["ntsTransactionId"],
 			"invoice_type": INVOICE_TYPES.get(source["invoiceType"], source["invoiceType"]),
 			"write_date": source["writtenDate"],
@@ -208,19 +251,23 @@ def collect_bank(settings, errors):
 	"""ERPNext의 은행 거래로 저장합니다. 은행 대사 화면에서 바로 쓸 수 있습니다."""
 	accounts, unknown = _bank_accounts(settings.company), set()
 	save = lambda item: _save_bank_transaction(settings, item, accounts, unknown)  # noqa: E731
+	if settings.bank_provider == "바로빌":
+		fetch = lambda start, end: barobill.bank_transactions(settings, start, end, accounts, unknown, errors)  # noqa: E731
+		return _dated_changes(settings, "bank_cursor", fetch, save, errors), unknown
 	return _changes(settings, "/bankAccounts/transactions", "bank_cursor", 500, save, errors), unknown
 
 
 def _save_bank_transaction(settings, item, accounts, unknown):
-	transaction_id = ("bolta-test-" if settings.test_mode else "bolta-") + item["id"]
-	# 사용자가 취소한 거래도 찾아 다시 만들지 않습니다. 볼타의 변경으로 취소한 거래는 번호를 바꿔 구분합니다.
+	prefix = ("barobill-" if settings.bank_provider == "바로빌" else "bolta-") + ("test-" if settings.test_mode else "")
+	transaction_id = prefix + item["id"]
+	# 사용자가 취소한 거래도 찾아 다시 만들지 않습니다. 서비스의 변경으로 취소한 거래는 번호를 바꿔 구분합니다.
 	name = frappe.db.exists("Bank Transaction", {"transaction_id": transaction_id, "company": settings.company})
 	doc = frappe.get_doc("Bank Transaction", name) if name else None
 	if doc and doc.docstatus != 1:
 		return 0
 	if item["status"] == "REMOVED":
 		if doc:
-			_withdraw(doc, "볼타에서 삭제된 거래입니다. 대사 내용을 확인하세요.")
+			_withdraw(doc, "은행 조회 서비스에서 삭제된 거래입니다. 대사 내용을 확인하세요.")
 		return 0
 	if not flt(item["amount"]):
 		return 0
@@ -232,10 +279,13 @@ def _save_bank_transaction(settings, item, accounts, unknown):
 		"deposit": flt(item["amount"]) if item["transactionType"] == "DEPOSIT" else 0,
 		"withdrawal": flt(item["amount"]) if item["transactionType"] == "WITHDRAW" else 0,
 	}
+	if not doc and (received := _received_elsewhere(settings, account, values)):
+		frappe.db.set_value("Bank Transaction", received, "transaction_id", transaction_id, update_modified=False)
+		return 0
 	if doc:
 		if all(doc.get(k) == v for k, v in values.items()):
 			return 0
-		if not _withdraw(doc, "볼타에서 거래일이나 금액이 바뀐 거래입니다. 대사 내용을 확인하세요."):
+		if not _withdraw(doc, "은행 조회 서비스에서 거래일이나 금액이 바뀐 거래입니다. 대사 내용을 확인하세요."):
 			return 0
 	new = frappe.get_doc(
 		doctype="Bank Transaction",
@@ -251,6 +301,16 @@ def _save_bank_transaction(settings, item, accounts, unknown):
 	new.insert()
 	new.submit()
 	return 0 if doc else 1
+
+
+def _received_elsewhere(settings, account, values):
+	"""수집 서비스를 바꾸면 같은 거래가 다른 번호로 다시 옵니다. 이전 서비스로 받은 거래를 찾습니다."""
+	other = ("bolta-" if settings.bank_provider == "바로빌" else "barobill-") + ("test-" if settings.test_mode else "")
+	filters = {"bank_account": account, **values, "docstatus": (">", 0), "transaction_id": ("like", f"{other}%")}
+	for row in frappe.get_all("Bank Transaction", filters, ["name", "transaction_id"], order_by="creation"):
+		replaced = row.transaction_id.endswith(f"-{row.name}")
+		if not replaced and (settings.test_mode or not row.transaction_id.startswith(f"{other}test-")):
+			return row.name
 
 
 def _withdraw(doc, message):
@@ -275,12 +335,12 @@ def _collect(settings):
 				return collect(settings, errors)
 			except Exception as e:  # 한쪽이 실패해도 다른 자료는 가져옵니다.
 				frappe.db.rollback()
-				frappe.log_error("볼타 자료 수집 실패", frappe.get_traceback(), reference_doctype=SETTINGS, reference_name=settings.name)
+				frappe.log_error("외부 자료 수집 실패", frappe.get_traceback(), reference_doctype=SETTINGS, reference_name=settings.name)
 				errors.append(f"{label}: {frappe.utils.strip_html(str(e))[:300] or type(e).__name__}")
 
-		if settings.collect_purchases and (count := run("매입 세금계산서", collect_purchases)) is not None:
+		if settings.purchase_provider and (count := run("매입 세금계산서", collect_purchases)) is not None:
 			messages.append(f"매입 세금계산서 {count}건을 새로 가져왔습니다.")
-		if settings.collect_bank and (result := run("은행 입출금", collect_bank)):
+		if settings.bank_provider and (result := run("은행 입출금", collect_bank)):
 			messages.append(f"은행 거래 {result[0]}건을 새로 가져왔습니다.")
 			if result[1]:
 				messages.append(
@@ -297,32 +357,47 @@ def _collect(settings):
 
 @frappe.whitelist(methods=["POST"])
 def collect_now(company: str | None = None):
-	settings = _bolta_settings(company)
+	company = company or frappe.defaults.get_user_default("Company")
+	name = frappe.db.exists(SETTINGS, {"company": company})
+	settings = frappe.get_doc(SETTINGS, name) if name else None
+	if not settings or not (settings.purchase_provider or settings.bank_provider):
+		frappe.throw("외부 서비스 설정에서 매입 세금계산서나 은행 입출금을 가져올 서비스를 먼저 고르세요.")
 	frappe.has_permission("Purchase Invoice", "create", throw=True)
 	frappe.has_permission("Company", "read", settings.company, throw=True)
-	if not (settings.collect_purchases or settings.collect_bank):
-		frappe.throw("전자세금계산서 설정에서 가져올 자료를 선택하세요.")
-	messages = _collect(settings)
-	for path, enabled in (("/expenses:sync", settings.collect_purchases), ("/bankAccounts:sync", settings.collect_bank)):
-		if not enabled:
+	messages, requested = _collect(settings), False
+	for path, provider in (("/expenses:sync", settings.purchase_provider), ("/bankAccounts:sync", settings.bank_provider)):
+		if provider != "볼타":
 			continue
+		requested = True
 		try:
 			_call(settings, "POST", path)
-		except BoltaError as e:
+		except ServiceError as e:
 			if e.code not in ("SYNC_IN_PROGRESS", "RATE_LIMITED"):
 				messages.append(str(e))
-	messages.append("볼타에 최신 내역 수집을 요청했습니다. 몇 분 뒤 다시 누르면 새 내역이 들어옵니다.")
+	if requested:
+		messages.append("볼타에 최신 내역 수집을 요청했습니다. 몇 분 뒤 다시 누르면 새 내역이 들어옵니다.")
 	frappe.msgprint("<br>".join(frappe.utils.escape_html(m) for m in messages), title="자료 수집", indicator="green")
 
 
 def collect_all():
 	"""운영 환경으로 설정한 회사의 내역을 한 시간마다 가져옵니다. 오류는 설정 화면에 남습니다."""
-	for name in frappe.get_all(SETTINGS, {"provider": "볼타", "test_mode": 0}, pluck="name"):
+	for name in frappe.get_all(SETTINGS, {"test_mode": 0}, pluck="name"):
+		settings = frappe.get_doc(SETTINGS, name)
+		if not (settings.purchase_provider or settings.bank_provider):
+			continue
 		try:
-			_collect(frappe.get_doc(SETTINGS, name))
+			_collect(settings)
 		except Exception:
 			frappe.db.rollback()
-			frappe.log_error("볼타 자료 수집 실패", frappe.get_traceback(), reference_doctype=SETTINGS, reference_name=name)
+			frappe.log_error("외부 자료 수집 실패", frappe.get_traceback(), reference_doctype=SETTINGS, reference_name=name)
+
+
+@frappe.whitelist(methods=["POST"])
+def barobill_url(company: str, kind: str):
+	"""카드, 계좌, 홈택스, 공동인증서를 등록하는 바로빌 화면 주소입니다. 비밀번호는 바로빌에만 입력합니다."""
+	settings = frappe.get_doc(SETTINGS, {"company": company})
+	settings.check_permission("write")
+	return barobill.client(settings).url(*barobill.URLS[kind])
 
 
 def reset_bank_cursor(doc, method=None):
@@ -555,8 +630,12 @@ def _party_with_number(doctype, name):
 @frappe.whitelist(methods=["POST"])
 def check_business_status(doctype: str, name: str):
 	doc = _party_with_number(doctype, name)
-	body = {"businessRegistrationNumber": digits(doc.tax_id)}
-	result = _call(_bolta_settings(), "POST", "/businessRegistrationStatuses:check", json=body)
+	settings = service_settings(None, "status_provider")
+	if settings.status_provider == "바로빌":
+		result = barobill.business_status(settings, digits(doc.tax_id))
+	else:
+		body = {"businessRegistrationNumber": digits(doc.tax_id)}
+		result = _call(settings, "POST", "/businessRegistrationStatuses:check", json=body)
 	registration, taxation = result["registration"], result.get("taxation") or {}
 	status = BUSINESS_STATUS.get(registration["status"], "국세청에 등록되지 않은 번호")
 	parts = [status]
@@ -583,9 +662,10 @@ def split_address(address):
 
 @frappe.whitelist(methods=["POST"])
 def fill_business_profile(doctype: str, name: str):
-	"""비어 있는 칸만 채웁니다."""
+	"""비어 있는 칸만 채웁니다. 볼타만 제공하는 기능입니다."""
 	doc = _party_with_number(doctype, name)
-	profile = _call(_bolta_settings(), "GET", f"/businessProfiles/{digits(doc.tax_id)}")
+	settings = service_settings(None, "status_provider", "볼타")
+	profile = _call(settings, "GET", f"/businessProfiles/{digits(doc.tax_id)}")
 	industry, contact = profile.get("industry") or {}, profile.get("contact") or {}
 	filled, masked = [], []
 	for field, label, value in (

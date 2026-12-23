@@ -32,9 +32,14 @@ doc_events = {
 		"on_submit": "erpnext_korea.collect.on_submit_purchase_invoice",
 		"on_cancel": "erpnext_korea.collect.on_cancel_purchase_invoice",
 	},
+	"Journal Entry": {
+		"on_submit": "erpnext_korea.card.on_submit_journal_entry",
+		"on_cancel": "erpnext_korea.card.on_cancel_journal_entry",
+	},
 	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
 }
 scheduler_events = {
+	"cron": {"30 8 * * *": ["erpnext_korea.card.collect_all"]},
 	"hourly": [
 		"erpnext_korea.tax_invoice.refresh_pending",
 		"erpnext_korea.cash_receipt.refresh_pending",

@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 04:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "card_name",
+  "company",
+  "issuer",
+  "card_number",
+  "column_break_1",
+  "employee",
+  "payment_account",
+  "disabled",
+  "card_key",
+  "collected_to"
+ ],
+ "fields": [
+  {
+   "fieldname": "card_name",
+   "fieldtype": "Data",
+   "label": "카드 이름",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "issuer",
+   "fieldtype": "Data",
+   "label": "카드사",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "card_number",
+   "fieldtype": "Data",
+   "label": "카드번호",
+   "in_list_view": 1,
+   "description": "앞 4자리와 뒤 4자리만 남기고 저장합니다."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "사용자",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "payment_account",
+   "fieldtype": "Link",
+   "label": "결제 계정",
+   "options": "Account",
+   "reqd": 1,
+   "description": "신용카드는 미지급금, 체크카드는 연결된 예금 계정을 고릅니다.",
+   "link_filters": "[[\"Account\",\"is_group\",\"=\",0]]"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "사용 안 함",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "card_key",
+   "fieldtype": "Data",
+   "label": "카드 구분값",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "collected_to",
+   "fieldtype": "Date",
+   "label": "수집한 날짜",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 04:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Company Card",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KCC-.####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "card_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "card_name,card_number,issuer",
+ "allow_import": 1,
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "import": 1
+  }
+ ]
+}

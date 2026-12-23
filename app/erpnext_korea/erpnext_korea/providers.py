@@ -1,6 +1,12 @@
-"""발행 서비스별 전송 코드. 서비스를 추가할 때는 issue와 status를 가진 클래스를 만들어 PROVIDERS에 넣습니다."""
+"""발행 서비스별 전송 코드. 서비스를 추가할 때는 issue와 status를 가진 클래스를 만들어 tax_invoice.PROVIDERS에 넣습니다."""
 
+import frappe
 import requests
+
+
+class ServiceError(frappe.ValidationError):
+	code = None
+	status = None  # 응답을 받지 못했으면 비어 있습니다. 400번대이면 서비스가 요청을 거절한 것이 확실합니다.
 
 
 class IssueRejected(Exception):
@@ -181,5 +187,3 @@ class Bolta:
 		number = response.json().get("ntsTransactionId")
 		return {"status": "전송 성공" if number else "전송 중", "external_key": external_key, "nts_confirm_number": number}
 
-
-PROVIDERS = {"팝빌": Popbill, "볼타": Bolta}
