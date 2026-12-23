@@ -19,6 +19,7 @@ doctype_js = {
 	"Customer": "public/js/party.js",
 	"Supplier": "public/js/party.js",
 	"Address": "public/js/address.js",
+	"Employee Advance": "public/js/employee_advance.js",
 }
 doc_events = {
 	"Sales Invoice": {"before_cancel": ["erpnext_korea.tax_invoice.block_cancel", "erpnext_korea.cash_receipt.block_cancel"]},
@@ -41,7 +42,12 @@ doc_events = {
 	},
 	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
 	"Employee": {"validate": "erpnext_korea.filing.validate_employee"},
-	"Salary Slip": {"validate": "erpnext_korea.payroll.validate_slip", "before_submit": "erpnext_korea.payroll.check_settlement"},
+	"Salary Slip": {
+		"validate": "erpnext_korea.payroll.validate_slip",
+		"before_submit": "erpnext_korea.payroll.check_settlement",
+		"on_submit": "erpnext_korea.payroll.book_accrual",
+		"on_cancel": "erpnext_korea.payroll.reverse_accrual",
+	},
 }
 scheduler_events = {
 	"cron": {"30 8 * * *": ["erpnext_korea.card.collect_all"]},
@@ -53,6 +59,9 @@ scheduler_events = {
 	]
 }
 override_doctype_class = {"Notification": "erpnext_korea.alimtalk.KoreaNotification"}
+extend_doctype_class = {"Salary Slip": "erpnext_korea.payroll.KoreaSalarySlip"}
+# ERPNext v16의 은행 업무 화면이 Frappe v16에 없는 이 함수를 불러 영어로 나옵니다.
+override_whitelisted_methods = {"frappe.translate.get_boot_translations": "erpnext_korea.korea.get_boot_translations"}
 regional_overrides = {
 	"Korea, Republic of": {
 		"hrms.payroll.doctype.salary_slip.salary_slip.apply_regional_deductions": "erpnext_korea.payroll.add_deductions",

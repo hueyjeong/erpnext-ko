@@ -396,6 +396,20 @@ index a089858..721a21f 100644
  			"info"
  		);
  	},
+diff --git a/erpnext/accounts/doctype/bank_statement_import/bank_statement_import.py b/erpnext/accounts/doctype/bank_statement_import/bank_statement_import.py
+index 9a9b8af..0a19a77 100644
+--- a/erpnext/accounts/doctype/bank_statement_import/bank_statement_import.py
++++ b/erpnext/accounts/doctype/bank_statement_import/bank_statement_import.py
+@@ -78,7 +78,8 @@ class BankStatementImport(DataImport):
+ 			self.import_file, self.google_sheets_url
+ 		)
+ 
+-		if "Bank Account" not in json.dumps(preview["columns"]):
++		# 파일로 올리면 화면에서 고른 계좌를 가져올 때 채웁니다.
++		if not self.import_file and "Bank Account" not in json.dumps(preview["columns"]):
+ 			frappe.throw(_("Please add the Bank Account column"))
+ 
+ 		from frappe.utils.background_jobs import is_job_enqueued
 diff --git a/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py b/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py
 index 0860bb5..30b6898 100644
 --- a/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py
@@ -540,6 +554,20 @@ index 7a64b32..7a2416e 100644
  		get_query: { filters: { report_type: PL_REPORT_NAME, disabled: 0 } },
  	},
  	{
+diff --git a/erpnext/accounts/utils.py b/erpnext/accounts/utils.py
+index 46885d9..6ed722b 100644
+--- a/erpnext/accounts/utils.py
++++ b/erpnext/accounts/utils.py
+@@ -1775,7 +1775,8 @@ def get_coa(doctype, parent, is_root=None, chart=None):
+ 	chart = chart if chart else frappe.flags.chart
+ 	frappe.flags.chart = chart
+ 
+-	parent = None if parent == _("All Accounts") else parent
++	# 설치 마법사에서는 화면 언어와 서버 언어가 다를 수 있습니다.
++	parent = None if parent in ("All Accounts", _("All Accounts"), _("All Accounts", "ko")) else parent
+ 	accounts = build_tree_from_json(chart)  # returns alist of dict in a tree render-able form
+ 
+ 	# filter out to show data for the selected node only
 diff --git a/erpnext/controllers/accounts_controller.py b/erpnext/controllers/accounts_controller.py
 index b17fc34..df56e70 100644
 --- a/erpnext/controllers/accounts_controller.py
@@ -595,6 +623,27 @@ index 1a3ead1..786c950 100644
  						]
  							.filter(Boolean)
  							.join(" · "),
+diff --git a/erpnext/selling/report/sales_analytics/sales_analytics.py b/erpnext/selling/report/sales_analytics/sales_analytics.py
+index e68ddea..b08f5c6 100644
+--- a/erpnext/selling/report/sales_analytics/sales_analytics.py
++++ b/erpnext/selling/report/sales_analytics/sales_analytics.py
+@@ -153,13 +153,14 @@ class Analytics:
+ 				}
+ 			)
+ 
++		fieldtype = "Currency" if self.filters.value_quantity == "Value" else "Float"
+ 		for end_date in self.periodic_daterange:
+ 			period = self.get_period(end_date)
+ 			self.columns.append(
+-				{"label": _(period), "fieldname": scrub(period), "fieldtype": "Float", "width": 120}
++				{"label": _(period), "fieldname": scrub(period), "fieldtype": fieldtype, "width": 120}
+ 			)
+ 
+-		self.columns.append({"label": _("Total"), "fieldname": "total", "fieldtype": "Float", "width": 120})
++		self.columns.append({"label": _("Total"), "fieldname": "total", "fieldtype": fieldtype, "width": 120})
+ 
+ 	def get_data(self):
+ 		if self.filters.tree_type in ["Customer", "Supplier"]:
 diff --git a/erpnext/setup/setup_wizard/data/country_wise_tax.json b/erpnext/setup/setup_wizard/data/country_wise_tax.json
 index 469b5c7..b49d147 100644
 --- a/erpnext/setup/setup_wizard/data/country_wise_tax.json

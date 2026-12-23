@@ -46,6 +46,13 @@ def add_csv_bom(response, request=None):
 		response.set_data(BOM + data)
 
 
+@frappe.whitelist()
+def get_boot_translations(lang: str | None = None, v: str | None = None):
+	from frappe.translate import get_all_translations
+
+	return get_all_translations(lang or frappe.local.lang)
+
+
 def after_setup_wizard(args=None):
 	"""부가세 끝수는 사사오입으로 계산합니다. 설치 마법사의 기본값은 2.5를 2로 만드는 은행가 반올림입니다."""
 	if frappe.db.get_single_value("System Settings", "country") == "Korea, Republic of":

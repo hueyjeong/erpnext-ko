@@ -226,6 +226,8 @@ def validate_slip(slip, method=None):
 	"""계산할 수 없는 급여를 공제 없이 지급하지 않도록 막습니다."""
 	if not _is_korean(slip):
 		return
+	if slip.is_new() and slip.amended_from:
+		slip.journal_entry = None  # 취소한 급여명세서의 전표 번호가 복사됩니다.
 	kind = frappe.db.get_value("Employee", slip.employee, "kr_income_type")
 	if kind == NONE:
 		return
@@ -328,6 +330,79 @@ def check_settlement(slip, method=None):
 		doc.load_slips(slip)
 		if any(abs(flt(a) - flt(b)) >= 1 for a, b in zip(before, (doc.own_gross, doc.own_income_tax))):
 			frappe.throw(f"연말정산({name})을 확정한 뒤 급여가 바뀌었습니다. 연말정산을 취소하고 다시 계산하세요.")
+
+
+class KoreaSalarySlip:
+	"""급여 앱의 급여명세서에 섞어 씁니다(extend_doctype_class)."""
+
+	def _validate_links(self):
+		# 연장근로나 상여를 취소하고 고치면 예전 금액의 행이 남아 저장이 막힙니다. 새 금액은 저장할 때 다시 들어옵니다.
+		if self.docstatus == 0:
+			for table in ("earnings", "deductions"):
+				sources = [r.additional_salary for r in self.get(table) if r.additional_salary]
+				cancelled = sources and frappe.get_all("Additional Salary", {"name": ("in", sources), "docstatus": 2}, pluck="name")
+				if cancelled:
+					self.set(table, [r for r in self.get(table) if r.additional_salary not in cancelled])
+		super()._validate_links()
+
+	def add_tax_components(self):
+		super().add_tax_components()
+		if _is_korean(self):  # 소득세는 따로 계산하므로 급여 체계에 세금 항목이 없다는 안내가 필요 없습니다.
+			notice = frappe._("Added tax components from the Salary Component master as the salary structure didn't have any tax component.")
+			frappe.local.message_log = [m for m in frappe.local.message_log if m.get("message") != notice]
+
+
+def _book(slip, reverse=False):
+	"""급여 일괄 처리가 만드는 급여와 회사 부담금 전표를 급여명세서 하나만큼 만듭니다. reverse면 차변과 대변을 바꿉니다."""
+	entry, rows = frappe.get_doc("Payroll Entry", slip.payroll_entry), []
+	save = entry.make_journal_entry
+	entry.get_sal_slip_list = lambda *args, **kwargs: [frappe._dict(name=slip.name)]
+	entry.make_journal_entry = lambda accounts, *args, **kwargs: rows.extend(accounts)
+	entry.make_accrual_jv_entry([slip])
+	if reverse:
+		debit, credit = "debit_in_account_currency", "credit_in_account_currency"
+		for row in rows:
+			row[debit], row[credit] = row.get(credit, 0), row.get(debit, 0)
+	by_employee = frappe.db.get_single_value("Payroll Settings", "process_payroll_accounting_entry_based_on_employee")
+	if _is_paid(slip) and not by_employee:
+		# 이미 지급했으면 차액을 직원과 따로 정산하므로 직원별 장부에 남깁니다. 지급 전표는 거래처가 필수입니다.
+		by_employee = True
+		for row in rows:
+			if row["account"] == entry.payroll_payable_account:
+				row.update({"party_type": "Employee", "party": slip.employee})
+	remark = f"{slip.employee_name} 급여명세서 {slip.name} {'취소' if reverse else '정정'}"
+	return save(rows, [slip.currency], user_remark=remark, title=remark, submit_journal_entry=True, employee_wise_accounting_enabled=by_employee)
+
+
+def _booked_entry(slip):
+	"""급여 전표까지 만든 급여 일괄 처리입니다. 일괄 처리를 통째로 취소할 때는 급여 앱이 전표를 모두 취소합니다."""
+	if not slip.payroll_entry or not _is_korean(slip):
+		return None
+	filters = {"name": slip.payroll_entry, "docstatus": 1, "salary_slips_submitted": 1}
+	return frappe.db.exists("Payroll Entry", filters)
+
+
+def _is_paid(slip):
+	rows = frappe.get_all("Journal Entry Account", {"reference_type": "Payroll Entry", "reference_name": slip.payroll_entry, "docstatus": 1}, pluck="parent")
+	return bool(rows and frappe.db.exists("Journal Entry", {"name": ("in", rows), "voucher_type": ("in", ("Bank Entry", "Cash Entry"))}))
+
+
+def reverse_accrual(slip, method=None):
+	"""확정한 급여명세서를 취소하면 그 직원 몫의 급여 전표를 되돌립니다."""
+	if _booked_entry(slip) and slip.journal_entry and frappe.db.get_value("Journal Entry", slip.journal_entry, "docstatus") == 1:
+		_book(slip, reverse=True)
+
+
+def book_accrual(slip, method=None):
+	"""일괄 처리를 마친 뒤 따로 확정한 급여명세서(정정본)를 급여 전표에 기록합니다."""
+	if frappe.flags.via_payroll_entry or not _booked_entry(slip):
+		return
+	slip.db_set("journal_entry", _book(slip).name)
+	before = flt(frappe.db.get_value("Salary Slip", slip.amended_from, "net_pay")) if slip.amended_from else 0
+	difference = flt(slip.net_pay) - before
+	if difference and _is_paid(slip):
+		action = "더 지급하고" if difference > 0 else "돌려받고"
+		frappe.msgprint(f"급여 전표를 새 금액으로 고쳤습니다. 이미 지급한 급여이므로 {abs(difference):,.0f}원을 {action} 전표로 기록하세요.")
 
 
 def check_not_paid(employee, date):

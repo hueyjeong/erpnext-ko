@@ -314,23 +314,27 @@ class TestSalarySlip(unittest.TestCase):
 		for text in ("2026년 12월 임금명세서", "조인쇄", "1990-01-01", "3,100,000원 × 15일 ÷ 31일", "연장근로 10시간", "고용보험", f"{slip.net_pay:,.0f}"):
 			self.assertIn(text, html)
 
-	def test_payroll_entry_books_accounts(self):
-		self.employee("한전표", branch=None, department=None, designation=None, grade=None)
-		from hrms.payroll.doctype.payroll_entry.payroll_entry import get_end_date  # noqa: F401 급여 앱이 있는지 함께 확인합니다.
-
+	def payroll_entry(self, employee, start, end):
 		entry = frappe.get_doc(
-			doctype="Payroll Entry", company=COMPANY, payroll_frequency="Monthly", posting_date="2027-01-31", start_date="2027-01-01", end_date="2027-01-31",
+			doctype="Payroll Entry", company=COMPANY, payroll_frequency="Monthly", posting_date=end, start_date=start, end_date=end,
 			currency="KRW", exchange_rate=1, salary_slip_based_on_timesheet=0, payroll_payable_account=self.company.default_payroll_payable_account, cost_center=self.company.cost_center,
 			payment_account=self.company.default_bank_account,
 		)
 		entry.fill_employee_details()
-		entry.employees = entry.employees[:1]
+		entry.employees = [r for r in entry.employees if r.employee == employee]
 		entry.insert()
 		entry.submit()
 		entry.reload()
 		if not entry.salary_slips_created:
 			entry.create_salary_slips()
 		entry.submit_salary_slips()
+		return entry
+
+	def test_payroll_entry_books_accounts(self):
+		employee = self.employee("한전표", branch=None, department=None, designation=None, grade=None)
+		from hrms.payroll.doctype.payroll_entry.payroll_entry import get_end_date  # noqa: F401 급여 앱이 있는지 함께 확인합니다.
+
+		entry = self.payroll_entry(employee, "2027-01-01", "2027-01-31")
 		slip = frappe.get_doc("Salary Slip", {"payroll_entry": entry.name})
 		self.assertEqual(slip.docstatus, 1)
 		rows = frappe.get_all("GL Entry", {"company": COMPANY, "posting_date": "2027-01-31", "is_cancelled": 0}, ["account", "debit", "credit"])
@@ -340,3 +344,68 @@ class TestSalarySlip(unittest.TestCase):
 		employer = sum(r.amount for r in slip.employer_contributions)
 		expense = sum(r.debit for r in rows if any(n in r.account for n in ("세금과공과", "보험료")))
 		self.assertTrue(0 < expense < employer)
+
+	def test_corrected_slip_rebooks_accounts(self):
+		"""급여 전표를 만든 뒤 급여명세서를 고치면 장부도 새 금액으로 바뀝니다."""
+		employee, end = self.employee("도정정"), "2027-02-28"
+		overtime = frappe.get_doc(doctype="Korea Overtime", employee=employee, payroll_date=end, overtime_hours=10).insert()
+		overtime.submit()
+		entry = self.payroll_entry(employee, "2027-02-01", end)
+
+		def balance(name):
+			accounts = frappe.get_all("Account", {"company": COMPANY, "account_name": name}, pluck="name")
+			rows = frappe.get_all("GL Entry", {"account": ("in", accounts), "posting_date": end, "is_cancelled": 0}, ["debit", "credit"])
+			return sum(r.credit - r.debit for r in rows)
+
+		def check(slip):
+			employer = sum(r.amount for r in slip.employer_contributions) if slip else 0
+			expected = (slip.net_pay, slip.total_deduction, employer) if slip else (0, 0, 0)
+			self.assertEqual(tuple(balance(n) for n in ("직원 미지급금", "예수금", "미지급비용")), expected)
+
+		slip = frappe.get_doc("Salary Slip", {"payroll_entry": entry.name})
+		check(slip)
+		slip.cancel()
+		check(None)
+		overtime.cancel()
+		frappe.copy_doc(overtime).update({"overtime_hours": 12, "amended_from": overtime.name}).insert().submit()
+		amended = frappe.copy_doc(slip)
+		amended.amended_from = slip.name
+		amended.insert()  # 취소한 연장근로수당 행이 남아 있어도 저장됩니다.
+		self.assertEqual(self.amounts(amended, "earnings")["연장근로수당"], round(slip.earnings[-1].amount * 1.2))
+		self.assertFalse(amended.journal_entry)
+		amended.submit()
+		check(amended)
+		self.assertGreater(amended.net_pay, slip.net_pay)
+		entry.reload()
+		entry.cancel()
+		check(None)
+		self.assertFalse(frappe.db.exists("Salary Slip", {"payroll_entry": entry.name}))
+
+	def test_correction_after_payment_is_settled_with_the_employee(self):
+		employee, end = self.employee("현지급"), "2027-03-31"
+		overtime = frappe.get_doc(doctype="Korea Overtime", employee=employee, payroll_date=end, overtime_hours=10).insert()
+		overtime.submit()
+		entry = self.payroll_entry(employee, "2027-03-01", end)
+		bank = entry.make_bank_entry()
+		bank.update({"cheque_no": "1", "cheque_date": end})
+		bank.submit()
+		slip = frappe.get_doc("Salary Slip", {"payroll_entry": entry.name})
+		slip.cancel()
+		overtime.cancel()
+		amended = frappe.copy_doc(slip)
+		amended.amended_from = slip.name
+		amended.insert()
+		frappe.clear_messages()
+		amended.submit()
+		returned = slip.net_pay - amended.net_pay
+		self.assertIn(f"{returned:,.0f}원을 돌려받고", str(frappe.local.message_log))
+		rows = frappe.get_all("GL Entry", {"account": entry.payroll_payable_account, "posting_date": end, "is_cancelled": 0}, ["party", "debit", "credit"])
+		balance = lambda party: sum(r.debit - r.credit for r in rows if (r.party or None) == party)  # noqa: E731
+		self.assertEqual((balance(employee), balance(None)), (returned, 0))
+		entry.reload()
+		entry.cancel()
+
+	def test_no_tax_component_notice(self):
+		frappe.clear_messages()
+		self.slip(self.employee("무안내"))
+		self.assertNotIn("세금 항목", str(frappe.local.message_log))

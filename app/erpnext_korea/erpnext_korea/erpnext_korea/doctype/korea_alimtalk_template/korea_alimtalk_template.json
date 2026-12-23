@@ -75,7 +75,7 @@
    "fieldtype": "Table",
    "label": "변수에 넣을 값",
    "options": "Korea Alimtalk Template Variable",
-   "description": "예: {{ doc.customer_name }}, {{ doc.get_formatted(\"grand_total\") }}, {{ doc.due_date }}"
+   "description": "예: {{ doc.customer_name }}, {{ frappe.utils.fmt_money(doc.grand_total, precision=0) }}, {{ doc.due_date }}"
   },
   {
    "fieldname": "buttons",

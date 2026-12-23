@@ -23,6 +23,9 @@ class KoreaYearEndSettlement(Document):
 			if latest:
 				frappe.throw(f"{self.employee_name}의 {self.year}년 연말정산이 이미 확정되어 있습니다. 고치려면 '재정산할 문서'에서 {latest}을 고르세요.")
 			frappe.throw("재정산할 문서는 같은 직원과 연도의 확정된 연말정산이어야 합니다.")
+		left = employee.relieving_date
+		if left and getdate(self.payroll_date) > getdate(left):
+			frappe.throw(f"급여 반영일을 퇴사일({left})이나 그 전으로 바꾸세요. 마지막 급여명세서에 반영합니다.")
 		payroll.check_not_paid(self.employee, self.payroll_date)
 		before = self.get_doc_before_save()
 		if before and before.employee != self.employee:

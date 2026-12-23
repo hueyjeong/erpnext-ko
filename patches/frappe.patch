@@ -1,16 +1,53 @@
+diff --git a/frappe/desk/page/setup_wizard/setup_wizard.js b/frappe/desk/page/setup_wizard/setup_wizard.js
+index d7ddcc6..736f9a1 100644
+--- a/frappe/desk/page/setup_wizard/setup_wizard.js
++++ b/frappe/desk/page/setup_wizard/setup_wizard.js
+@@ -577,6 +577,8 @@ frappe.setup.slides_settings = [
+ 		},
+ 
+ 		initialize_fields: function (slide) {
++			// 국가 값을 넣기 전에 연결해야 언어를 바꾼 뒤에도 시간대와 통화가 채워집니다.
++			frappe.setup.utils.bind_region_events(slide);
+ 			const setup_fields = function (slide) {
+ 				frappe.setup.utils.setup_region_fields(slide);
+ 				frappe.setup.utils.setup_language_field(slide);
+@@ -608,7 +610,6 @@ frappe.setup.slides_settings = [
+ 				delete frappe.setup._from_load_messages;
+ 				moment.locale("en");
+ 			}
+-			frappe.setup.utils.bind_region_events(slide);
+ 			frappe.setup.utils.bind_language_events(slide);
+ 		},
+ 	},
+@@ -831,7 +832,10 @@ frappe.setup.utils = {
+ 		slide.get_input("country").on("change", function () {
+ 			let data = frappe.setup.data.regional_data;
+ 			let country = slide.get_input("country").val();
+-			country = country.replace(/\s*\([^)]*\)/, "");
++			// 칸에는 번역된 나라 이름이 보이므로 원래 이름을 찾습니다.
++			country =
++				Object.keys(data.country_info).find((name) => __(name) === country) ||
++				country.replace(/\s*\([^)]*\)/, "");
+ 			if (!(country in data.country_info)) return;
+ 
+ 			let $timezone = slide.get_input("timezone");
 diff --git a/frappe/geo/country_info.json b/frappe/geo/country_info.json
-index 133f3e0..e52e202 100644
+index 133f3e0..160d74b 100644
 --- a/frappe/geo/country_info.json
 +++ b/frappe/geo/country_info.json
-@@ -1470,6 +1470,8 @@
+@@ -1470,7 +1470,12 @@
    "currency": "KRW",
    "currency_fraction_units": 0,
    "currency_name": "Won",
 +  "currency_symbol": "\u20a9",
 +  "date_format": "yyyy-mm-dd",
    "number_format": "#,###",
++  "timezones": [
++   "Asia/Seoul"
++  ],
    "isd": "+82"
   },
+  "Kuwait": {
 diff --git a/frappe/public/js/frappe/form/controls/datepicker_i18n.js b/frappe/public/js/frappe/form/controls/datepicker_i18n.js
 index 6e185ad..464bbf0 100644
 --- a/frappe/public/js/frappe/form/controls/datepicker_i18n.js
@@ -60,6 +97,19 @@ index 6e185ad..464bbf0 100644
 +		firstDay: 0,
 +	};
 +})(jQuery);
+diff --git a/frappe/public/js/frappe/form/controls/float.js b/frappe/public/js/frappe/form/controls/float.js
+index cdfe435..540feae 100644
+--- a/frappe/public/js/frappe/form/controls/float.js
++++ b/frappe/public/js/frappe/form/controls/float.js
+@@ -20,6 +20,8 @@ frappe.ui.form.ControlFloat = class ControlFloat extends frappe.ui.form.ControlI
+ 	get_number_format() {
+ 		if (
+ 			this.df.fieldtype === "Rating" ||
++			// 소수 자리가 없는 통화(원)의 형식을 쓰면 0.25%가 0으로 보입니다.
++			this.df.fieldtype === "Percent" ||
+ 			(this.df.fieldtype === "Float" && (!this.df.options?.trim() || this.df.is_virtual))
+ 		)
+ 			return;
 diff --git a/frappe/public/js/frappe/utils/number_systems.js b/frappe/public/js/frappe/utils/number_systems.js
 index ee04dd8..5d5da6e 100644
 --- a/frappe/public/js/frappe/utils/number_systems.js

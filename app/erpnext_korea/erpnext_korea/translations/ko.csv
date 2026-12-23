@@ -1175,3 +1175,64 @@ Export as image,이미지로 내보내기
 Half day,반차
 On leave,휴가 중
 Back {0},{0} 복귀
+Receive,입금
+Left,퇴사,Employee
+Job Title,공고 제목,Job Opening
+Component,급여 항목,Salary Detail
+Account Name,계좌 이름,Bank Account
+Account Type,계좌 유형,Bank Account
+Account Subtype,계좌 하위 유형,Bank Account
+Account Details,계좌 정보,Bank Account
+Ledger,원장
+Legal,법무
+Account Breakdown,계정별
+Growth,증감률
+File Format,파일 형식
+Match Against Voucher,전표와 맞추기
+Create Voucher,전표 만들기
+Update Bank Transaction,은행 거래 수정
+Customer ID,고객
+Supplier ID,공급업체
+Ready to Send,발송 준비됨
+Base and Variable,기본급과 변동급
+Cover,커버 이미지
+Headline,한 줄 소개
+Condition Examples,조건 예시
+Half Day/Other Half Absent,반일 휴가·나머지 결근
+Half Day/Other Half Present,반일 휴가·나머지 출근
+Employee Self Service,직원 셀프서비스
+Sample Template,예시 템플릿
+Territory Wise,지역별
+Existing Chart,기존 차트
+All Companies,모든 회사
+Missing Accounts,빠진 계정
+Filtered Accounts,필터링된 계정
+In Location,사용 중
+--Select a group--,--그룹 선택--
+--Select a period--,--기간 선택--
+Enabled Items only,사용 중인 품목만
+Disabled Items only,사용 중지된 품목만
+Where Used,사용처
+Last 6 months,최근 6개월
+Backward,역방향
+Planned Date,계획일
+New Card,새 카드
+Existing Card,기존 카드
+Grey,회색
+Retail,소매
+Wholesale / Distribution,도매·유통
+E-commerce,전자상거래
+Services / Consulting,서비스·컨설팅
+Construction / Real Estate,건설·부동산
+Technology / Software,기술·소프트웨어
+Healthcare,의료
+Food & Beverage,식음료
+Excel / Spreadsheets,엑셀
+Nothing yet - starting fresh,없음 (처음 시작)
+My own business,내 사업체
+A company I work for,다니는 회사
+A client I'm consulting for,컨설팅하는 고객사
+Education,교육
+Education,학력,Employee
+salaries,급여
+withheld salaries,보류한 급여

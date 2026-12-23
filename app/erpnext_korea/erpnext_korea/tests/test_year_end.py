@@ -212,6 +212,10 @@ class TestYearEndSettlement(unittest.TestCase):
 		last = self.slip(employee, "2026-06-01", "2026-06-30")
 		with self.assertRaisesRegex(frappe.ValidationError, "확정하지 않은 것이 있습니다"):
 			self.settle(employee)
+		frappe.db.set_value("Employee", employee, "relieving_date", "2026-06-18")
+		with self.assertRaisesRegex(frappe.ValidationError, "퇴사일"):
+			self.settle(employee, **values)
+		frappe.db.set_value("Employee", employee, "relieving_date", None)
 		doc = self.settle(employee, **values)
 		self.assertEqual((doc.slip_months, doc.own_gross), (2, 6_100_000))
 		self.assertEqual(doc.paid_tax, self.amounts(last)["소득세"] * 2)
