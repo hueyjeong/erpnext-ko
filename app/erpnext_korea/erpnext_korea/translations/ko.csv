@@ -13,3 +13,276 @@ Korea Alimtalk Log,알림톡 발송 내역
 Korea Company Card,법인카드
 Korea Card Transaction,카드 사용 내역
 Korea Card VAT Summary,신용카드 매입세액 공제 내역
+"<pre>*  *  *  *  *
+┬  ┬  ┬  ┬  ┬
+│  │  │  │  │
+│  │  │  │  └ day of week (0 - 6) (0 is Sunday)
+│  │  │  └───── month (1 - 12)
+│  │  └────────── day of month (1 - 31)
+│  └─────────────── hour (0 - 23)
+└──────────────────── minute (0 - 59)
+
+---
+
+* - Any value
+/ - Step values
+</pre>","<pre>*  *  *  *  *
+┬  ┬  ┬  ┬  ┬
+│  │  │  │  │
+│  │  │  │  └ 요일 (0 - 6) (0은 일요일)
+│  │  │  └───── 월 (1 - 12)
+│  │  └────────── 일 (1 - 31)
+│  └─────────────── 시 (0 - 23)
+└──────────────────── 분 (0 - 59)
+
+---
+
+* - 모든 값
+/ - 간격 값
+</pre>"
+Accounts Payable Standard,매입채무 표준
+Accounts Payable Summary Standard,매입채무 요약 표준
+Accounts Receivable Standard,매출채권 표준
+Accounts Receivable Summary Standard,매출채권 요약 표준
+Active RQ Worker,실행 중인 작업 처리기
+Active Subcontracted Items,진행 중인 외주 품목
+Added as written after the agent's instructions in every new chat. Editable on agents that come with an app.,새 대화를 시작할 때마다 에이전트 지침 뒤에 그대로 추가합니다. 앱에 포함된 에이전트에서도 수정할 수 있습니다.
+Additional Instructions,추가 지침
+"Adds a clear (×) button to Link fields, and to Autocomplete fields when Combobox fields are on. Link fields in Select mode always have it.",연결 필드에 지우기(×) 버튼을 추가합니다. 콤보박스 필드를 켜면 자동 완성 필드에도 추가됩니다. 선택 방식의 연결 필드에는 항상 있습니다.
+Allow multi-currency invoices against single party account,단일 거래처 계정에 다중 통화 청구서 허용
+Average Order Values,평균 발주 금액
+Average Sales Order Value,평균 수주 금액
+Balance Sheet Standard,재무상태표 표준
+Bank and Cash Payment Voucher,입출금 전표
+Cash Flow Statement Standard,현금흐름표 표준
+Cash and Cash Equivalents,현금및현금성자산
+Cheque Printing Format,수표 인쇄 양식
+Company Letterhead,회사 레터헤드
+Company Letterhead - Grey,회사 레터헤드 - 회색
+Conditions will be applied on all the selected items combined.,선택한 모든 품목을 합산하여 조건을 적용합니다.
+Current Tax Liabilities,당기법인세부채
+Customer Balance Confirmation,고객 잔액 확인서
+Customer Bill-wise Pending,고객별 미수 청구서
+Default Work In Progress Warehouse,기본 재공품 창고
+Delivery Note Bordered,납품서 테두리형
+Delivery Note Classic,납품서 클래식
+Delivery Note Modern,납품서 모던
+Delivery Note Modern with Images,납품서 모던 (이미지 포함)
+Detailed Tax Invoice,세금 청구서 상세
+Distribute Additional Costs Based On,추가 비용 배분 기준
+Drop Shipping Format,직배송 양식
+Email Campaign For,이메일 캠페인 대상
+Finance Costs,금융비용
+Financial Ratios Analysis,재무비율 분석
+Financial reports will be generated using GL Entry doctypes (should be enabled if Period Closing Voucher is not posted for all years sequentially or missing),재무 보고서를 총계정원장 항목 DocType으로 생성합니다(기간 마감 전표가 모든 연도에 순차적으로 전기되지 않았거나 누락된 경우 사용해야 합니다)
+General Ledger Standard,총계정원장 표준
+Has Certificate,인증서 보유 여부
+Horizontal Balance Sheet (Columnar),재무상태표 (좌우 배열)
+Horizontal Profit and Loss (Columnar),손익계산서 (좌우 배열)
+"How Link fields to this DocType load their options. Search: fetch matches as the user types. Select: load the whole list once, without a search box (for short lists). Works only with Enable Combobox Fields (Beta) on in System Settings.",이 DocType을 가리키는 연결 필드가 목록을 불러오는 방식입니다. 검색: 입력할 때마다 일치하는 항목을 가져옵니다. 선택: 검색창 없이 전체 목록을 한 번에 불러옵니다(짧은 목록용). 시스템 설정에서 콤보박스 필드 사용(베타)을 켜야 적용됩니다.
+IRS 1099 Form,IRS 1099 양식
+"If <b>Enabled</b> - Reconciliation happens on the <b>Advance Payment posting date</b><br>
+If <b>Disabled</b> - Reconciliation happens on oldest of 2 Dates: <b>Invoice Date</b> or the <b>Advance Payment posting date</b><br>","<b>사용</b>: <b>선수금·선급금 전표일자</b>에 상계됩니다<br>
+<b>사용 중지</b>: <b>청구서 날짜</b>와 <b>선수금·선급금 전표일자</b> 중 빠른 날짜에 상계됩니다<br>"
+"If enabled, do not update serial / batch values in the stock transactions on creation of auto Serial 
+ / Batch Bundle.","사용하면 일련번호 
+ /배치 묶음을 자동으로 생성할 때 재고 거래의 일련번호/배치 값을 업데이트하지 않습니다."
+Intangible Assets,무형자산
+Investment Income,투자수익
+Journal Auditing Voucher,분개 전표 감사용
+Long-term Borrowings,장기차입금
+Long-term Investments,장기투자자산
+Manufactured Items Value,생산 품목 금액
+Minimum quantity should be as per Stock UOM,최소 수량은 재고 단위를 기준으로 해야 합니다
+New Opportunity (Last 1 Month),새 영업 기회 (최근 1개월)
+OTP placeholder should be defined as <code>{{ otp }}</code>,OTP가 들어갈 자리는 <code>{{ otp }}</code> 형식으로 입력하세요
+Only Deduct Tax On Excess Amount,초과 금액에만 세금 공제
+Operating Expenses,영업비용
+Other Current Assets,기타유동자산
+Other Current Liabilities,기타유동부채
+Other Direct Costs,기타직접원가
+Other Non-current Assets,기타비유동자산
+Other Non-current Liabilities,기타비유동부채
+Other Operating Income,기타영업수익
+Other Payables,기타채무
+Other Receivables,기타채권
+P&L Statement Standard,손익계산서 표준
+POS Invoice Bordered,POS 청구서 테두리형
+POS Invoice Classic,POS 청구서 클래식
+POS Invoice Modern,POS 청구서 모던
+POS Invoice Modern with Images,POS 청구서 모던 (이미지 포함)
+"Partial stock can be reserved. For example, If you have a Sales Order of 100 units and the Available Stock is 90 units then a Stock Reservation Entry will be created for 90 units.",재고의 일부만 예약할 수 있습니다. 예를 들어 수주 수량이 100개이고 가용 재고가 90개이면 90개에 대한 재고 예약 내역이 생성됩니다.
+Payment Receipt Voucher,입금 확인증
+Purchase Auditing Voucher,매입 감사용 전표
+Purchase Invoice Bordered,매입 청구서 테두리형
+Purchase Invoice Classic,매입 청구서 클래식
+Purchase Invoice Modern,매입 청구서 모던
+Purchase Invoice Modern with Images,매입 청구서 모던 (이미지 포함)
+Purchase Order Bordered,발주서 테두리형
+Purchase Order Classic,발주서 클래식
+Purchase Order Modern,발주서 모던
+Purchase Order Modern with Images,발주서 모던 (이미지 포함)
+Purchase Orders Count,발주 건수
+Purchase Orders Outstanding,미완료 발주 내역
+Purchase Receipt Serial and Batch Bundle Print,입고 일련번호·배치 인쇄
+Purchase eInvoice,매입 전자 청구서
+Quotation Bordered,견적서 테두리형
+Quotation Classic,견적서 클래식
+Quotation Modern,견적서 모던
+Quotation Modern with Images,견적서 모던 (이미지 포함)
+Request for Quotation Bordered,견적 요청서 테두리형
+Request for Quotation Classic,견적 요청서 클래식
+Request for Quotation Modern,견적 요청서 모던
+Request for Quotation Modern with Images,견적 요청서 모던 (이미지 포함)
+Reserves and Surplus,잉여금
+Return POS Invoice,POS 반품 영수증
+Revenue from Operations,영업수익
+Role Allowed to over bill,초과 청구가 허용된 역할
+Sales Auditing Voucher,매출 감사용 전표
+Sales Invoice Bordered,매출 청구서 테두리형
+Sales Invoice Classic,매출 청구서 클래식
+Sales Invoice Modern,매출 청구서 모던
+Sales Invoice Modern with Images,매출 청구서 모던 (이미지 포함)
+Sales Invoice Return,매출 청구서 반품
+Sales Order Bordered,수주서 테두리형
+Sales Order Classic,수주서 클래식
+Sales Order Modern,수주서 모던
+Sales Order Modern with Images,수주서 모던 (이미지 포함)
+Sales Orders Count,수주 건수
+Sales Orders Outstanding,미완료 수주 내역
+"Scorecard variables can be used, as well as:
+{total_score} (the total score from that period),
+{period_number} (the number of periods to present day)","평가표 변수와 함께 다음 변수를 사용할 수 있습니다:
+{total_score}(해당 기간의 총점),
+{period_number}(현재까지의 기간 수)"
+Select Dispatch Address,발송 주소 선택
+Share Capital,자본금
+Short-term Borrowings,단기차입금
+Show the Image Field as an avatar in Link field dropdowns. Works only with Enable Combobox Fields (Beta) on in System Settings.,연결 필드의 목록에 이미지 필드를 아바타로 표시합니다. 시스템 설정에서 콤보박스 필드 사용(베타)을 켜야 적용됩니다.
+Simplified Tax Invoice,세금 청구서 간이
+Standard Balance Sheet (IFRS),표준 재무상태표 (IFRS)
+Standard Cash Flow Statement (IFRS),표준 현금흐름표 (IFRS)
+Standard Profit and Loss (IFRS),표준 손익계산서 (IFRS)
+Statement of Account,거래처 원장
+Subcontracting Inward Order Count,외주 수탁 주문 건수
+Subcontracting Outward Order Count,외주 위탁 주문 건수
+Supplier Balance Confirmation,공급업체 잔액 확인서
+Supplier Bill-wise Pending,공급업체별 미지급 청구서
+System will notify to increase or decrease quantity or amount,시스템이 수량 또는 금액을 늘리거나 줄이도록 알립니다
+Tangible Assets,유형자산
+Tax Invoice,세금 청구서
+"The percentage you are allowed to bill more against the amount ordered. For example, if the order value is $100 for an item and tolerance is set as 10%, then you are allowed to bill up to $110",주문 금액을 초과하여 청구할 수 있는 비율입니다. 예를 들어 품목의 주문 금액이 $100이고 허용 비율이 10%이면 최대 $110까지 청구할 수 있습니다.
+Total Number of Booked Depreciations,감가상각 기장 총 횟수
+Total System Users,전체 시스템 사용자
+Total Website Users,전체 웹사이트 사용자
+Trade Payables,매입채무
+Trade Receivables,매출채권
+Trial Balance Standard,시산표 표준
+Warehouse Stock Summary,창고별 재고 요약
++ {0} more rows in this document — all print in the real output,이 문서에 {0}개 행이 더 있습니다. 실제 출력에는 모두 인쇄됩니다
+<a href='/banking'>new Banking module</a>,<a href='/banking'>새 은행 업무 모듈</a>
+A tag name cannot start with {0},태그 이름은 {0}(으)로 시작할 수 없습니다.
+Add Invoice,청구서 추가
+Add a tag,태그 추가
+Add assignee,담당자 추가
+Add more now,지금 더 추가
+Additional instructions,추가 지침
+Administration,관리
+Backing up,백업 중
+Boms,BOM
+Calendar Event is set by the appointment and cannot be set by hand.,캘린더 일정은 예약에서 자동으로 지정되므로 직접 입력할 수 없습니다.
+"Cannot change Report Type of {0} from {1} to {2} because Period Closing Voucher {3} has closed a period with ledger entries of the account or its child accounts. Cancel {3} and the Period Closing Vouchers after it, starting with the latest, and try again.",기간 마감 전표 {3}이(가) 이 계정이나 하위 계정의 원장이 있는 기간을 마감했으므로 {0}의 보고서 유형을 {1}에서 {2}(으)로 변경할 수 없습니다. {3}과(와) 그 뒤의 기간 마감 전표를 최근 것부터 취소한 뒤 다시 시도하세요.
+Cannot change Report Type of {0} while the GL Entry Processing Status of Period Closing Voucher {1} is {2}. Try again after it is Completed.,기간 마감 전표 {1}의 총계정원장 항목 처리 상태가 {2}인 동안에는 {0}의 보고서 유형을 변경할 수 없습니다. 완료된 뒤 다시 시도하세요.
+Cannot contain a comma,쉼표를 넣을 수 없습니다
+Cannot contain {0} or {1},{0}이나 {1}을(를) 넣을 수 없습니다
+Cannot merge a node into its own descendants,하위 항목으로 병합할 수 없습니다
+Cannot start with {0},{0}(으)로 시작할 수 없습니다
+Couldn't connect the mailbox,메일함에 연결하지 못했습니다
+Couldn't connect {0},{0}에 연결하지 못했습니다
+Couldn't load email accounts,이메일 계정을 불러오지 못했습니다
+Create tag {0},태그 {0} 만들기
+Create your first invoice to get started.,첫 청구서를 만들어 시작하세요.
+Currency must be same as {0} {1} ({2}),통화는 {0} {1}({2})와 같아야 합니다.
+Delete the version {0}? This cannot be undone.,버전 {0}을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.
+Domains,업종
+Field “{0}” no longer exists on {1},“{0}” 필드가 {1}에 더 이상 없습니다
+"File ""{0}"" was skipped because only {1} uploads are allowed","{1} 파일만 올릴 수 있어 ""{0}"" 파일을 건너뛰었습니다"
+"File ""{0}"" was skipped because only {1} uploads are allowed for DocType ""{2}""","DocType ""{2}""에는 {1} 파일만 올릴 수 있어 ""{0}"" 파일을 건너뛰었습니다"
+"File ""{0}"" was skipped because size exceeds {1} MB","크기가 {1}MB를 넘어 ""{0}"" 파일을 건너뛰었습니다"
+Finished Good Quantity {0} is more than the {1} that the returned components cover. Set it to {1} or less.,완제품 수량 {0}이(가) 반환된 구성 품목으로 만들 수 있는 {1}보다 많습니다. {1} 이하로 입력하세요.
+Go Back,뒤로
+Google sign-in isn't available right now,지금은 Google 로그인을 사용할 수 없습니다
+Half Day,반나절
+"Hi John, 
+
+Can you please provide more details on this...","안녕하세요.
+
+아래 내용을 조금 더 자세히 알려 주시겠어요..."
+Hide quoted text,인용문 숨기기
+"If you have any questions, please get back to us.",궁금한 점이 있으면 회신해 주세요.
+Importing,가져오는 중
+Invalid Parent,잘못된 상위 항목
+Invalid Tag Name,잘못된 태그 이름
+Invite by email,이메일로 초대
+It is fetched from field {0}. Check that {0} is set and has a {1} that you are allowed to access.,"이 값은 {0} 필드에서 가져옵니다. {0}이(가) 입력되어 있고, 접근할 수 있는 {1}이(가) 지정되어 있는지 확인하세요."
+Its models are named {0}/<model>.,모델 이름은 {0}/<모델> 형식입니다.
+"Job Card {0} has no running time log. Start the job, or add a time log with a From Time, then complete it.",작업 카드 {0}에 진행 중인 작업 시간 기록이 없습니다. 작업을 시작하거나 시작 시간이 있는 작업 시간 기록을 추가한 뒤 완료하세요.
+Make Payment,결제하기
+Manage your preferences,내 환경 설정 관리
+Missing Dependency,필요한 구성 요소 없음
+Move to,이동
+Move to {0},{0}(으)로 이동
+No Running Time Log,진행 중인 작업 시간 기록 없음
+No invoices yet,아직 청구서가 없습니다
+"None of this project's {0} tasks went ahead, so there is no progress or workload to show.",이 프로젝트의 작업 {0}개가 모두 취소되어 표시할 진행률과 작업량이 없습니다.
+Note: On checking Is Mandatory the accounting dimension will become mandatory against that specific account for all accounting transactions,참고: 필수를 선택하면 해당 계정의 모든 회계 거래에서 이 회계 차원을 반드시 입력해야 합니다.
+Note: System will not check over-delivery and over-booking for Item {0} as quantity or amount is 0,참고: 품목 {0}의 수량이나 금액이 0이므로 초과 납품과 초과 예약을 확인하지 않습니다.
+Only records belonging to {0} will be deleted,{0}에 속한 기록만 삭제됩니다.
+Only start when the record's fields match these filters.,기록의 필드가 이 필터와 일치할 때만 시작합니다.
+Party Type must be Customer or Supplier,거래처 유형은 고객이나 공급업체여야 합니다.
+Permissions have been customized.,권한 설정이 변경되었습니다.
+Places,장소
+Point Of Sale,POS
+Press Delete to remove,Delete 키를 눌러 삭제
+QZ Tray Connection Active!,QZ Tray에 연결되었습니다.
+Quarter Day,6시간
+Requesting payment against {0} {1} for amount {2},{0} {1}의 {2} 결제를 요청드립니다.
+"Row #{0}: Cannot allocate {1} against {2} {3}, only {4} is remaining",행 #{0}: {2} {3}에 {1}을(를) 배분할 수 없습니다. 남은 금액은 {4}입니다.
+Row #{0}: Only {1} {2} of {3} returned in {4} can still be credited. Invoices or credit notes of {5} already cover the rest.,행 #{0}: {4}에서 반품된 {3} 중 {1} {2}만 더 차감할 수 있습니다. 나머지는 {5}의 청구서나 대변표에 이미 반영되었습니다.
+Row #{0}: {1} {2} must be in the company currency {3}.,행 #{0}: {1} {2}은(는) 회사 통화 {3}여야 합니다.
+"Saturation {0}%, brightness {1}%","채도 {0}%, 밝기 {1}%"
+Search or create a tag,태그 검색 또는 만들기
+Select a type first,유형을 먼저 선택하세요
+Select {0} first,{0}을(를) 먼저 선택하세요
+Set it to a {0} that you are allowed to access.,접근할 수 있는 {0}(으)로 지정하세요.
+Show quoted text,인용문 보기
+Skip all rows,모든 행 건너뛰기
+Thank you,감사합니다
+Thank you for your business!,거래해 주셔서 감사합니다.
+"That isn't the address you entered. Sign in with {0}, or set up manually.",입력한 주소와 다릅니다. {0}(으)로 로그인하거나 직접 설정하세요.
+That isn't the address you entered. Sign in with {0}.,입력한 주소와 다릅니다. {0}(으)로 로그인하세요.
+This document is locked,잠긴 문서입니다
+"To use Serial / Batch feature, enable {0} in {1}.",일련번호/배치 기능을 사용하려면 {1}에서 {0}을(를) 켜세요.
+Toggle error details,오류 상세 펼치기/접기
+Unassign,배정 해제
+Unassign {0} from {1}?,{1}에서 {0}의 배정을 해제하시겠습니까?
+Unassigned {0},{0}의 배정을 해제했습니다
+Viewing {0} ({1}). Editing is off.,{0}({1})을(를) 보는 중입니다. 편집할 수 없습니다.
+You are about to permanently delete data for {0} entries for company {1}.,회사 {1}의 {0}개 항목 데이터를 영구 삭제합니다.
+You are not permitted to access this file.,이 파일에 접근할 권한이 없습니다.
+"You cannot read {0} documents, so there is nothing to preview",{0} 문서를 볼 권한이 없어 미리보기를 표시할 수 없습니다
+You do not have permission to create {0}.,{0}을(를) 만들 권한이 없습니다.
+Your User Permissions require field {0} in row {1} of this {2} record.,사용자 권한에 따라 {2} 기록의 {1}행에 {0} 필드가 필요합니다.
+Your User Permissions require field {0} in this {1} record.,사용자 권한에 따라 {1} 기록에 {0} 필드가 필요합니다.
+added,추가됨
+e.g. doc.status == 'Paid',예: doc.status == 'Paid'
+removed,삭제됨
+visit the workspace,워크스페이스로 이동
+{0} billed of {1} · {2},{1} 중 {0} 청구 · {2}
+{0} {1} must be a group node,{0} {1}은(는) 그룹이어야 합니다
+"{0}: a grid of icons you can arrange, which is what you use today.",{0}: 자유롭게 배치할 수 있는 아이콘 화면입니다. 지금 사용 중인 방식입니다.
+"{0}: your modules sit in a dock, and each one has its own sidebar.","{0}: 모듈이 Dock에 모이고, 모듈마다 사이드바가 따로 있습니다."
+Redesign,새 디자인
+Modern,모던
+Monochrome,흑백
+Striped,줄무늬

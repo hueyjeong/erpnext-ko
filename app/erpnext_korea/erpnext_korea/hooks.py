@@ -8,6 +8,7 @@ required_apps = ["erpnext"]
 after_install = "erpnext_korea.install.after_install"
 after_migrate = "erpnext_korea.install.create_fields"
 
+extend_bootinfo = "erpnext_korea.korea.add_boot_info"
 setup_wizard_complete = "erpnext_korea.korea.after_setup_wizard"
 after_request = ["erpnext_korea.korea.add_csv_bom"]
 jinja = {"methods": ["erpnext_korea.korea.seal_image"]}

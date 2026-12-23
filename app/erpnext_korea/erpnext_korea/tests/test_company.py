@@ -7,6 +7,8 @@ from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_ent
 from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
 from frappe.desk.query_report import run
 
+from erpnext_korea import korea
+
 COMPANY = "재무시험"
 
 
@@ -26,18 +28,18 @@ class TestCompany(unittest.TestCase):
 		rows = frappe.get_all("GL Entry", {"voucher_no": doc.name, "is_cancelled": 0}, ["account", "debit", "credit"])
 		return sorted((frappe.db.get_value("Account", r.account, "account_name"), r.debit - r.credit) for r in rows)
 
-	def report(self, name, template):
+	def report(self, name, template, year="2026", company=COMPANY, accumulated=1):
 		filters = {
-			"company": COMPANY, "filter_based_on": "Fiscal Year", "from_fiscal_year": "2026", "to_fiscal_year": "2026", "period_start_date": "2026-01-01",
-			"period_end_date": "2026-12-31", "periodicity": "Yearly", "report_template": template, "selected_view": "Report", "accumulated_values": 1,
+			"company": company, "filter_based_on": "Fiscal Year", "from_fiscal_year": year, "to_fiscal_year": year, "period_start_date": f"{year}-01-01",
+			"period_end_date": f"{year}-12-31", "periodicity": "Yearly", "report_template": template, "selected_view": "Report", "accumulated_values": accumulated,
 		}
 		result = run(name, filters)
 		period = [c["fieldname"] for c in result["columns"] if c.get("fieldtype") == "Currency"][-1]
 		return {r["account_name"]: r.get(period) for r in result["result"] if isinstance(r, dict) and r.get("account_name")}
 
-	def entry(self, *rows):
+	def entry(self, *rows, date="2026-06-30"):
 		doc = frappe.get_doc(
-			doctype="Journal Entry", company=COMPANY, posting_date="2026-06-30",
+			doctype="Journal Entry", company=COMPANY, posting_date=date,
 			accounts=[
 				{"account": self.account(a), "debit_in_account_currency": max(v, 0), "credit_in_account_currency": max(-v, 0), "cost_center": self.company.cost_center}
 				for a, v in rows
@@ -91,7 +93,52 @@ class TestCompany(unittest.TestCase):
 		missing = [v for k, v in pl.items() if k.startswith("분류되지")]
 		self.assertEqual((missing, pl["Ⅹ. 당기순이익"]), ([-700], 32300))
 
+	def balanced(self, year):
+		bs = self.report("Balance Sheet", "한국식 재무상태표", year)
+		self.assertEqual(bs["자산총계"], bs["부채와자본총계"], (year, bs))
+		return bs
+
+	def test_5_previous_year_and_closing(self):
+		"""결산한 이익을 두 번 더하지 않고, 누적으로 봐도 전년도 손익이 섞이지 않습니다."""
+		if not frappe.db.exists("Fiscal Year", "2025"):
+			frappe.get_doc(doctype="Fiscal Year", year="2025", year_start_date="2025-01-01", year_end_date="2025-12-31").insert()
+		self.entry(("보통예금", 200000), ("상품매출", -200000), date="2025-06-30")
+		for accumulated in (0, 1):
+			self.assertEqual(self.report("Profit and Loss Statement", "한국식 손익계산서", accumulated=accumulated)["Ⅹ. 당기순이익"], 32300)
+		before = {year: self.balanced(year)["자산총계"] for year in ("2025", "2026")}
+		frappe.db.set_single_value("Accounts Settings", "use_legacy_controller_for_pcv", 1)
+		frappe.get_doc(
+			doctype="Period Closing Voucher", company=COMPANY, fiscal_year="2025", transaction_date="2025-12-31", period_start_date="2025-01-01",
+			period_end_date="2025-12-31", closing_account_head=self.account("이월이익잉여금"), remarks="결산", cost_center=self.company.cost_center,
+		).insert().submit()
+		self.assertTrue(frappe.db.exists("GL Entry", {"company": COMPANY, "voucher_type": "Period Closing Voucher", "account": self.account("이월이익잉여금")}))
+		self.assertEqual({year: self.balanced(year)["자산총계"] for year in before}, before)
+		self.assertEqual(self.balanced("2025")["Ⅲ. 이익잉여금"], 200000)
+		self.assertEqual(self.report("Profit and Loss Statement", "한국식 손익계산서", "2025")["Ⅹ. 당기순이익"], 200000)
+
+	def test_6_subgroups_and_disabled_accounts(self):
+		group = frappe.get_doc(doctype="Account", company=COMPANY, account_name="인건비", parent_account=self.account("판매비와관리비"), is_group=1).insert()
+		frappe.get_doc(doctype="Account", company=COMPANY, account_name="잡급", parent_account=group.name).insert()
+		self.entry(("잡급", 7000), ("보통예금", -7000))
+		self.entry(("정기예금", 5000), ("보통예금", -5000))
+		before = self.balanced("2026")
+		frappe.db.set_value("Account", self.account("정기예금"), "disabled", 1)
+		self.assertEqual(self.balanced("2026"), before)
+		self.assertEqual(self.report("Profit and Loss Statement", "한국식 손익계산서")["Ⅳ. 판매비와관리비"], 27000)
+
+	def test_7_company_copied_from_another(self):
+		copy = frappe.get_doc(
+			doctype="Company", company_name="복사회사", abbr="CP", country="Korea, Republic of", default_currency="KRW",
+			create_chart_of_accounts_based_on="Existing Company", existing_company=COMPANY,
+		).insert()
+		copy.reload()
+		names = [copy.default_receivable_account, copy.default_payable_account, copy.default_inventory_account, copy.default_advance_paid_account]
+		self.assertEqual([frappe.db.get_value("Account", n, "account_name") for n in names], ["외상매출금", "외상매입금", "상품", "선급금"])
+
 	def test_4_defaults(self):
-		self.assertEqual(frappe.db.get_default("profit_and_loss_template"), "한국식 손익계산서")
+		frappe.defaults.set_user_default("Company", COMPANY)
+		boot = frappe._dict()
+		korea.add_boot_info(boot)
+		self.assertEqual(boot.default_report_templates, korea.REPORT_TEMPLATES)
 		self.assertTrue(self.company.book_advance_payments_in_separate_party_account)
 		self.assertEqual((self.company.default_receivable_account, self.company.default_payable_account), (self.account("외상매출금"), self.account("외상매입금")))

@@ -383,6 +383,125 @@ index 0000000..d2757a9
 + }
 +}
 \ No newline at end of file
+diff --git a/erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.js b/erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.js
+index a089858..721a21f 100644
+--- a/erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.js
++++ b/erpnext/accounts/doctype/bank_reconciliation_tool/bank_reconciliation_tool.js
+@@ -89,7 +89,7 @@ frappe.ui.form.on("Bank Reconciliation Tool", {
+ 		frm.change_custom_button_type(__("Get Unreconciled Entries"), null, "primary");
+ 
+ 		frm.set_intro(
+-			__("Try the {0} for a better experience.", ["<a href='/banking'>new Banking module</a>"]),
++			__("Try the {0} for a better experience.", [__("<a href='/banking'>new Banking module</a>")]),
+ 			"info"
+ 		);
+ 	},
+diff --git a/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py b/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py
+index 0860bb5..30b6898 100644
+--- a/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py
++++ b/erpnext/accounts/doctype/financial_report_template/financial_report_engine.py
+@@ -99,9 +99,17 @@ class AccountData:
+ 	def has_periods(self) -> bool:
+ 		return len(self.period_values) > 0
+ 
+-	def accumulate_values(self) -> None:
+-		for period_value in self.period_values.values():
+-			period_value.movement += period_value.opening
++	def accumulate_values(self, periods: list[dict]) -> None:
++		# movement accumulates within a fiscal year, never from before the reported periods
++		total, fiscal_year = 0.0, None
++		for period in periods:
++			period_value = self.period_values.get(period["key"])
++			if not period_value:
++				continue
++			if period.get("to_date_fiscal_year") != fiscal_year:
++				total, fiscal_year = 0.0, period.get("to_date_fiscal_year")
++			total += period_value.movement
++			period_value.movement = total
+ 			# closing is accumulated by default
+ 
+ 	def unaccumulate_values(self) -> None:
+@@ -457,7 +465,7 @@ class DataCollector:
+ 		query = (
+ 			frappe.qb.from_(account)
+ 			.select(account.name, account.account_name, account.account_number)
+-			.where(account.disabled == 0)
++			# disabled accounts can still hold balances, leaving them out would unbalance the report
+ 			.where(account.is_group == 0)
+ 		)
+ 
+@@ -727,10 +735,17 @@ class FinancialQueryBuilder:
+ 
+ 			# for legacy reports
+ 			elif accumulated_values:
+-				account_data.accumulate_values()
++				account_data.accumulate_values(self.periods)
+ 			else:
+ 				account_data.unaccumulate_values()
+ 
++	def _is_balance_sheet(self) -> bool:
++		# closed profit is already in the closing account head, so income and expense must stay closed
++		template = self.filters.get("report_template")
++		return bool(template) and (
++			frappe.get_cached_value("Financial Report Template", template, "report_type") == "Balance Sheet"
++		)
++
+ 	def _apply_standard_filters(self, query, table, doctype: str = "GL Entry"):
+ 		# Exclude PCV-generated entries except those posted to a closing-account-head
+ 		# so BS retained earnings survive while P&L reversal entries are filtered out
+@@ -743,7 +758,8 @@ class FinancialQueryBuilder:
+ 			# Account Closing Balance
+ 			is_pcv = table.is_period_closing_voucher_entry == 1
+ 
+-		query = query.where(~is_pcv | table.account.isin(closing_heads))
++		if not self._is_balance_sheet():
++			query = query.where(~is_pcv | table.account.isin(closing_heads))
+ 
+ 		if self.filters.get("project"):
+ 			projects = self.filters.get("project")
+@@ -881,6 +897,9 @@ class FilterExpressionParser:
+ 		if value is None:
+ 			return None
+ 
++		if operator.casefold() == "descendants of":
++			return self._build_descendants_condition(value, table)
++
+ 		field = getattr(table, field_name, None)
+ 		operator_fn = OPERATOR_MAP.get(operator.casefold())
+ 
+@@ -889,6 +908,19 @@ class FilterExpressionParser:
+ 
+ 		return operator_fn(field, value)
+ 
++	@staticmethod
++	def _build_descendants_condition(group_name: str, table):
++		"""Accounts at any depth under the group with this account name, in the account's own company"""
++		child = frappe.qb.DocType("Account").as_("child")
++		group = frappe.qb.DocType("Account").as_("parent_group")
++		return table.name.isin(
++			frappe.qb.from_(child)
++			.inner_join(group)
++			.on((child.company == group.company) & (child.lft > group.lft) & (child.rgt < group.rgt))
++			.where((group.account_name == group_name) & (group.is_group == 1))
++			.select(child.name)
++		)
++
+ 	def _build_logical_condition(self, condition_dict: dict, table):
+ 		"""Build SQL condition from logical {"and/or": [...]} format"""
+ 
+diff --git a/erpnext/accounts/doctype/financial_report_template/financial_report_validation.py b/erpnext/accounts/doctype/financial_report_template/financial_report_validation.py
+index b124705..c1be5ac 100644
+--- a/erpnext/accounts/doctype/financial_report_template/financial_report_validation.py
++++ b/erpnext/accounts/doctype/financial_report_template/financial_report_validation.py
+@@ -477,7 +477,7 @@ class AccountFilterValidator(Validator):
+ 
+ 			normalized_operator = operator.casefold()
+ 
+-			if normalized_operator not in OPERATOR_MAP:
++			if normalized_operator not in OPERATOR_MAP and normalized_operator != "descendants of":
+ 				return _("Invalid operator '{0}'").format(operator)
+ 
+ 			if normalized_operator in ["in", "not in"] and not isinstance(value, list):
 diff --git a/erpnext/accounts/general_ledger.py b/erpnext/accounts/general_ledger.py
 index 1f7d7de..55bd975 100644
 --- a/erpnext/accounts/general_ledger.py
@@ -398,26 +517,26 @@ index 1f7d7de..55bd975 100644
  	debit_credit_diff, trx_cur_debit_credit_diff = get_debit_credit_difference(gl_map, precision)
  
 diff --git a/erpnext/accounts/report/balance_sheet/balance_sheet.js b/erpnext/accounts/report/balance_sheet/balance_sheet.js
-index ae6ff1d..2a87ade 100644
+index ae6ff1d..14adf6d 100644
 --- a/erpnext/accounts/report/balance_sheet/balance_sheet.js
 +++ b/erpnext/accounts/report/balance_sheet/balance_sheet.js
 @@ -20,6 +20,7 @@ frappe.query_reports[BS_REPORT_NAME]["filters"].push(
  		label: __("Report Template"),
  		fieldtype: "Link",
  		options: "Financial Report Template",
-+		default: frappe.defaults.get_default("balance_sheet_template"),
++		default: frappe.boot.default_report_templates?.["Balance Sheet"],
  		get_query: { filters: { report_type: BS_REPORT_NAME, disabled: 0 } },
  	},
  	{
 diff --git a/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js b/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
-index 7a64b32..0cf191e 100644
+index 7a64b32..7a2416e 100644
 --- a/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
 +++ b/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
 @@ -20,6 +20,7 @@ frappe.query_reports[PL_REPORT_NAME]["filters"].push(
  		label: __("Report Template"),
  		fieldtype: "Link",
  		options: "Financial Report Template",
-+		default: frappe.defaults.get_default("profit_and_loss_template"),
++		default: frappe.boot.default_report_templates?.["Profit and Loss Statement"],
  		get_query: { filters: { report_type: PL_REPORT_NAME, disabled: 0 } },
  	},
  	{

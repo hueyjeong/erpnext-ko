@@ -3,11 +3,10 @@
 import frappe
 from erpnext.accounts.doctype.financial_report_template.financial_report_template import _sync_templates_for
 
-from erpnext_korea.korea import set_report_templates, set_transfer_account
+from erpnext_korea.korea import set_transfer_account
 
 
 def execute():
 	_sync_templates_for("erpnext_korea")
 	for name in frappe.get_all("Company", {"country": "Korea, Republic of"}, pluck="name"):
 		set_transfer_account(frappe.get_doc("Company", name))
-		set_report_templates()

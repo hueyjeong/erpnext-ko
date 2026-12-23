@@ -91,8 +91,18 @@ def create_fields():
 	create_custom_fields(fields)
 
 
+def translate_names():
+	"""이름을 고르는 칸에도 번역한 이름을 표시합니다. 저장되는 값은 그대로입니다."""
+	for doctype in ("Print Format", "Print Style", "Letter Head", "Account Category", "Financial Report Template"):
+		make_property_setter(doctype, None, "translated_doctype", 1, "Check", for_doctype=True)
+
+
 def after_install():
+	from erpnext.accounts.doctype.financial_report_template.financial_report_template import _sync_templates_for
+
 	create_fields()
+	_sync_templates_for("erpnext_korea")
+	translate_names()
 	if not frappe.db.exists("Address Template", KOREA):
 		frappe.get_doc(doctype="Address Template", country=KOREA, template=ADDRESS_TEMPLATE).insert()
 	frappe.db.set_value("Language", "ko", "enabled", 1)
