@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_code",
+  "template_name",
+  "column_break_1",
+  "status",
+  "title",
+  "content_section",
+  "content",
+  "variables",
+  "buttons"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_code",
+   "fieldtype": "Data",
+   "label": "템플릿 코드",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "템플릿 이름",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "승인 상태",
+   "options": "승인\n심사 중\n등록\n반려\n중단\n삭제됨",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "강조 제목",
+   "depends_on": "title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "label": "내용"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Long Text",
+   "label": "승인받은 문구",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variables",
+   "fieldtype": "Table",
+   "label": "변수에 넣을 값",
+   "options": "Korea Alimtalk Template Variable",
+   "description": "예: {{ doc.customer_name }}, {{ doc.get_formatted(\"grand_total\") }}, {{ doc.due_date }}"
+  },
+  {
+   "fieldname": "buttons",
+   "fieldtype": "Table",
+   "label": "버튼",
+   "options": "Korea Alimtalk Template Button",
+   "depends_on": "eval:doc.buttons && doc.buttons.length",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Alimtalk Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:template_code",
+ "naming_rule": "By fieldname",
+ "in_create": 1,
+ "title_field": "template_name",
+ "show_title_field_in_link": 1
+}

@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_invoice",
+  "company",
+  "customer",
+  "column_break_1",
+  "status",
+  "approval_number",
+  "is_test",
+  "message",
+  "detail_section",
+  "receipt_type",
+  "recipient",
+  "column_break_2",
+  "supply_amount",
+  "tax_amount",
+  "exempt_amount",
+  "total_amount",
+  "external_key",
+  "cancel_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "매출 청구서",
+   "options": "Sales Invoice",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "고객",
+   "options": "Customer",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "상태",
+   "options": "발행 요청\n확인 필요\n전송 중\n발행 완료\n발행 실패\n취소 중\n취소 완료",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_number",
+   "fieldtype": "Data",
+   "label": "승인번호",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_test",
+   "fieldtype": "Check",
+   "label": "테스트",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "안내",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detail_section",
+   "fieldtype": "Section Break",
+   "label": "발행 내용"
+  },
+  {
+   "fieldname": "receipt_type",
+   "fieldtype": "Data",
+   "label": "발급 유형",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recipient",
+   "fieldtype": "Data",
+   "label": "발급 번호",
+   "description": "개인정보 보호를 위해 일부를 가려 저장합니다.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supply_amount",
+   "fieldtype": "Currency",
+   "label": "공급가액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "부가세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exempt_amount",
+   "fieldtype": "Currency",
+   "label": "면세금액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "합계금액",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_key",
+   "fieldtype": "Data",
+   "label": "볼타 발행 키",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancel_count",
+   "fieldtype": "Int",
+   "label": "취소 요청 횟수",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Cash Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KCR-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "in_create": 1,
+ "title_field": "customer"
+}

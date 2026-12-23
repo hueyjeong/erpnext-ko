@@ -3,6 +3,7 @@
 import frappe
 from frappe.utils import add_to_date, cint, flt, get_datetime, getdate, now_datetime, strip_html
 
+from erpnext_korea import cash_receipt
 from erpnext_korea.business_number import digits, is_valid
 from erpnext_korea.providers import PROVIDERS, IssueRejected
 
@@ -69,6 +70,7 @@ def get_state(sales_invoice: str):
 		settings
 		and invoice.has_permission("submit")
 		and not _blocks_issue(sales_invoice, settings.test_mode)
+		and not cash_receipt.active_receipt(sales_invoice, settings.test_mode)
 		and (not state.amends or _original(invoice, settings))
 	)
 	return state
@@ -107,6 +109,16 @@ def _tax_kind(row, tax, invoice):
 	if not invoice.taxes:
 		return "면세"
 	return "과세" if any(flt(t.rate) for t in invoice.taxes) else "영세"
+
+
+def item_taxes(invoice):
+	for row in invoice.taxes:
+		if frappe.get_cached_value("Account", row.account_head, "account_type") != "Tax":
+			frappe.throw(f"세금 표에 부가세가 아닌 항목이 있습니다: {row.description}. 품목으로 옮긴 뒤 발행하세요.")
+	taxes = {}
+	for row in invoice.item_wise_tax_details:
+		taxes[row.item_row] = taxes.get(row.item_row, 0) + flt(row.amount)
+	return taxes
 
 
 def _check_amendment(reason, original, supply, tax, tax_type, for_update):
@@ -150,13 +162,7 @@ def build(invoice, settings, reason=None, for_update=False):
 		frappe.throw("원화 청구서만 발행할 수 있습니다.")
 	if not invoice.taxes and not invoice.taxes_and_charges:
 		frappe.throw("세금 템플릿이 없습니다. 과세, 영세율, 면세 중 맞는 템플릿을 고른 청구서만 발행할 수 있습니다.")
-	for row in invoice.taxes:
-		if frappe.get_cached_value("Account", row.account_head, "account_type") != "Tax":
-			frappe.throw(f"세금 표에 부가세가 아닌 항목이 있습니다: {row.description}. 품목으로 옮긴 뒤 발행하세요.")
-
-	taxes = {}
-	for row in invoice.item_wise_tax_details:
-		taxes[row.item_row] = taxes.get(row.item_row, 0) + flt(row.amount)
+	taxes = item_taxes(invoice)
 	items = [
 		{
 			"name": row.item_name[:100],
@@ -247,6 +253,8 @@ def issue(sales_invoice: str, test_mode: int, reason: str | None = None):
 	if original := _original(invoice, settings):
 		# 같은 당초 세금계산서를 동시에 수정해 남은 금액보다 많이 취소하지 못하게 합니다.
 		frappe.db.get_value("Korea Tax Invoice", original.name, "name", for_update=True)
+	if receipt := cash_receipt.active_receipt(sales_invoice, settings.test_mode, for_update=True):
+		frappe.throw(f"현금영수증 {receipt.name}을(를) 발행한 청구서입니다. 현금영수증을 취소한 뒤 발행하세요.")
 	data = build(invoice, settings, reason, for_update=True)
 	provider = PROVIDERS[settings.provider](settings)
 	doc = frappe.get_doc(

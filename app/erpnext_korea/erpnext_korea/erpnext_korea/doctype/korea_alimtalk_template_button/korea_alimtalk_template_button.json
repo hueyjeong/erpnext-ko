@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "button_name",
+  "link_type",
+  "link_type_name",
+  "link_mobile",
+  "link_pc",
+  "link_ios",
+  "link_android"
+ ],
+ "fields": [
+  {
+   "fieldname": "button_name",
+   "fieldtype": "Data",
+   "label": "버튼명",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_type",
+   "fieldtype": "Data",
+   "label": "유형",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_type_name",
+   "fieldtype": "Data",
+   "label": "유형 이름",
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_mobile",
+   "fieldtype": "Small Text",
+   "label": "모바일 링크",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_pc",
+   "fieldtype": "Small Text",
+   "label": "PC 링크",
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_ios",
+   "fieldtype": "Small Text",
+   "label": "iOS 링크",
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_android",
+   "fieldtype": "Small Text",
+   "label": "Android 링크",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Alimtalk Template Button",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

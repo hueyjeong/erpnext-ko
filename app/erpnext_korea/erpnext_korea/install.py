@@ -47,6 +47,18 @@ def create_fields():
 				"depends_on": "kr_purchase_tax_invoice",
 			},
 		],
+		"Notification": [
+			{
+				"fieldname": "kr_alimtalk_template",
+				"label": "알림톡 템플릿",
+				"fieldtype": "Link",
+				"options": "Korea Alimtalk Template",
+				"insert_after": "channel",
+				"depends_on": "eval:doc.channel=='SMS'",
+				"link_filters": '[["Korea Alimtalk Template","status","=","승인"]]',
+				"description": "선택하면 문자 대신 카카오 알림톡으로 보냅니다. 아래 메시지 대신 승인받은 문구를 씁니다.",
+			}
+		],
 		"Purchase Taxes and Charges": [
 			{
 				"fieldname": "kr_nondeductible",

@@ -13,13 +13,13 @@ after_request = ["erpnext_korea.korea.add_csv_bom"]
 jinja = {"methods": ["erpnext_korea.korea.seal_image"]}
 
 doctype_js = {
-	"Sales Invoice": "public/js/sales_invoice.js",
+	"Sales Invoice": ["public/js/sales_invoice.js", "public/js/cash_receipt.js"],
 	"Customer": "public/js/party.js",
 	"Supplier": "public/js/party.js",
 	"Address": "public/js/address.js",
 }
 doc_events = {
-	"Sales Invoice": {"before_cancel": "erpnext_korea.tax_invoice.block_cancel"},
+	"Sales Invoice": {"before_cancel": ["erpnext_korea.tax_invoice.block_cancel", "erpnext_korea.cash_receipt.block_cancel"]},
 	("Company", "Customer", "Supplier"): {"validate": "erpnext_korea.business_number.check_tax_id"},
 	("User", "Contact", "Employee", "Lead"): {
 		"before_insert": "erpnext_korea.korea.join_korean_name",
@@ -34,7 +34,15 @@ doc_events = {
 	},
 	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
 }
-scheduler_events = {"hourly": ["erpnext_korea.tax_invoice.refresh_pending", "erpnext_korea.collect.collect_all"]}
+scheduler_events = {
+	"hourly": [
+		"erpnext_korea.tax_invoice.refresh_pending",
+		"erpnext_korea.cash_receipt.refresh_pending",
+		"erpnext_korea.collect.collect_all",
+		"erpnext_korea.alimtalk.refresh_results",
+	]
+}
+override_doctype_class = {"Notification": "erpnext_korea.alimtalk.KoreaNotification"}
 regional_overrides = {
 	"Korea, Republic of": {
 		"erpnext.accounts.doctype.purchase_invoice.purchase_invoice.make_regional_gl_entries": "erpnext_korea.vat.expense_nondeductible_vat"

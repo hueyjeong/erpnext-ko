@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "variable",
+  "value"
+ ],
+ "fields": [
+  {
+   "fieldname": "variable",
+   "fieldtype": "Data",
+   "label": "변수",
+   "in_list_view": 1,
+   "columns": 3,
+   "read_only": 1
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Data",
+   "label": "넣을 값",
+   "in_list_view": 1,
+   "columns": 7
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Alimtalk Template Variable",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

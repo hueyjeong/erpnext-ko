@@ -42,6 +42,7 @@ SETTINGS = "Korea Tax Invoice Settings"
 
 class BoltaError(frappe.ValidationError):
 	code = None
+	status = None  # 응답을 받지 못했으면 비어 있습니다.
 
 
 def _call(settings, method, path, **kwargs):
@@ -58,7 +59,7 @@ def _call(settings, method, path, **kwargs):
 		return body
 	message = "API 키가 올바르지 않습니다." if response.status_code == 401 else body.get("message") or "요청을 처리하지 못했습니다."
 	error = BoltaError(f"볼타: {message} ({body.get('code') or response.status_code})")
-	error.code = body.get("code")
+	error.code, error.status = body.get("code"), response.status_code
 	raise error
 
 

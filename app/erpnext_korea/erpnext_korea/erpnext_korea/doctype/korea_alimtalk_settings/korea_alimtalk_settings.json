@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "test_mode",
+  "account_section",
+  "user_id",
+  "api_key",
+  "column_break_1",
+  "sender_key",
+  "sender",
+  "failover"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "알림톡 사용"
+  },
+  {
+   "fieldname": "test_mode",
+   "fieldtype": "Check",
+   "label": "테스트 모드",
+   "default": "1",
+   "description": "선택하면 알리고에 요청만 하고 실제로는 보내지 않습니다."
+  },
+  {
+   "fieldname": "account_section",
+   "fieldtype": "Section Break",
+   "label": "알리고 계정"
+  },
+  {
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "알리고 아이디",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API 키",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sender_key",
+   "fieldtype": "Password",
+   "label": "발신프로필 키",
+   "mandatory_depends_on": "enabled",
+   "description": "알리고의 카카오채널 관리에서 확인합니다."
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Data",
+   "label": "발신번호",
+   "mandatory_depends_on": "enabled",
+   "description": "알리고에 등록한 발신번호입니다."
+  },
+  {
+   "fieldname": "failover",
+   "fieldtype": "Check",
+   "label": "실패하면 문자로 보내기",
+   "description": "카카오톡을 받을 수 없는 번호에는 같은 내용을 문자로 보냅니다. 문자 요금이 따로 듭니다."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Alimtalk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}
