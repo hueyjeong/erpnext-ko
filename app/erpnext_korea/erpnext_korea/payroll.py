@@ -88,6 +88,11 @@ def get_rate(date):
 	return frappe.get_cached_doc(RATE, name)
 
 
+def is_pension_ended(employee, month_start):
+	"""국민연금은 60세가 된 달까지 냅니다(국민연금법 제6조). 계속 내려면 임의계속가입을 신청해야 합니다."""
+	return getdate(add_months(employee.date_of_birth, 60 * 12)) < getdate(month_start) and not employee.kr_pension_continued
+
+
 def insurance(slip, employee, pay):
 	"""{보험: (직원 부담, 회사 부담)}입니다.
 
@@ -99,8 +104,7 @@ def insurance(slip, employee, pay):
 	# 1일이 아닌 날에 입사하면 국민연금과 건강보험은 다음 달부터 냅니다(국민연금법 제17조, 국민건강보험법 제69조).
 	joined_midway = joined > start and joined.day != 1
 	base = 0 if employee.kr_pension_base and employee.kr_health_base else monthly_taxable_pay(slip)
-	# 국민연금은 60세가 된 달까지 냅니다(국민연금법 제6조). 계속 내려면 임의계속가입을 신청해야 합니다.
-	pension_ended = getdate(add_months(born, 60 * 12)) < start and not employee.kr_pension_continued
+	pension_ended = is_pension_ended(employee, start)
 	if not (employee.kr_no_pension or pension_ended or (joined_midway and not employee.kr_pension_from_join)):
 		base_pay = floor(employee.kr_pension_base or base, 1000)
 		base_pay = min(max(base_pay, flt(rate.pension_min)), flt(rate.pension_max) or base_pay)
@@ -192,8 +196,8 @@ def freelancer_rate(date, code):
 	code = (code or "").split(" ")[0]
 	if code == "940905":  # 봉사료
 		return 5
-	# 보험설계, 음료배달, 방문판매, 병의원은 3%를 유지합니다.
-	return 3 if getdate(date) < getdate("2027-01-01") or code in ("940906", "940907", "940908", "851101") else 2
+	# 보험설계, 음료배달, 방문판매는 3%를 유지합니다.
+	return 3 if getdate(date) < getdate("2027-01-01") or code in ("940906", "940907", "940908") else 2
 
 
 def _employee(slip):
@@ -223,12 +227,14 @@ def validate_slip(slip, method=None):
 	if not _is_korean(slip):
 		return
 	kind = frappe.db.get_value("Employee", slip.employee, "kr_income_type")
-	if kind == NONE or slip.kr_manual_deductions:
+	if kind == NONE:
+		return
+	if slip.currency != frappe.get_cached_value("Company", slip.company, "default_currency"):
+		frappe.throw("급여는 회사의 기본 통화로 만드세요. 세금 신고가 원화 기준입니다.")
+	if slip.kr_manual_deductions:
 		return
 	if frappe.db.get_single_value("System Settings", "country") != KOREA:
 		frappe.throw("시스템 설정의 국가가 대한민국이 아니어서 세금과 보험료를 계산할 수 없습니다. 시스템 설정에서 국가를 바꾸세요.")
-	if slip.currency != frappe.get_cached_value("Company", slip.company, "default_currency"):
-		frappe.throw("외화 급여의 세금과 보험료는 자동으로 계산할 수 없습니다. '세금과 보험료 직접 입력'을 선택하고 공제 항목을 입력하세요.")
 	if kind != FREELANCER and date_diff(slip.end_date, slip.start_date) + 1 < 28:
 		frappe.throw("간이세액표와 4대보험은 월급을 기준으로 계산합니다. 급여 기간을 한 달로 하거나 '세금과 보험료 직접 입력'을 선택하세요.")
 
@@ -237,8 +243,11 @@ def add_deductions(slip):
 	if not _is_korean(slip):
 		return
 	employee, (regular, bonus) = _employee(slip), taxable_pay(slip)
+	if employee.kr_income_type == FREELANCER:  # 식대 같은 비과세는 근로소득에만 적용합니다.
+		regular, bonus = sum(flt(slip.get_amount_based_on_payment_days(r)[0]) for r in slip.earnings if not r.do_not_include_in_total), 0
 	pay = regular + bonus
-	slip.update({"kr_taxable_pay": regular, "kr_bonus_pay": bonus, "kr_overtime_note": _overtime_note(slip)})
+	slip.update({"kr_taxable_pay": regular, "kr_bonus_pay": bonus, "kr_overtime_note": _overtime_note(slip), "kr_income_type": employee.kr_income_type})
+	slip.kr_business_code = employee.kr_business_code if employee.kr_income_type == FREELANCER else None
 	if employee.kr_income_type == NONE or slip.kr_manual_deductions:
 		return
 	amounts = dict.fromkeys(DEDUCTIONS, 0)
@@ -275,6 +284,22 @@ def add_employer_contributions(slip):
 	_set_rows(slip, "employer_contributions", amounts)
 
 
+def attributed_month(slip):
+	"""귀속연월입니다. 26일부터 25일까지처럼 두 달에 걸친 급여는 끝나는 달의 급여로 봅니다."""
+	return getdate(slip.end_date).strftime("%Y-%m")
+
+
+def paid_month(slip):
+	"""신고할 지급연월입니다. 근로소득을 해를 넘겨 지급하면 정해진 날에 지급한 것으로 봅니다(소득세법 제135조).
+
+	1~11월분은 그해 12월, 12월분은 다음 해 2월까지 지급하지 않았을 때 2월입니다.
+	"""
+	month, paid = attributed_month(slip), getdate(slip.posting_date).strftime("%Y-%m")
+	if slip.kr_income_type != EMPLOYEE_TAX or month[:4] >= paid[:4]:
+		return paid
+	return f"{month[:4]}-12" if month[5:] != "12" else min(paid, f"{int(month[:4]) + 1}-02")
+
+
 def excluded_pay(slips):
 	"""{급여명세서: 신고할 총지급액에서 빼는 금액}입니다. 자가운전보조금 같은 실비와 연말정산 환급금이 해당합니다."""
 	components = frappe.get_all("Salary Component", {"kr_not_wage": 1}, ["name", "kr_nontaxable_limit", "is_tax_applicable"])
@@ -291,6 +316,18 @@ def excluded_pay(slips):
 	for (parent, component), amount in paid.items():
 		out[parent] = out.get(parent, 0) + min(amount, limits[component])
 	return out
+
+
+def check_settlement(slip, method=None):
+	"""퇴사자의 마지막 급여가 연말정산할 때와 달라졌으면 확정을 막습니다."""
+	period = ("between", (slip.start_date, slip.end_date))
+	filters = {"employee": slip.employee, "docstatus": 1, "settlement_type": "중도 퇴사", "payroll_date": period}
+	for name in frappe.get_all("Korea Year End Settlement", filters, pluck="name"):
+		doc = frappe.get_doc("Korea Year End Settlement", name)
+		before = (doc.own_gross, doc.own_income_tax)
+		doc.load_slips(slip)
+		if any(abs(flt(a) - flt(b)) >= 1 for a, b in zip(before, (doc.own_gross, doc.own_income_tax))):
+			frappe.throw(f"연말정산({name})을 확정한 뒤 급여가 바뀌었습니다. 연말정산을 취소하고 다시 계산하세요.")
 
 
 def check_not_paid(employee, date):
@@ -357,6 +394,7 @@ def setup(app_name=None):
 	_component("식대", "KMEAL", "Earning", kr_nontaxable_limit=200000, kr_ordinary_wage=1)
 	for name, abbr in ((OVERTIME, "KOT"), (NIGHT, "KNT"), (HOLIDAY, "KHD")):
 		_component(name, abbr, "Earning", is_tax_applicable=1)
+	_component("연차수당", "KAL", "Earning", is_tax_applicable=1, kr_leave_pay=1)
 	_component("자가운전보조금", "KCAR", "Earning", kr_nontaxable_limit=200000, kr_not_wage=1)
 	for name, abbr in ((YEAR_END_TAX, "KYT"), (YEAR_END_LOCAL, "KYL")):
 		_component(name, abbr, "Deduction")
@@ -384,7 +422,7 @@ def set_accounts(company, company_doc=None):
 	year_end = [name + suffix for name in (YEAR_END_TAX, YEAR_END_LOCAL) for suffix in ("", " 환급")]
 	accounts = {name: (find("예수금"), None) for name in (*DEDUCTIONS, *year_end)}
 	accounts |= {name: (find(expense), find("미지급비용")) for name, _, expense in EMPLOYER.values()}
-	accounts |= {"기본급": (find("급여"), None), "상여금": (find("상여금"), None), "식대": (find("복리후생비"), None), **{name: (find("급여"), None) for name in (OVERTIME, NIGHT, HOLIDAY)}, "자가운전보조금": (find("차량유지비"), None)}
+	accounts |= {"기본급": (find("급여"), None), "상여금": (find("상여금"), None), "식대": (find("복리후생비"), None), **{name: (find("급여"), None) for name in (OVERTIME, NIGHT, HOLIDAY, "연차수당")}, "자가운전보조금": (find("차량유지비"), None)}
 	for name, (account, liability) in accounts.items():
 		if not account or not frappe.db.exists("Salary Component", name):
 			continue

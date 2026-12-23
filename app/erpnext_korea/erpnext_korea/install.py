@@ -132,9 +132,29 @@ BUSINESS_CODES = "\n".join(
 		"940927 관광통역안내사",
 		"940928 어린이통학버스기사",
 		"940929 중고자동차판매원",
-		"851101 병의원",
 	)
 )
+
+
+LEAVE_CODES = "\n".join(
+	(
+		"",
+		"11 개인사정으로 인한 자진퇴사",
+		"12 사업장 이전, 근로조건변동, 임금체불 등으로 자진퇴사",
+		"22 폐업·도산",
+		"23 경영상 필요 및 회사불황으로 인원감축 등에 의한 퇴사",
+		"26 근로자의 귀책사유에 의한 징계해고·권고사직",
+		"31 정년",
+		"32 계약만료, 공사종료",
+		"41 고용보험 비적용, 이중 고용",
+	)
+)
+
+
+def update_payroll_fields():
+	"""새 버전에서 늘어난 급여 칸을 만듭니다."""
+	if "hrms" in frappe.get_installed_apps():
+		create_payroll_fields()
 
 
 def create_payroll_fields():
@@ -158,6 +178,12 @@ def create_payroll_fields():
 		{"fieldname": "kr_no_employment", "label": "고용보험 제외", "fieldtype": "Check", "description": "예: 대표이사와 등기임원", **base},
 		{"fieldname": "kr_no_accident", "label": "산재보험 제외", "fieldtype": "Check", "description": "예: 대표이사", **base},
 		{"fieldname": "kr_monthly_hours", "label": "월 통상임금 산정 시간", "fieldtype": "Float", "default": "209", "description": "주 40시간 근무에 유급 주휴 8시간을 더하면 209시간입니다.", **base},
+		{"fieldname": "kr_filing_section", "label": "4대보험 취득·상실 신고", "fieldtype": "Section Break", "collapsible": 1, **base},
+		{"fieldname": "kr_job_code", "label": "직종 코드 (3자리)", "fieldtype": "Data", "description": "고용·산재보험 신고에 쓰는 한국고용직업분류 소분류입니다. 예: 026 경영지원 사무원"},
+		{"fieldname": "kr_weekly_hours", "label": "주 소정근로시간", "fieldtype": "Float", "default": "40"},
+		{"fieldname": "kr_is_ceo", "label": "대표자", "fieldtype": "Check"},
+		{"fieldname": "kr_filing_column", "fieldtype": "Column Break"},
+		{"fieldname": "kr_leave_code", "label": "상실사유", "fieldtype": "Select", "options": LEAVE_CODES, "description": "퇴사하는 직원만 고릅니다. 실업급여 수급에 영향을 주므로 사실대로 고르세요."},
 	]
 	for before, field in zip(employee, employee[1:]):
 		field.setdefault("insert_after", before["fieldname"])
@@ -169,6 +195,14 @@ def create_payroll_fields():
 				{"fieldname": "kr_employment_stability_rate", "label": "고용안정·직업능력개발 (%)", "fieldtype": "Percent", "precision": "4", "default": "0.25", "insert_after": "kr_insurance_section", "description": "150명 미만 0.25, 150명 이상 우선지원 기업 0.45, 150~999명 0.65, 1,000명 이상 0.85"},
 				{"fieldname": "kr_under_five", "label": "상시 근로자 5명 미만", "fieldtype": "Check", "insert_after": "kr_accident_rate", "description": "연장·야간·휴일근로에 가산수당을 더하지 않고 일한 시간만큼만 계산합니다."},
 				{"fieldname": "kr_accident_rate", "label": "산재보험료율 (%)", "fieldtype": "Percent", "precision": "4", "insert_after": "kr_employment_stability_rate", "description": "근로복지공단이 통지한 업종별 요율에 출퇴근재해 요율 등을 더한 값을 입력합니다."},
+				{"fieldname": "kr_filing_section", "label": "급여 신고 정보", "fieldtype": "Section Break", "insert_after": "kr_under_five", "collapsible": 1},
+				{"fieldname": "kr_tax_office", "label": "관할 세무서 코드 (3자리)", "fieldtype": "Data", "insert_after": "kr_filing_section"},
+				{"fieldname": "kr_hometax_id", "label": "홈택스 아이디", "fieldtype": "Data", "insert_after": "kr_tax_office"},
+				{"fieldname": "kr_filing_number", "label": "법인등록번호", "fieldtype": "Password", "insert_after": "kr_hometax_id", "no_copy": 1, "description": "개인사업자는 대표자의 주민등록번호를 입력합니다. 암호화해 저장합니다."},
+				{"fieldname": "kr_filing_column", "fieldtype": "Column Break", "insert_after": "kr_filing_number"},
+				{"fieldname": "kr_filing_department", "label": "신고 담당 부서", "fieldtype": "Data", "insert_after": "kr_filing_column"},
+				{"fieldname": "kr_filing_person", "label": "신고 담당자", "fieldtype": "Data", "insert_after": "kr_filing_department"},
+				{"fieldname": "kr_filing_phone", "label": "담당자 전화번호", "fieldtype": "Data", "insert_after": "kr_filing_person"},
 			],
 			"Salary Slip": [
 				{"fieldname": "kr_bonus_months", "label": "상여 지급대상기간 (개월)", "fieldtype": "Int", "insert_after": "posting_date", "description": "분기 상여 3, 반기 상여 6처럼 정해진 기간이 있을 때만 입력합니다. 비우면 올해 1월부터(이미 상여를 받았으면 그다음 달부터) 계산합니다."},
@@ -178,6 +212,8 @@ def create_payroll_fields():
 				{"fieldname": "kr_prior_pay", "label": "그 기간의 과세 급여 합계", "fieldtype": "Currency", "insert_after": "kr_prior_months"},
 				{"fieldname": "kr_prior_tax", "label": "그 기간에 뗀 소득세 합계", "fieldtype": "Currency", "insert_after": "kr_prior_pay"},
 				{"fieldname": "kr_overtime_note", "label": "연장·야간·휴일수당 계산식", "fieldtype": "Small Text", "insert_after": "earnings", "read_only": 1, "no_copy": 1, "depends_on": "kr_overtime_note"},
+				{"fieldname": "kr_income_type", "label": "소득 구분", "fieldtype": "Data", "insert_after": "kr_calculation_note", "read_only": 1, "no_copy": 1, "description": "이 급여를 계산할 때의 소득 구분입니다."},
+				{"fieldname": "kr_business_code", "label": "업종", "fieldtype": "Data", "insert_after": "kr_income_type", "read_only": 1, "no_copy": 1, "depends_on": "kr_business_code"},
 				{"fieldname": "kr_taxable_pay", "label": "과세 급여 (상여 제외)", "fieldtype": "Currency", "insert_after": "gross_pay", "read_only": 1, "no_copy": 1},
 				{"fieldname": "kr_bonus_pay", "label": "과세 상여", "fieldtype": "Currency", "insert_after": "kr_taxable_pay", "read_only": 1, "no_copy": 1},
 				{"fieldname": "kr_calculation_note", "label": "수당 계산 방법", "fieldtype": "Small Text", "insert_after": "kr_overtime_note", "allow_on_submit": 1, "description": "임금명세서에 더 적을 계산 방법입니다. 연장·야간·휴일근로 문서로 넣은 수당은 자동으로 표시됩니다."},
@@ -186,7 +222,8 @@ def create_payroll_fields():
 				{"fieldname": "kr_nontaxable_limit", "label": "월 비과세 한도", "fieldtype": "Currency", "insert_after": "is_tax_applicable", "depends_on": "eval:doc.type=='Earning'", "description": "한도까지는 비과세, 넘는 금액은 과세합니다. 예: 식대 200,000원"},
 				{"fieldname": "kr_bonus", "label": "상여", "fieldtype": "Check", "insert_after": "kr_nontaxable_limit", "depends_on": "eval:doc.type=='Earning'", "description": "소득세를 지급대상기간의 월평균 급여로 계산합니다."},
 				{"fieldname": "kr_ordinary_wage", "label": "통상임금에 포함", "fieldtype": "Check", "insert_after": "kr_bonus", "depends_on": "eval:doc.type=='Earning'", "description": "연장·야간·휴일수당의 시급을 계산할 때 더합니다. 정기적, 일률적으로 주는 임금이 해당합니다."},
-				{"fieldname": "kr_not_wage", "label": "평균임금에서 제외", "fieldtype": "Check", "insert_after": "kr_ordinary_wage", "depends_on": "eval:doc.type=='Earning'", "description": "자가운전보조금처럼 실제 쓴 비용을 돌려주는 항목입니다. 퇴직금 계산에서 뺍니다."},
+				{"fieldname": "kr_leave_pay", "label": "연차수당", "fieldtype": "Check", "insert_after": "kr_ordinary_wage", "depends_on": "eval:doc.type=='Earning'", "description": "퇴직금을 계산할 때 3개월 임금에서 빼고 따로 입력받습니다."},
+				{"fieldname": "kr_not_wage", "label": "평균임금에서 제외", "fieldtype": "Check", "insert_after": "kr_leave_pay", "depends_on": "eval:doc.type=='Earning'", "description": "자가운전보조금처럼 실제 쓴 비용을 돌려주는 항목입니다. 퇴직금 계산에서 뺍니다."},
 			],
 		}
 	)

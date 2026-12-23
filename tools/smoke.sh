@@ -72,7 +72,7 @@ assert frappe.utils.flt(2.5, 0) == 3, "사사오입이 아님"
 
 import unittest
 
-suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill", "erpnext_korea.tests.test_company", "erpnext_korea.tests.test_payroll", "erpnext_korea.tests.test_severance", "erpnext_korea.tests.test_year_end"])
+suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill", "erpnext_korea.tests.test_company", "erpnext_korea.tests.test_payroll", "erpnext_korea.tests.test_severance", "erpnext_korea.tests.test_year_end", "erpnext_korea.tests.test_filing"])
 assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 print("smoke OK")
 PY

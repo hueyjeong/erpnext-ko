@@ -157,12 +157,12 @@ class TestSalarySlip(unittest.TestCase):
 
 	def test_freelancer_and_none(self):
 		freelancer = self.slip(self.employee("박외주", kr_income_type=payroll.FREELANCER))
-		self.assertEqual(self.amounts(freelancer), {"소득세": 91_500, "지방소득세": 9_150})
+		self.assertEqual(self.amounts(freelancer), {"소득세": 97_500, "지방소득세": 9_750})
 		self.assertFalse(freelancer.employer_contributions)
 		self.assertEqual([payroll.freelancer_rate("2027-01-01", c) for c in (None, "940903 학원강사", "940906 보험설계", "940905 봉사료수취자")], [2, 2, 3, 5])
 		freelancer.delete()
 		january = self.slip(freelancer.employee, paid="2027-01-10")
-		self.assertEqual(self.amounts(january), {"소득세": 61_000, "지방소득세": 6_100})  # 12월에 일해도 1월에 지급하면 2%입니다.
+		self.assertEqual(self.amounts(january), {"소득세": 65_000, "지방소득세": 6_500})  # 12월에 일해도 1월에 지급하면 2%입니다.
 		self.assertFalse(self.slip(self.employee("최제외", kr_income_type=payroll.NONE)).deductions)
 
 	def add(self, employee, component, amount, date="2026-12-31", kind="Earning"):

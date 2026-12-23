@@ -20,6 +20,10 @@ class TestRetirementTax(unittest.TestCase):
 		# 5년, 3억원: 환산급여 7.08억, 공제 151,700,000 + 408,000,000 x 35%, 과세표준 413,500,000 x 40% - 25,940,000
 		self.assertEqual(severance.retirement_tax(300_000_000, 5), 58_108_330)
 
+	def test_service_months(self):
+		for start, end, months in (("2024-12-01", "2026-11-30", 24), ("2024-12-01", "2026-12-01", 25), ("2024-03-04", "2026-12-31", 34), ("2026-01-31", "2026-02-27", 1), ("2026-01-31", "2026-02-28", 1), ("2026-01-31", "2026-03-01", 2)):
+			self.assertEqual(severance.service_months(start, end), months, (start, end))
+
 	def test_service_years(self):
 		for start, end, years in (("2024-03-04", "2026-03-03", 2), ("2024-03-04", "2026-03-04", 3), ("2024-02-29", "2025-02-27", 1), ("2026-01-01", "2026-06-30", 1)):
 			self.assertEqual(severance.service_years(start, end), years, (start, end))
@@ -28,6 +32,7 @@ class TestRetirementTax(unittest.TestCase):
 class TestSeverancePay(unittest.TestCase):
 	setUpClass = classmethod(base.TestSalarySlip.setUpClass.__func__)
 	employee = base.TestSalarySlip.employee
+	renew = base.TestSalarySlip.renew
 	slip = base.TestSalarySlip.slip
 	add = base.TestSalarySlip.add
 	bonus = base.TestSalarySlip.bonus
@@ -82,13 +87,42 @@ class TestSeverancePay(unittest.TestCase):
 		doc = self.make(employee, "2026-11-30")
 		self.assertEqual([r.days for r in doc.wages], [30, 31, 30])
 
+	def test_wage_rules(self):
+		employee = self.employee("국임금", joined="2024-12-01")
+		self.bonus(employee, 12_000_000, "2026-01-31")
+		self.slip(employee, "2026-01-01", "2026-01-31").submit()
+		for month, last in ((10, 31), (11, 30), (12, 31)):
+			if month == 12:
+				self.add(employee, "연차수당", 3_000_000)
+			self.slip(employee, f"2026-{month}-01", f"2026-{month}-{last}").submit()
+		# 1월 급여는 산정기간(1월 16일부터) 전에 시작했지만 상여는 1월 31일에 지급했습니다.
+		frappe.db.set_value("Salary Slip", {"employee": employee, "start_date": "2026-12-01"}, "end_date", "2026-12-31")
+		doc = self.make(employee, "2026-12-31")
+		self.assertEqual((doc.annual_bonus, sum(r.amount for r in doc.wages)), (12_000_000, 3_250_000 * 3))  # 퇴직하며 받은 연차수당 제외
+		wages = [{"from_date": "2026-10-01", "to_date": "2026-12-31", "amount": 9_000_000}]
+		typed = self.make(employee, "2026-12-31", wages=wages)
+		self.assertEqual(typed.annual_bonus, 12_000_000)
+		typed.update({"excluded_days": 31, "excluded_wage": 1_000_000})
+		typed.save()
+		self.assertAlmostEqual(typed.average_daily_wage, (8_000_000 + 3_000_000) / 61, 1)
+
+	def test_part_time_and_overlap(self):
+		employee = self.employee("맹단시", base=1_000_000, joined="2024-12-01", kr_monthly_hours=104.5)
+		for month, last in ((9, 30), (10, 31), (11, 30)):
+			self.slip(employee, f"2026-{month:02}-01", f"2026-{month:02}-{last}").submit()
+		doc = self.make(employee)
+		self.assertAlmostEqual(doc.ordinary_daily_wage, 1_250_000 / 104.5 * 4, 1)  # 하루 4시간
+		doc.submit()
+		with self.assertRaisesRegex(frappe.ValidationError, "이미 확정"):
+			self.make(employee)
+
 	def test_exceptions(self):
 		with self.assertRaisesRegex(frappe.ValidationError, "1년 미만"):
 			self.make(self.employee("배신입", joined="2026-01-01"), start_date="2026-01-01")
 
 
 class TestReports(TestSeverancePay):
-	test_pay_and_entry = test_partial_month_and_missing_slip = test_exceptions = None
+	test_pay_and_entry = test_partial_month_and_missing_slip = test_exceptions = test_wage_rules = test_part_time_and_overlap = None
 
 	def test_withholding_and_insurance(self):
 		from erpnext_korea.erpnext_korea.report.korea_insurance_summary.korea_insurance_summary import execute as insurance
@@ -108,8 +142,8 @@ class TestReports(TestSeverancePay):
 		rows = {r["code"]: r for r in data}
 		self.assertIsNone(message)
 		self.assertEqual((rows["A01"]["people"], rows["A01"]["paid"]), (1, 3_350_000))  # 자가운전보조금 비과세 200,000원 제외
-		self.assertEqual((rows["A25"]["people"], rows["A25"]["paid"], rows["A25"]["tax"]), (1, 3_250_000, 91_500))
-		self.assertEqual((rows["A99"]["people"], rows["A99"]["tax"]), (2, rows["A01"]["tax"] + 91_500))
+		self.assertEqual((rows["A25"]["people"], rows["A25"]["paid"], rows["A25"]["tax"]), (1, 3_250_000, 97_500))  # 식대 비과세는 근로소득에만 적용합니다.
+		self.assertEqual((rows["A99"]["people"], rows["A99"]["tax"]), (2, rows["A01"]["tax"] + 97_500))
 		_, data = insurance(filters)
 		self.assertEqual((len(data), data[0]["employee"], data[0]["pay"]), (2, worker, 3_150_000))
 		self.assertEqual(data[-1]["company_total"], sum(r.amount for r in slips[0].employer_contributions))

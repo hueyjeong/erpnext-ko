@@ -11,6 +11,7 @@
   "year",
   "settlement_type",
   "payroll_date",
+  "amends",
   "income_section",
   "slip_months",
   "own_gross",
@@ -32,6 +33,7 @@
   "card_credit",
   "card_debit",
   "card_culture",
+  "card_culture_credit",
   "card_market",
   "card_transit",
   "column_break_5",
@@ -43,7 +45,9 @@
   "small_business_fund",
   "personal_pension",
   "employee_stock",
+  "venture_stock",
   "growth_fund",
+  "other_capped_deduction",
   "other_income_deduction",
   "credit_section",
   "insurance",
@@ -51,6 +55,7 @@
   "pension_savings",
   "retirement_pension",
   "isa_transfer",
+  "isa_account",
   "monthly_rent",
   "column_break_7",
   "donation_political",
@@ -146,7 +151,15 @@
    "fieldtype": "Date",
    "label": "급여 반영일",
    "reqd": 1,
-   "description": "이 날짜가 들어 있는 급여명세서에 더 내거나 돌려받을 세금을 넣습니다. 계속 근로자는 다음 해 2월 급여입니다."
+   "description": "이 날짜가 들어 있는 급여명세서에 더 내거나 돌려받을 세금을 넣습니다. 계속 근로자는 다음 해 2월, 퇴사자는 마지막 급여입니다. 퇴사자는 마지막 급여명세서를 저장만 해 둔 상태에서 정산합니다."
+  },
+  {
+   "fieldname": "amends",
+   "fieldtype": "Link",
+   "label": "재정산할 문서",
+   "options": "Korea Year End Settlement",
+   "no_copy": 1,
+   "description": "이미 급여에 반영한 정산을 고칠 때만 고릅니다. 앞 정산의 결정세액과 다른 금액만 급여에 반영합니다."
   },
   {
    "fieldname": "income_section",
@@ -217,7 +230,7 @@
    "fieldname": "woman_deduction",
    "fieldtype": "Check",
    "label": "부녀자 공제",
-   "description": "종합소득금액 3,000만원 이하인 여성으로, 배우자가 있거나 부양가족이 있는 세대주일 때 선택합니다."
+   "description": "배우자가 있거나 부양가족이 있는 세대주인 여성일 때 선택합니다. 근로소득금액 3,000만원 이하일 때만 적용합니다."
   },
   {
    "fieldname": "column_break_3",
@@ -260,7 +273,13 @@
   {
    "fieldname": "card_culture",
    "fieldtype": "Currency",
-   "label": "문화체육 (도서, 공연, 체육시설 등)"
+   "label": "문화체육 (체크카드·현금)",
+   "description": "도서, 공연, 영화, 체육시설 사용분입니다."
+  },
+  {
+   "fieldname": "card_culture_credit",
+   "fieldtype": "Currency",
+   "label": "문화체육 (신용카드로 결제)"
   },
   {
    "fieldname": "card_market",
@@ -321,15 +340,27 @@
    "label": "우리사주조합 출연금"
   },
   {
+   "fieldname": "venture_stock",
+   "fieldtype": "Check",
+   "label": "벤처기업 우리사주",
+   "depends_on": "employee_stock"
+  },
+  {
    "fieldname": "growth_fund",
    "fieldtype": "Currency",
    "label": "국민성장집합투자증권저축"
   },
   {
+   "fieldname": "other_capped_deduction",
+   "fieldtype": "Currency",
+   "label": "그 밖의 소득공제 (한도 적용)",
+   "description": "벤처투자조합 출자처럼 종합한도 2,500만원에 넣는 공제입니다. 직접 계산한 공제액을 넣습니다."
+  },
+  {
    "fieldname": "other_income_deduction",
    "fieldtype": "Currency",
-   "label": "그 밖의 소득공제",
-   "description": "투자조합 출자처럼 이 화면에 없는 공제입니다. 직접 계산한 공제액을 넣습니다."
+   "label": "그 밖의 소득공제 (한도 제외)",
+   "description": "개인투자조합과 벤처기업 직접 투자처럼 종합한도 2,500만원에 넣지 않는 공제입니다. 직접 계산한 공제액을 넣습니다."
   },
   {
    "fieldname": "credit_section",
@@ -360,6 +391,15 @@
    "fieldname": "isa_transfer",
    "fieldtype": "Currency",
    "label": "ISA 만기 연금계좌 납입액"
+  },
+  {
+   "fieldname": "isa_account",
+   "fieldtype": "Select",
+   "label": "ISA를 옮긴 계좌",
+   "options": "연금저축\n퇴직연금",
+   "default": "연금저축",
+   "depends_on": "isa_transfer",
+   "description": "옮긴 금액은 위의 연금저축이나 퇴직연금 칸에 넣지 않습니다."
   },
   {
    "fieldname": "monthly_rent",

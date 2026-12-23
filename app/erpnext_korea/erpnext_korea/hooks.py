@@ -7,7 +7,7 @@ required_apps = ["erpnext"]
 
 after_install = "erpnext_korea.install.after_install"
 after_app_install = "erpnext_korea.payroll.setup"
-after_migrate = "erpnext_korea.install.create_fields"
+after_migrate = ["erpnext_korea.install.create_fields", "erpnext_korea.install.update_payroll_fields"]
 
 extend_bootinfo = "erpnext_korea.korea.add_boot_info"
 setup_wizard_complete = "erpnext_korea.korea.after_setup_wizard"
@@ -40,7 +40,8 @@ doc_events = {
 		"on_cancel": "erpnext_korea.card.on_cancel_journal_entry",
 	},
 	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
-	"Salary Slip": {"validate": "erpnext_korea.payroll.validate_slip"},
+	"Employee": {"validate": "erpnext_korea.filing.validate_employee"},
+	"Salary Slip": {"validate": "erpnext_korea.payroll.validate_slip", "before_submit": "erpnext_korea.payroll.check_settlement"},
 }
 scheduler_events = {
 	"cron": {"30 8 * * *": ["erpnext_korea.card.collect_all"]},

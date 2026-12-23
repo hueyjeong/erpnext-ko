@@ -17,29 +17,50 @@ class KoreaYearEndSettlement(Document):
 		self.company = employee.company
 		if employee.kr_income_type != payroll.EMPLOYEE_TAX:
 			frappe.throw("소득 구분이 근로소득인 직원만 연말정산을 할 수 있습니다.")
-		if frappe.db.exists(self.doctype, {"employee": self.employee, "year": self.year, "docstatus": 1, "name": ("!=", self.name)}):
-			frappe.throw(f"{self.employee_name}의 {self.year}년 연말정산이 이미 확정되어 있습니다.")
+		done = {"employee": self.employee, "year": self.year, "docstatus": 1, "name": ("!=", self.name)}
+		latest = frappe.db.get_value(self.doctype, done, "name", order_by="creation desc")
+		if (latest or None) != (self.amends or None):
+			if latest:
+				frappe.throw(f"{self.employee_name}의 {self.year}년 연말정산이 이미 확정되어 있습니다. 고치려면 '재정산할 문서'에서 {latest}을 고르세요.")
+			frappe.throw("재정산할 문서는 같은 직원과 연도의 확정된 연말정산이어야 합니다.")
 		payroll.check_not_paid(self.employee, self.payroll_date)
+		before = self.get_doc_before_save()
+		if before and before.employee != self.employee:
+			self.people = []
 		mine = [p for p in self.people if p.relation == year_end.SELF]
 		if len(mine) > 1:
 			frappe.throw("가족 표에 본인이 두 번 들어 있습니다.")
-		if not mine:
-			self.append("people", {"relation": year_end.SELF, "person_name": employee.employee_name, "birth_date": employee.date_of_birth})
+		me = mine[0] if mine else self.append("people", {"relation": year_end.SELF})
+		me.update({"person_name": employee.employee_name, "birth_date": employee.date_of_birth})
 		for p in self.people:
 			if p.education and p.relation != year_end.SELF and not p.education_type:
 				frappe.throw(f"{p.idx}행: 교육비 구분을 선택하세요.")
 		self.calculate()
 
-	def load_slips(self):
-		"""확정한 급여명세서에서 {항목: 금액}을 모읍니다. 급여 기간의 시작일이 속한 해의 소득으로 봅니다."""
-		filters = {"employee": self.employee, "company": self.company, "docstatus": 1, "start_date": ("between", (f"{self.year}-01-01", f"{self.year}-12-31"))}
-		slips = frappe.get_all("Salary Slip", filters, ["name", "start_date", "gross_pay", "kr_taxable_pay", "kr_bonus_pay"])
+	def load_slips(self, final=None):
+		"""급여명세서에서 {항목: 금액}을 모읍니다. 급여 기간이 끝나는 날이 속한 해의 소득으로 봅니다.
+
+		퇴사자는 아직 확정하지 않은 마지막 급여명세서도 더합니다. final은 확정하는 중인 그 급여명세서입니다.
+		"""
+		period = ("between", (f"{self.year}-01-01", f"{self.year}-12-31"))
+		filters = {"employee": self.employee, "company": self.company, "docstatus": ("<", 2), "kr_income_type": payroll.EMPLOYEE_TAX, "end_date": period}
+		slips = frappe.get_all("Salary Slip", filters, ["name", "docstatus", "start_date", "end_date", "gross_pay", "kr_taxable_pay", "kr_bonus_pay"])
+		if final:
+			slips = [s if s.name != final.name else final for s in slips]
+		leaving = self.settlement_type == "중도 퇴사"
+		is_last = lambda s: leaving and getdate(s.start_date) <= getdate(self.payroll_date) <= getdate(s.end_date)  # noqa: E731
+		if drafts := [s.name for s in slips if s.docstatus == 0 and not is_last(s)]:
+			frappe.throw(f"{self.year}년 급여명세서 가운데 확정하지 않은 것이 있습니다: {', '.join(drafts)}")
+		if leaving and not any(is_last(s) for s in slips):
+			frappe.throw("급여 반영일이 들어 있는 마지막 급여명세서를 먼저 저장하세요. 확정은 연말정산을 확정한 뒤에 합니다.")
 		excluded, totals = payroll.excluded_pay([s.name for s in slips]), {}
 		if slips:
 			rows = {"parent": ("in", [s.name for s in slips]), "parentfield": "deductions", "salary_component": ("in", list(payroll.DEDUCTIONS))}
-			for row in frappe.get_all("Salary Detail", rows, ["salary_component", "amount"]):
+			rows = [r for r in frappe.get_all("Salary Detail", rows, ["parent", "salary_component", "amount"]) if not final or r.parent != final.name]
+			rows += [r for r in final.deductions if r.salary_component in payroll.DEDUCTIONS] if final else []
+			for row in rows:
 				totals[row.salary_component] = totals.get(row.salary_component, 0) + flt(row.amount)
-		self.slip_months = len({getdate(s.start_date).month for s in slips})
+		self.slip_months = len({getdate(s.end_date).month for s in slips})
 		self.own_gross = sum(flt(s.kr_taxable_pay) + flt(s.kr_bonus_pay) for s in slips)
 		self.own_nontaxable = sum(flt(s.gross_pay) - excluded.get(s.name, 0) for s in slips) - self.own_gross
 		self.own_income_tax, self.own_local_tax = totals.get(payroll.INCOME_TAX, 0), totals.get(payroll.LOCAL_TAX, 0)
@@ -62,13 +83,11 @@ class KoreaYearEndSettlement(Document):
 		self.final_local_tax = year_end.won(self.final_tax * 0.1)
 		self.paid_tax = self.own_income_tax + added("income_tax")
 		self.paid_local_tax = self.own_local_tax + added("local_tax")
-		self.due_tax = self.small(self.final_tax - self.paid_tax)
-		self.due_local_tax = self.small(year_end.won(self.final_tax * 0.1 - self.paid_local_tax)) if self.due_tax else 0
-
-	@staticmethod
-	def small(amount):
-		"""더 낼 세금이 1,000원 미만이면 징수하지 않습니다."""
-		return 0 if 0 < amount < 1000 else amount
+		if self.amends:
+			self.paid_tax, self.paid_local_tax = frappe.db.get_value(self.doctype, self.amends, ["final_tax", "final_local_tax"])
+		due = self.final_tax - self.paid_tax
+		# 더 낼 소득세가 1,000원 미만이면 소득세와 지방소득세를 모두 징수하지 않습니다(소득세법 제86조).
+		self.due_tax, self.due_local_tax = (0, 0) if 0 <= due < 1000 else (due, year_end.won(self.final_tax * 0.1 - self.paid_local_tax))
 
 	def on_submit(self):
 		for amount, name in ((self.due_tax, payroll.YEAR_END_TAX), (self.due_local_tax, payroll.YEAR_END_LOCAL)):

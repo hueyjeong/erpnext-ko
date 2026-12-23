@@ -10,10 +10,11 @@ NAMES = list(EMPLOYER)
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
+	frappe.has_permission("Company", "read", filters.company, throw=True)
 	first = getdate(f"{filters.month}-01")
-	slips = frappe.get_all(
+	slips = frappe.get_list(
 		"Salary Slip",
-		{"company": filters.company, "docstatus": 1, "start_date": ("between", (first, get_last_day(first)))},
+		{"company": filters.company, "docstatus": 1, "end_date": ("between", (first, get_last_day(first)))},
 		["name", "employee", "employee_name", "kr_taxable_pay", "kr_bonus_pay"],
 		order_by="employee_name",
 	)

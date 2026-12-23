@@ -12,11 +12,14 @@
   "last_day",
   "posting_date",
   "service_days",
+  "reason",
   "wage_section",
   "wages",
   "average_section",
   "annual_bonus",
   "annual_leave_pay",
+  "excluded_days",
+  "excluded_wage",
   "column_break_2",
   "average_days",
   "average_daily_wage",
@@ -27,6 +30,10 @@
   "total_tax",
   "irp_amount",
   "no_irp",
+  "irp_provider",
+  "irp_provider_tax_id",
+  "irp_account",
+  "irp_date",
   "column_break_3",
   "deferred_tax",
   "income_tax",
@@ -98,6 +105,14 @@
    "read_only": 1
   },
   {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "퇴직 사유",
+   "options": "\n1 정년퇴직\n2 정리해고\n3 자발적 퇴직\n6 기타",
+   "description": "퇴직소득 지급명세서에 씁니다. 임원 퇴직과 중간정산은 홈택스에서 직접 입력합니다.",
+   "allow_on_submit": 1
+  },
+  {
    "fieldname": "wage_section",
    "fieldtype": "Section Break",
    "label": "평균임금 (퇴직 전 3개월)"
@@ -117,13 +132,25 @@
    "fieldname": "annual_bonus",
    "fieldtype": "Currency",
    "label": "퇴직 전 12개월의 상여금",
-   "description": "비워 두면 급여명세서에서 불러옵니다. 3개월분(12분의 3)을 더합니다."
+   "description": "퇴직 전 12개월 동안 지급한 상여입니다. 비워 두면 급여명세서에서 불러옵니다. 3개월분(12분의 3)을 더합니다."
   },
   {
    "fieldname": "annual_leave_pay",
    "fieldtype": "Currency",
    "label": "전년도분 미사용 연차수당",
-   "description": "퇴직하기 전해에 발생해 받은 수당입니다. 3개월분(12분의 3)을 더합니다. 퇴직하면서 새로 받는 수당은 넣지 않습니다."
+   "description": "퇴직하기 전해에 발생해 받은 수당입니다. 3개월분(12분의 3)을 더합니다. 퇴직하면서 새로 받는 수당은 넣지 않습니다. 급여 항목에 '연차수당'으로 표시한 금액은 3개월 임금에서 빠집니다."
+  },
+  {
+   "fieldname": "excluded_days",
+   "fieldtype": "Int",
+   "label": "제외 일수",
+   "description": "3개월 가운데 육아휴직, 출산휴가, 업무상 재해, 수습처럼 평균임금에서 빼는 기간의 일수입니다."
+  },
+  {
+   "fieldname": "excluded_wage",
+   "fieldtype": "Currency",
+   "label": "제외 기간에 받은 임금",
+   "depends_on": "excluded_days"
   },
   {
    "fieldname": "column_break_2",
@@ -183,6 +210,35 @@
    "fieldname": "no_irp",
    "fieldtype": "Check",
    "label": "IRP로 입금하지 않음"
+  },
+  {
+   "fieldname": "irp_provider",
+   "fieldtype": "Data",
+   "label": "IRP 금융회사",
+   "depends_on": "eval:!doc.no_irp",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "irp_provider_tax_id",
+   "fieldtype": "Data",
+   "label": "IRP 금융회사 사업자등록번호",
+   "depends_on": "eval:!doc.no_irp",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "irp_account",
+   "fieldtype": "Data",
+   "label": "IRP 계좌번호",
+   "depends_on": "eval:!doc.no_irp",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "irp_date",
+   "fieldtype": "Date",
+   "label": "IRP 입금일",
+   "depends_on": "eval:!doc.no_irp",
+   "description": "비워 두면 지급일로 봅니다.",
+   "allow_on_submit": 1
   },
   {
    "fieldname": "column_break_3",

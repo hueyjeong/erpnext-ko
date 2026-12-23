@@ -46,6 +46,8 @@ class TestYearEndRules(unittest.TestCase):
 		self.assertEqual([year_end.card_deduction(data(**used), 6800 * M, n) for n in (0, 1, 2, 3)], [530 * M, 580 * M, 630 * M, 630 * M])
 		used = {"card_credit": 2900 * M, "card_debit": 2000 * M, "card_culture": 300 * M, "card_market": 400 * M, "card_transit": 200 * M}
 		self.assertEqual(year_end.card_deduction(data(**used), 9000 * M, 1), 475 * M)
+		used = {"card_credit": 3000 * M, "card_culture_credit": 300 * M}  # 7,000만원 초과자의 문화비는 결제수단의 공제율을 따릅니다.
+		self.assertEqual(year_end.card_deduction(data(**used), 9000 * M, 0), 1_575_000)
 		# 신용카드만으로 최저 사용금액(1,000만원)을 채우지 못하면 나머지는 체크카드에서 뺍니다.
 		self.assertEqual(year_end.card_deduction(data(card_credit=600 * M, card_debit=600 * M), 4000 * M, 0), 60 * M)
 		self.assertEqual(year_end.card_deduction(data(card_credit=1000 * M), 4000 * M, 0), 0)
@@ -78,6 +80,7 @@ class TestYearEndRules(unittest.TestCase):
 		for saved, retirement, low, high in ((0, 700, 105, 84), (200, 500, 105, 84), (700, 0, 90, 72), (600, 350, 135, 108)):
 			d = data(pension_savings=saved * M, retirement_pension=retirement * M)
 			self.assertEqual((year_end.pension_credit(d, 5500 * M), year_end.pension_credit(d, 5501 * M)), (low * M, high * M))
+		self.assertEqual(year_end.pension_credit(data(isa_transfer=3000 * M), 5000 * M), 135 * M)  # 600만원 + 전환금의 10%(300만원)
 
 	def test_insurance(self):
 		self.assertEqual(year_end.insurance_credit(data(insurance=120 * M, insurance_disabled=200 * M)), 27 * M)
@@ -103,6 +106,28 @@ class TestYearEndRules(unittest.TestCase):
 		d = data(people=people)
 		d.people[0].education = 800 * M
 		self.assertEqual(year_end.education_credit(d), 435 * M)
+
+	def test_limits(self):
+		d = data(10000 * M, growth_fund=7000 * M, mortgage_interest=2000 * M, mortgage_limit="20000000", other_capped_deduction=500 * M)
+		self.assertEqual(year_end.settle(d)["other_deduction"], 2500 * M)
+		d.other_income_deduction = 100 * M  # 종합한도에 넣지 않는 공제
+		self.assertEqual(year_end.settle(d)["other_deduction"], 2600 * M)
+		stock = lambda **v: year_end.settle(data(5000 * M, employee_stock=1500 * M, **v))["other_deduction"]  # noqa: E731
+		self.assertEqual((stock(), stock(venture_stock=1)), (400 * M, 1500 * M))
+		self.assertEqual([year_end.personal_deductions(data(woman_deduction=1), [person()], i * M) for i in (3000, 3001)], [200 * M, 150 * M])
+
+	def test_family_claimed_by_others(self):
+		child = person("자녀", "2012-01-01", no_deduction=1, medical=500 * M, education_type="취학 전 아동, 초·중·고등학생", education=300 * M)
+		d = data(people=[child])
+		self.assertEqual((year_end.medical_credit(d, 5000 * M), year_end.education_credit(d)), (0, 0))
+
+	def test_credits_stop_at_the_tax(self):
+		d = data(3000 * M, insurance=100 * M, donation_general=500 * M, pension_savings=600 * M)
+		d.people[0].medical = 1000 * M
+		result = year_end.settle(d)
+		credits = sum(v for k, v in result.items() if k.endswith("_credit") or k == "sme_reduction")
+		self.assertEqual((result["final_tax"], credits), (0, result["calculated_tax"]))
+		self.assertEqual(result["pension_credit"], 0)  # 가장 나중에 공제합니다.
 
 	def test_donations(self):
 		self.assertEqual(year_end.donation_credits(data(donation_hometown=20 * M, donation_hometown_disaster=5 * M), 5000 * M), (145_909, 0))
@@ -161,6 +186,58 @@ class TestYearEndSettlement(unittest.TestCase):
 		self.assertEqual((rows["A99"]["tax"], rows["⑮"]["tax"]), (0, -doc.due_tax - rows["A01"]["tax"]))
 		with self.assertRaisesRegex(frappe.ValidationError, "이미 확정"):
 			self.settle(employee, payroll_date="2027-03-31")
+
+	def test_resettlement(self):
+		employee = self.employee("여재산")
+		self.slip(employee).submit()
+		income = {"kind": "이 회사 (급여명세서 없음)", "gross": 40_000_000}
+		first = self.settle(employee, incomes=[income])
+		first.submit()
+		self.slip(employee, "2027-02-01", "2027-02-28").submit()
+		values = {"payroll_date": "2027-03-31", "incomes": [{**income, "gross": 45_000_000}]}
+		with self.assertRaisesRegex(frappe.ValidationError, "재정산할 문서"):
+			self.settle(employee, **values)
+		second = self.settle(employee, amends=first.name, **values)
+		self.assertEqual((second.paid_tax, second.due_tax), (first.final_tax, second.final_tax - first.final_tax))
+		self.assertGreater(second.due_tax, 0)
+
+	def test_leaver_includes_the_last_slip(self):
+		from erpnext_korea.erpnext_korea.report.korea_withholding_summary.korea_withholding_summary import collect
+
+		employee = self.employee("왕퇴사", joined="2026-01-01")
+		self.slip(employee, "2026-05-01", "2026-05-31").submit()
+		values = {"settlement_type": "중도 퇴사", "payroll_date": "2026-06-30"}
+		with self.assertRaisesRegex(frappe.ValidationError, "마지막 급여명세서를 먼저 저장"):
+			self.settle(employee, **values)
+		last = self.slip(employee, "2026-06-01", "2026-06-30")
+		with self.assertRaisesRegex(frappe.ValidationError, "확정하지 않은 것이 있습니다"):
+			self.settle(employee)
+		doc = self.settle(employee, **values)
+		self.assertEqual((doc.slip_months, doc.own_gross), (2, 6_100_000))
+		self.assertEqual(doc.paid_tax, self.amounts(last)["소득세"] * 2)
+		doc.submit()
+		self.bonus(employee, 1_000_000, "2026-06-30")
+		last.reload()
+		with self.assertRaisesRegex(frappe.ValidationError, "급여가 바뀌었습니다"):
+			last.submit()
+		added = frappe.get_doc("Additional Salary", {"employee": employee, "salary_component": "상여금"})
+		added.cancel()
+		last.reload()
+		last.submit()
+		self.assertEqual(self.amounts(last, "earnings")["연말정산 소득세 환급"], -doc.due_tax)
+		self.assertEqual(collect(base.COMPANY, "2026-06")["2026-06"]["A02"].paid, 6_500_000)
+
+	def test_self_row_follows_the_employee(self):
+		old = self.employee("조이전")
+		frappe.db.set_value("Employee", old, "date_of_birth", "1950-01-01")
+		new = self.employee("공바꿈")
+		for employee in (old, new):
+			self.slip(employee).submit()
+		doc = self.settle(old)
+		self.assertEqual(doc.personal_deduction, 2_500_000)
+		doc.employee = new
+		doc.save()
+		self.assertEqual((doc.personal_deduction, len(doc.people)), (1_500_000, 1))
 
 	def test_extra_tax_and_cancel(self):
 		employee = self.employee("노추가", kr_family_count=11)

@@ -1,0 +1,165 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "month",
+  "column_break_1",
+  "attribution",
+  "rows_section",
+  "rows",
+  "refund_section",
+  "prior_refund",
+  "manual_prior",
+  "refund",
+  "column_break_2",
+  "adjusted",
+  "carry_over",
+  "pay_section",
+  "payable",
+  "column_break_3",
+  "local_tax"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Data",
+   "label": "지급연월",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "예: 2027-01"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attribution",
+   "fieldtype": "Data",
+   "label": "귀속연월",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "급여 기간이 끝나는 달입니다. 귀속연월이 다르면 신고서를 따로 만듭니다."
+  },
+  {
+   "fieldname": "rows_section",
+   "fieldtype": "Section Break",
+   "label": "원천징수 명세 및 납부세액"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "명세",
+   "options": "Korea Payroll Filing Row",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refund_section",
+   "fieldtype": "Section Break",
+   "label": "환급세액 조정"
+  },
+  {
+   "fieldname": "prior_refund",
+   "fieldtype": "Currency",
+   "label": "⑫ 전월 미환급 세액",
+   "description": "바로 앞 신고서의 차월이월 환급세액입니다. 저장할 때마다 다시 가져옵니다.",
+   "read_only_depends_on": "eval:!doc.manual_prior"
+  },
+  {
+   "fieldname": "manual_prior",
+   "fieldtype": "Check",
+   "label": "전월 미환급 세액 직접 입력",
+   "description": "처음 쓰거나 환급을 신청해 금액이 달라졌을 때 선택합니다."
+  },
+  {
+   "fieldname": "refund",
+   "fieldtype": "Currency",
+   "label": "⑮ 일반환급",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adjusted",
+   "fieldtype": "Currency",
+   "label": "⑲ 당월 조정 환급세액 계",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carry_over",
+   "fieldtype": "Currency",
+   "label": "⑳ 차월이월 환급세액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pay_section",
+   "fieldtype": "Section Break",
+   "label": "납부할 세금"
+  },
+  {
+   "fieldname": "payable",
+   "fieldtype": "Currency",
+   "label": "소득세 (국세)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "local_tax",
+   "fieldtype": "Currency",
+   "label": "지방소득세",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "위택스에 따로 신고합니다. 음수는 환급할 금액입니다."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Payroll Filing",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KPF-.YYYY.-.####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "month",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

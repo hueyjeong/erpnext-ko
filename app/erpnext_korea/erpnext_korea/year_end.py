@@ -39,16 +39,19 @@ def is_dependent(person, year):
 	return {PARENT: age >= 60, SIBLING: age <= 20 or age >= 60}.get(relation, age <= 20)
 
 
-def personal_deductions(d, people):
+def personal_deductions(d, people, income=0):
 	total = sum(150 + (100 if d.year - getdate(p.birth_date).year >= 70 else 0) + (200 if p.disabled else 0) for p in people)
-	return (total + (100 if d.single_parent else 50 if d.woman_deduction else 0)) * MAN
+	return (total + (100 if d.single_parent else 50 if d.woman_deduction and income <= 3000 * MAN else 0)) * MAN
 
 
 def card_deduction(d, gross, children):
-	credit, debit, culture = flt(d.card_credit), flt(d.card_debit), flt(d.card_culture)
+	credit, debit = flt(d.card_credit), flt(d.card_debit)
+	culture, culture_credit = flt(d.card_culture), flt(d.card_culture_credit)
 	high = gross > 7000 * MAN
-	if high:  # 문화체육 사용분은 총급여 7,000만원 이하만 따로 공제합니다.
-		debit, culture = debit + culture, 0
+	if high:  # 총급여 7,000만원 초과자의 문화체육 사용분은 결제수단별 사용액에 넣습니다.
+		credit, debit, culture = credit + culture_credit, debit + culture, 0
+	else:
+		culture += culture_credit
 	market, transit = flt(d.card_market), flt(d.card_transit)
 	low, middle = credit, debit + culture
 	threshold = gross * 0.25
@@ -81,7 +84,8 @@ def income_deductions(d, gross, income, children, itemized):
 	if gross <= 8000 * MAN:
 		limit = 600 if income <= 4000 * MAN else 500 if income <= 6000 * MAN else 400 if income <= 10000 * MAN else 200
 		small = min(flt(d.small_business_fund), limit * MAN)
-	capped = housing + small + card_deduction(d, gross, children) + min(flt(d.employee_stock), 400 * MAN) + growth_fund_deduction(d.growth_fund)
+	capped = housing + small + card_deduction(d, gross, children) + min(flt(d.employee_stock), (1500 if d.venture_stock else 400) * MAN)
+	capped += growth_fund_deduction(d.growth_fund) + flt(d.other_capped_deduction)
 	free = insurance + min(flt(d.personal_pension) * 0.4, 72 * MAN) + flt(d.other_income_deduction)
 	return won(capped + free), won(max(capped - 2500 * MAN, 0))
 
@@ -108,7 +112,12 @@ def child_credit(d, people):
 
 
 def pension_credit(d, gross):
-	base = min(min(flt(d.pension_savings), 600 * MAN) + flt(d.retirement_pension), 900 * MAN) + min(flt(d.isa_transfer) * 0.1, 300 * MAN)
+	savings, retirement, isa = flt(d.pension_savings), flt(d.retirement_pension), flt(d.isa_transfer)
+	if d.isa_account == "퇴직연금":
+		retirement += isa
+	else:
+		savings += isa
+	base = min(min(savings, 600 * MAN) + retirement, 900 * MAN) + min(isa * 0.1, 300 * MAN)
 	return won(base * (0.15 if gross <= 5500 * MAN else 0.12))
 
 
@@ -116,10 +125,16 @@ def insurance_credit(d):
 	return won(min(flt(d.insurance), 100 * MAN) * 0.12 + min(flt(d.insurance_disabled), 100 * MAN) * 0.15)
 
 
+def supported(d):
+	"""의료비와 교육비를 공제받을 수 있는 가족입니다. 다른 사람이 기본공제를 받는 가족은 배우자가 아니면 뺍니다."""
+	return [p for p in d.people if p.relation in (SELF, SPOUSE) or not p.no_deduction]
+
+
 def medical_credit(d, gross):
 	"""총급여의 3%를 일반, 본인 등, 미숙아, 난임시술비 순서로 뺀 금액에 공제율을 곱합니다."""
 	special = general = 0
-	for p in d.people:
+	people = supported(d)
+	for p in people:
 		born = getdate(p.birth_date)
 		# 6세 이하는 과세기간 개시일, 65세 이상은 종료일에 판정합니다.
 		full = p.relation == SELF or p.disabled or p.severe_illness or d.year - born.year >= 65 or born > getdate(f"{d.year - 7}-01-01")
@@ -127,7 +142,7 @@ def medical_credit(d, gross):
 		general += 0 if full else flt(p.medical)
 	left = gross * 0.03
 	amounts = []
-	for amount in (general, special, sum(flt(p.medical_premature) for p in d.people), sum(flt(p.medical_infertility) for p in d.people)):
+	for amount in (general, special, sum(flt(p.medical_premature) for p in people), sum(flt(p.medical_infertility) for p in people)):
 		amounts.append(max(amount - left, 0))
 		left = max(left - amount, 0)
 	return won(min(amounts[0], 700 * MAN) * 0.15 + amounts[1] * 0.15 + amounts[2] * 0.20 + amounts[3] * 0.30)
@@ -135,7 +150,7 @@ def medical_credit(d, gross):
 
 def education_credit(d):
 	total = 0
-	for p in d.people:
+	for p in supported(d):
 		amount, kind = flt(p.education), "본인" if p.relation == SELF else p.education_type
 		if not amount or (p.relation == PARENT and kind != "장애인 특수교육"):
 			continue
@@ -181,7 +196,7 @@ def _calculate(d, itemized):
 	gross, people = flt(d.gross), [p for p in d.people if is_dependent(p, d.year)]
 	children = sum(1 for p in people if p.relation in (CHILD, GRANDCHILD, FOSTER))
 	income = gross - earned_income_deduction(gross)
-	personal, pension = personal_deductions(d, people), won(d.pension)
+	personal, pension = personal_deductions(d, people, income), won(d.pension)
 	deductions, returned = income_deductions(d, gross, income, children, itemized)
 	base = max(income - personal - pension - deductions + returned, 0)
 	tax = won(basic_tax(base))
@@ -190,7 +205,8 @@ def _calculate(d, itemized):
 	if cint(d.sme_rate) and gross:
 		reduction = min(won(tax * min(flt(d.sme_pay), gross) / gross * cint(d.sme_rate) / 100), 200 * MAN, tax)
 	political, donation = donation_credits(d, income)
-	credits = {
+	# 국세청 안내의 적용 순서입니다. 앞에서부터 산출세액이 남은 만큼만 공제합니다.
+	steps = {
 		"sme_reduction": reduction,
 		"earned_credit": won(earned_income_credit(tax, gross) * (1 - reduction / tax)) if tax else 0,
 		"marriage_credit": 50 * MAN if d.married and d.year <= 2026 else 0,
@@ -198,15 +214,21 @@ def _calculate(d, itemized):
 		"insurance_credit": insurance_credit(d) if itemized else 0,
 		"medical_credit": medical_credit(d, gross) if itemized else 0,
 		"education_credit": education_credit(d) if itemized else 0,
-		"donation_credit": political + (donation if itemized else 0),
+		"political": political,
 		"standard_credit": 0 if itemized else 13 * MAN,
 		"rent_credit": rent_credit(d, gross) if itemized else 0,
+		"donation": donation if itemized else 0,
 		"other_credit": won(d.other_tax_credit),
 		"pension_credit": pension_credit(d, gross),
 	}
+	left, credits = tax, {}
+	for name, amount in steps.items():
+		credits[name] = min(amount, left)
+		left -= credits[name]
+	credits["donation_credit"] = credits.pop("political") + credits.pop("donation")
 	return {
 		"earned_income": income, "personal_deduction": personal, "pension_deduction": pension, "other_deduction": deductions - returned,
-		"tax_base": base, "calculated_tax": tax, **credits, "final_tax": max(tax - sum(credits.values()), 0),
+		"tax_base": base, "calculated_tax": tax, **credits, "final_tax": left,
 	}  # fmt: skip
 
 

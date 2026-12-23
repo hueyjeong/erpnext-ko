@@ -38,20 +38,37 @@ def basic_tax(base):
 	return max(base, 0) * rate - deduction
 
 
+def service_months(start, last_day):
+	"""근속월수입니다. 1개월 미만의 기간은 1개월로 봅니다. 끝나는 달에 같은 날이 없으면 그 달의 말일까지입니다(민법 제160조)."""
+	start, last_day = getdate(start), getdate(last_day)
+	months = (last_day.year - start.year) * 12 + last_day.month - start.month
+	target = getdate(add_months(start, months))
+	covered = target if target.day != start.day else getdate(add_days(target, -1))
+	return max(months if last_day <= covered else months + 1, 1)
+
+
 def service_years(start, last_day):
 	"""세법의 근속연수입니다. 1년 미만의 기간은 1년으로 봅니다."""
-	start, end = getdate(start), getdate(add_days(last_day, 1))
-	years = end.year - start.year
-	return years if getdate(add_months(start, years * 12)) >= end else years + 1
+	return -(-service_months(start, last_day) // 12)
+
+
+def tax_steps(pay, years):
+	"""퇴직소득세 계산 과정입니다. 퇴직소득 지급명세서에 적는 순서와 끝수 처리(소수점 이하 버림)를 따릅니다."""
+	pay, years, won = flt(pay), max(cint(years), 1), lambda amount: int(flt(amount, 4))
+	service = min(won(_step(years, SERVICE_DEDUCTION)), int(pay))
+	converted = won((pay - service) * 12 / years)
+	converted_deduction = won(_step(converted, PAY_DEDUCTION))
+	base = max(converted - converted_deduction, 0)
+	converted_tax = won(basic_tax(base))
+	return {
+		"service_deduction": service, "converted": converted, "converted_deduction": converted_deduction, "base": base,
+		"converted_tax": converted_tax, "tax": won(converted_tax * years / 12),
+	}  # fmt: skip
 
 
 def retirement_tax(pay, years):
 	"""퇴직소득 산출세액입니다."""
-	pay, years = flt(pay), max(cint(years), 1)
-	after_service = max(pay - _step(years, SERVICE_DEDUCTION), 0)
-	converted = after_service * 12 / years
-	base = max(converted - _step(converted, PAY_DEDUCTION), 0)
-	return floor(basic_tax(base) / 12 * years)
+	return floor(tax_steps(pay, years)["tax"])
 
 
 def average_period(last_day):
