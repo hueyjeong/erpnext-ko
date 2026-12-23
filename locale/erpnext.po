@@ -77074,7 +77074,7 @@ msgstr "{0}에 여는 {{ 또는 닫는 }}가 없습니다."
 #: erpnext/public/js/customer_overview.js:122
 #, python-brace-format
 msgid "{0} is month to date"
-msgstr "{0}은(는) 이달 초부터 현재까지의 실적입니다"
+msgstr "{0}: 이달 초부터 현재까지의 실적"
 
 #: erpnext/stock/doctype/serial_and_batch_bundle/serial_and_batch_bundle.py:2420
 #, python-brace-format
@@ -78366,4 +78366,20 @@ msgstr "분기"
 #. ERPNext override of the Frappe translation
 msgid "Reference Date"
 msgstr "참조일"
+
+#. ERPNext override of the Frappe translation
+msgid "Current Fiscal Year"
+msgstr "이번 회계연도"
+
+#. ERPNext override of the Frappe translation
+msgid "Last 12 Months"
+msgstr "최근 12개월"
+
+#. ERPNext override of the Frappe translation
+msgid "Last Fiscal Year"
+msgstr "지난 회계연도"
+
+#. ERPNext override of the Frappe translation
+msgid "All Document Types"
+msgstr "모든 문서 유형"
 

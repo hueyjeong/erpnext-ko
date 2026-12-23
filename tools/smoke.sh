@@ -63,10 +63,11 @@ from frappe.utils.print_utils import find_or_download_chromium_executable
 
 subprocess.run([find_or_download_chromium_executable(), "--version"], check=True)
 assert frappe.db.exists("Custom Field", "Customer-kr_ceo_name")
+assert frappe.utils.flt(2.5, 0) == 3, "사사오입이 아님"
 
 import unittest
 
-suite = unittest.defaultTestLoader.loadTestsFromName("erpnext_korea.tests.test_tax_invoice")
+suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect"])
 assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 print("smoke OK")
 PY

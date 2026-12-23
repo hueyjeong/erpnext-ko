@@ -13,14 +13,69 @@ KOREA = "Korea, Republic of"
 ADDRESS_TEMPLATE = """{% if pincode %}({{ pincode }}) {% endif %}{% if state %}{{ state }} {% endif %}{% if city %}{{ city }} {% endif %}{{ address_line1 }}{% if address_line2 %}<br>{{ address_line2 }}{% endif %}
 {% if phone %}<br>전화: {{ phone }}{% endif %}{% if fax %}<br>팩스: {{ fax }}{% endif %}{% if email_id %}<br>이메일: {{ email_id }}{% endif %}"""
 
+# 부가세 합계표는 전자 발급분과 그 외를 나눠 적으므로 청구서마다 증빙 종류를 기록합니다.
+TAX_DOCUMENT_FIELD = {
+	"fieldname": "kr_tax_document",
+	"label": "증빙 종류",
+	"fieldtype": "Select",
+	"options": "\n전자(세금)계산서\n종이(세금)계산서\n신용카드\n현금영수증\n기타",
+	"description": "부가세 합계표에 쓰입니다. ERPNext에서 전자세금계산서를 발행하면 자동으로 채워집니다.",
+	"allow_on_submit": 1,
+	"no_copy": 1,
+	"in_standard_filter": 1,
+}
+
 
 def create_fields():
-	fields = {}
+	fields = {
+		"Sales Invoice": [{**TAX_DOCUMENT_FIELD, "insert_after": "due_date"}],
+		"Purchase Invoice": [
+			{
+				**TAX_DOCUMENT_FIELD,
+				"insert_after": "bill_date",
+				"description": "부가세 합계표에 쓰입니다. 공급업체에서 받은 증빙을 고르세요.",
+			},
+			{
+				"fieldname": "kr_purchase_tax_invoice",
+				"label": "매입 세금계산서",
+				"fieldtype": "Link",
+				"options": "Korea Purchase Tax Invoice",
+				"insert_after": "kr_tax_document",
+				"read_only": 1,
+				"no_copy": 1,
+				"allow_on_submit": 1,
+				"depends_on": "kr_purchase_tax_invoice",
+			},
+		],
+		"Purchase Taxes and Charges": [
+			{
+				"fieldname": "kr_nondeductible",
+				"label": "매입세액 불공제",
+				"fieldtype": "Check",
+				"insert_after": "category",
+				"description": "공제받지 못하는 부가세입니다. 부가세대급금이 아니라 품목의 비용이나 원가에 넣습니다.",
+			}
+		],
+	}
 	for doctype in ("Company", "Customer", "Supplier"):
 		previous, fields[doctype] = "tax_id", []
 		for field in BUSINESS_FIELDS:
 			fields[doctype].append({**field, "insert_after": previous})
 			previous = field["fieldname"]
+	fields["Company"].append(
+		{
+			"fieldname": "kr_seal",
+			"label": "직인",
+			"fieldtype": "Attach Image",
+			"insert_after": "kr_business_item",
+			"description": "거래명세서, 견적서, 발주서, 청구서의 대표자명 옆에 찍힙니다. 배경이 투명한 PNG를 권장합니다.",
+		}
+	)
+	for doctype in ("Customer", "Supplier"):
+		fields[doctype] += [
+			{"fieldname": "kr_business_status", "label": "사업자등록 상태", "fieldtype": "Data", "insert_after": "kr_business_item", "read_only": 1, "no_copy": 1, "depends_on": "kr_business_status"},
+			{"fieldname": "kr_business_status_date", "label": "상태 확인일", "fieldtype": "Date", "insert_after": "kr_business_status", "read_only": 1, "no_copy": 1, "depends_on": "kr_business_status"},
+		]
 	create_custom_fields(fields)
 
 

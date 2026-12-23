@@ -60,3 +60,32 @@ index 6e185ad..464bbf0 100644
 +		firstDay: 0,
 +	};
 +})(jQuery);
+diff --git a/frappe/public/js/frappe/utils/number_systems.js b/frappe/public/js/frappe/utils/number_systems.js
+index ee04dd8..5d5da6e 100644
+--- a/frappe/public/js/frappe/utils/number_systems.js
++++ b/frappe/public/js/frappe/utils/number_systems.js
+@@ -17,6 +17,11 @@ export default {
+ 			symbol: __("K", null, "Number system"),
+ 		},
+ 	],
++	korean: [
++		{ divisor: 1.0e12, symbol: "조" },
++		{ divisor: 1.0e8, symbol: "억" },
++		{ divisor: 1.0e4, symbol: "만" },
++	],
+ 	indian: [
+ 		{
+ 			divisor: 1.0e7,
+diff --git a/frappe/public/js/frappe/utils/utils.js b/frappe/public/js/frappe/utils/utils.js
+index 4c2ec67..fd39782 100644
+--- a/frappe/public/js/frappe/utils/utils.js
++++ b/frappe/public/js/frappe/utils/utils.js
+@@ -1346,6 +1346,8 @@ Object.assign(frappe.utils, {
+ 			return number_systems.indian;
+ 		} else if (country == "Nepal") {
+ 			return number_systems.nepalese;
++		} else if (country == "Korea, Republic of") {
++			return number_systems.korean;
+ 		} else {
+ 			return number_systems.default;
+ 		}

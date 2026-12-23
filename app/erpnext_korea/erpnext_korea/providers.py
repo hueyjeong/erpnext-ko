@@ -10,6 +10,8 @@ class IssueRejected(Exception):
 class Popbill:
 	STATES = {300: "전송 중", 301: "전송 중", 302: "전송 중", 303: "전송 중", 304: "전송 성공", 305: "전송 실패", 600: "발행 취소"}
 
+	AMEND_CODES = {"공급가액 변동": 2, "환입": 3, "계약의 해제": 4}
+
 	def __init__(self, settings):
 		from popbill import TaxinvoiceService
 
@@ -65,6 +67,10 @@ class Popbill:
 				for i, item in enumerate(data["items"], 1)
 			],
 		)
+		if data["reason"]:
+			invoice.modifyCode = self.AMEND_CODES[data["reason"]]
+			invoice.orgNTSConfirmNum = data["original"].nts_confirm_number
+			invoice.remark1 = f"당초 작성일자: {data['original'].write_date}"
 		try:  # 보내기 전에 인증을 확인합니다. 여기서 난 오류는 발행되지 않은 것이 확실합니다.
 			self.api.checkMgtKeyInUse(s["number"], "SELL", key)
 		except PopbillException as e:
@@ -92,6 +98,7 @@ class Popbill:
 class Bolta:
 	URL = "https://xapi.bolta.io/v1/taxInvoices"
 	PURPOSE = {"영수": "RECEIPT", "청구": "CLAIM"}
+	AMEND_PATHS = {"환입": "return", "계약의 해제": "termination", "공급가액 변동": "changeSupplyCost"}
 	TAX_TYPE = {"과세": "TAXABLE", "영세": "ZERO_RATE", "면세": "TAX_FREE"}
 
 	def __init__(self, settings):
@@ -141,8 +148,19 @@ class Bolta:
 				for item in data["items"]
 			],
 		}
-		response = self._request("POST", "/issue", json=body, headers={"Bolta-Client-Reference-Id": key})
-		if response.status_code in (400, 401):
+		path = "/issue"
+		if reason := data["reason"]:
+			path = f"/{data['original'].external_key}/amend/{self.AMEND_PATHS[reason]}"
+			if reason == "계약의 해제":  # 볼타가 당초 내용을 그대로 상계합니다.
+				body = {"date": date}
+			elif reason == "환입":
+				body = {"date": date, "items": body["items"]}
+			else:
+				# 이 유형은 음수 수량을 받지 않습니다. 변동 금액만 보냅니다.
+				items = [{**item, "quantity": None, "unitPrice": None} for item in body["items"]]
+				body = {"date": date, "taxType": body["taxType"], "items": items}
+		response = self._request("POST", path, json=body, headers={"Bolta-Client-Reference-Id": key})
+		if response.status_code in (400, 401, 403, 404):
 			raise IssueRejected(self._error(response))
 		response.raise_for_status()
 		return {"status": "전송 중", "external_key": response.json()["issuanceKey"], "message": None}

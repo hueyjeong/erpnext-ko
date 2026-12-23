@@ -368,11 +368,67 @@ index 0000000..6d05a37
 + }
 +}
 \ No newline at end of file
+diff --git a/erpnext/accounts/general_ledger.py b/erpnext/accounts/general_ledger.py
+index 1f7d7de..55bd975 100644
+--- a/erpnext/accounts/general_ledger.py
++++ b/erpnext/accounts/general_ledger.py
+@@ -516,6 +516,9 @@ def process_debit_credit_difference(gl_map):
+ 	voucher_type = gl_map[0].voucher_type
+ 	voucher_no = gl_map[0].voucher_no
+ 	allowance = get_debit_credit_allowance(voucher_type, precision)
++	if not precision and flt(gl_map[0].get("transaction_exchange_rate") or 1) != 1:
++		# converting each row to a currency without decimals (KRW, JPY) can leave a few units
++		allowance = 5.0
+ 
+ 	debit_credit_diff, trx_cur_debit_credit_diff = get_debit_credit_difference(gl_map, precision)
+ 
+diff --git a/erpnext/public/js/customer_overview.js b/erpnext/public/js/customer_overview.js
+index e92d9e3..9401165 100644
+--- a/erpnext/public/js/customer_overview.js
++++ b/erpnext/public/js/customer_overview.js
+@@ -119,7 +119,7 @@ erpnext.CustomerOverview = class CustomerOverview extends erpnext.PartyOverview
+ 		const t = this.overview?.data?.trend;
+ 		const notes = [];
+ 		if (t?.average) notes.push(__("Avg {0}", [this.money0(t.average)]));
+-		if (t?.has_mtd) notes.push(__("{0} is month to date", [moment(t.points.at(-1).month).format("MMM")]));
++		if (t?.has_mtd) notes.push(__("{0} is month to date", [__(moment(t.points.at(-1).month).format("MMM"))]));
+ 		return {
+ 			title: __("Monthly Sales Trend"),
+ 			subtitle: __("Monthly, net of returns"),
+diff --git a/erpnext/public/js/party_overview.js b/erpnext/public/js/party_overview.js
+index 80eecc3..687854c 100644
+--- a/erpnext/public/js/party_overview.js
++++ b/erpnext/public/js/party_overview.js
+@@ -265,10 +265,7 @@ erpnext.PartyOverview = class PartyOverview {
+ 	period_text() {
+ 		const range = this.overview?.data?.period_range;
+ 		if (!range) return "";
+-		const from = moment(range.from_date);
+-		const to = moment(range.to_date);
+-		const from_fmt = from.year() === to.year() ? "D MMM" : "D MMM YYYY";
+-		return from.format(from_fmt) + " – " + to.format("D MMM YYYY");
++		return [range.from_date, range.to_date].map((d) => frappe.datetime.str_to_user(d)).join(" – ");
+ 	}
+ 
+ 	render_position() {
+diff --git a/erpnext/public/js/supplier_overview.js b/erpnext/public/js/supplier_overview.js
+index 1a3ead1..786c950 100644
+--- a/erpnext/public/js/supplier_overview.js
++++ b/erpnext/public/js/supplier_overview.js
+@@ -226,7 +226,7 @@ erpnext.SupplierOverview = class SupplierOverview extends erpnext.PartyOverview
+ 					caption: (d) =>
+ 						[
+ 							COUNT.orders(d.count),
+-							d.next_due && __("next due {0}", [moment(d.next_due).format("D MMM")]),
++							d.next_due && __("next due {0}", [frappe.datetime.str_to_user(d.next_due)]),
+ 						]
+ 							.filter(Boolean)
+ 							.join(" · "),
 diff --git a/erpnext/setup/setup_wizard/data/country_wise_tax.json b/erpnext/setup/setup_wizard/data/country_wise_tax.json
-index 469b5c7..4ec54b8 100644
+index 469b5c7..b49d147 100644
 --- a/erpnext/setup/setup_wizard/data/country_wise_tax.json
 +++ b/erpnext/setup/setup_wizard/data/country_wise_tax.json
-@@ -4712,10 +4712,139 @@
+@@ -4712,10 +4712,156 @@
  		}
  	},
  
@@ -487,6 +543,23 @@ index 469b5c7..4ec54b8 100644
 +					{
 +						"title": "\uba74\uc138 \ub9e4\uc785",
 +						"taxes": []
++					},
++					{
++						"title": "\ubd88\uacf5\uc81c \ub9e4\uc785 (10%)",
++						"taxes": [
++							{
++								"account_head": {
++									"account_name": "\ubd80\uac00\uc138\ub300\uae09\uae08",
++									"account_number": "135",
++									"root_type": "Asset",
++									"tax_rate": 10.0
++								},
++								"description": "\ubd80\uac00\uac00\uce58\uc138 10% (\ubd88\uacf5\uc81c)",
++								"rate": 10.0,
++								"category": "Valuation and Total",
++									"kr_nondeductible": 1
++							}
++						]
 +					}
 +				],
 +				"item_tax_templates": [

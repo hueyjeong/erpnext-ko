@@ -11,6 +11,8 @@
   "status",
   "provider",
   "is_test",
+  "amend_reason",
+  "original",
   "amount_section",
   "write_date",
   "tax_type",
@@ -85,6 +87,22 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "amend_reason",
+   "fieldtype": "Select",
+   "label": "수정 사유",
+   "options": "\n환입\n계약의 해제\n공급가액 변동",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "original",
+   "fieldtype": "Link",
+   "label": "당초 세금계산서",
+   "options": "Korea Tax Invoice",
+   "read_only": 1,
+   "depends_on": "amend_reason"
   },
   {
    "fieldname": "amount_section",
@@ -169,7 +187,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-23 16:00:00.000000",
+ "modified": "2026-12-23 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Tax Invoice",

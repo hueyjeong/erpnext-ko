@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 21:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-23 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "supply_date",
+  "item_name",
+  "specification",
+  "qty",
+  "rate",
+  "supply_amount",
+  "tax_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "supply_date",
+   "fieldtype": "Date",
+   "label": "공급일자",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "품목",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "specification",
+   "fieldtype": "Data",
+   "label": "규격",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "수량",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Float",
+   "label": "단가",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supply_amount",
+   "fieldtype": "Currency",
+   "label": "공급가액",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "세액",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "name": "Korea Purchase Tax Invoice Item",
+ "permissions": []
+}

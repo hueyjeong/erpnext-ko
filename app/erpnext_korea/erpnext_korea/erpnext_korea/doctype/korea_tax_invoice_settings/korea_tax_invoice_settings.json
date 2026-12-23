@@ -15,7 +15,15 @@
   "popbill_secret_key",
   "popbill_user_id",
   "bolta_section",
-  "bolta_api_key"
+  "bolta_api_key",
+  "collect_section",
+  "collect_purchases",
+  "collect_bank",
+  "column_break_collect",
+  "collect_from",
+  "collect_error",
+  "expense_cursor",
+  "bank_cursor"
  ],
  "fields": [
   {
@@ -96,10 +104,63 @@
    "label": "API 키",
    "mandatory_depends_on": "eval:doc.provider=='볼타'",
    "description": "테스트 키는 test_, 운영 키는 live_로 시작합니다."
+  },
+  {
+   "fieldname": "collect_section",
+   "fieldtype": "Section Break",
+   "label": "자료 수집",
+   "depends_on": "eval:doc.provider=='볼타'",
+   "description": "볼타 스탠다드 플랜 이상이 필요합니다. 볼타 대시보드에서 홈택스와 은행 계좌를 먼저 연결하세요. 운영 환경에서는 한 시간마다 자동으로 가져옵니다."
+  },
+  {
+   "fieldname": "collect_purchases",
+   "fieldtype": "Check",
+   "label": "매입 세금계산서 가져오기"
+  },
+  {
+   "fieldname": "collect_bank",
+   "fieldtype": "Check",
+   "label": "은행 입출금 가져오기",
+   "description": "은행 계좌에 등록한 계좌번호와 같은 계좌만 가져옵니다."
+  },
+  {
+   "fieldname": "column_break_collect",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "collect_from",
+   "fieldtype": "Date",
+   "label": "수집 시작일",
+   "mandatory_depends_on": "eval:doc.collect_purchases || doc.collect_bank",
+   "description": "이 날짜 이후의 작성일자와 거래일만 가져옵니다."
+  },
+  {
+   "fieldname": "collect_error",
+   "fieldtype": "Small Text",
+   "label": "최근 수집 오류",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "collect_error"
+  },
+  {
+   "fieldname": "expense_cursor",
+   "fieldtype": "Small Text",
+   "label": "매입 수집 위치",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "bank_cursor",
+   "fieldtype": "Small Text",
+   "label": "은행 수집 위치",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "links": [],
- "modified": "2026-12-23 16:00:00.000000",
+ "modified": "2026-12-23 22:30:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Korea",
  "name": "Korea Tax Invoice Settings",

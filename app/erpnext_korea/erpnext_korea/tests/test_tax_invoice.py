@@ -259,6 +259,97 @@ class TestTaxInvoice(unittest.TestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, "삭제할 수 없습니다"):
 			frappe.delete_doc("Korea Tax Invoice", result["name"])
 
+	def issued(self, provider=BOLTA, items=((10, 10000),)):
+		self.settings(provider)
+		doc = self.invoice(items)
+		frappe.get_doc(
+			doctype="Korea Tax Invoice", sales_invoice=doc.name, company=doc.company, customer=doc.customer, provider=provider, is_test=1,
+			status="전송 성공", tax_type="과세", supply_amount=doc.net_total, tax_amount=doc.total_taxes_and_charges,
+			nts_confirm_number="ORG-NTS", external_key="ORG-KEY",
+		).insert()
+		return doc
+
+	def credit_note(self, doc, qty=None):
+		from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return
+
+		back = make_sales_return(doc.name)
+		if qty:
+			back.items[0].qty = -qty
+		back.insert()
+		back.submit()
+		return back
+
+	def amend(self, doc, reason):
+		with self.bolta(Response(status_code=200, body={"issuanceKey": "AMEND"})) as request:
+			result = tax_invoice.issue(doc.name, 1, reason)
+		self.assertEqual(result["status"], "전송 중", result)
+		record = frappe.get_doc("Korea Tax Invoice", result["name"])
+		self.assertEqual((record.amend_reason, frappe.db.get_value("Korea Tax Invoice", record.original, "nts_confirm_number")), (reason, "ORG-NTS"))
+		return request.call_args.args[1].split("/taxInvoices")[1], request.call_args.kwargs["json"]
+
+	def test_amend_partial_return(self):
+		back = self.credit_note(self.issued(), qty=3)
+		path, body = self.amend(back, "환입")
+		self.assertEqual((path, set(body)), ("/ORG-KEY/amend/return", {"date", "items"}))
+		item = body["items"][0]
+		self.assertEqual((item["quantity"], item["supplyCost"], item["tax"]), (-3, -30000, -3000))
+
+	def test_amend_cancelled_contract(self):
+		doc = self.issued()
+		path, body = self.amend(self.credit_note(doc), "계약의 해제")
+		self.assertEqual((path, set(body)), ("/ORG-KEY/amend/termination", {"date"}))
+
+	def test_amend_supply_change(self):
+		path, body = self.amend(self.credit_note(self.issued(), qty=1), "공급가액 변동")
+		self.assertEqual((path, body["taxType"]), ("/ORG-KEY/amend/changeSupplyCost", "TAXABLE"))
+		item = body["items"][0]
+		self.assertEqual((item["quantity"], item["unitPrice"], item["supplyCost"]), (None, None, -10000))
+
+	def test_amend_reason_must_match_amount(self):
+		partial, full = self.credit_note(self.issued(), qty=1), self.credit_note(self.issued())
+		for doc, reason, message in (
+			(partial, "계약의 해제", "전체를 취소할 때만"), (full, "공급가액 변동", "환입이나 계약의 해제"), (full, None, "수정 사유"),
+		):
+			with self.assertRaisesRegex(frappe.ValidationError, message):
+				tax_invoice.preview(doc.name, reason)
+
+	def test_amend_cannot_exceed_original(self):
+		doc = self.issued()
+		self.amend(self.credit_note(doc, qty=7), "환입")
+		second = self.credit_note(doc, qty=3)
+		with self.assertRaisesRegex(frappe.ValidationError, "이미 일부를 수정"):
+			tax_invoice.preview(second.name, "계약의 해제")
+		self.amend(second, "환입")
+		original = frappe.db.get_value("Korea Tax Invoice", {"sales_invoice": doc.name, "original": ("is", "not set")})
+		with self.assertRaisesRegex(frappe.ValidationError, "남은 공급가액\\(0원\\)"):
+			tax_invoice._check_amendment("환입", frappe.get_doc("Korea Tax Invoice", original), -1, 0, "과세", False)
+
+	def test_amend_after_cancelled_contract(self):
+		doc = self.issued()
+		self.amend(self.credit_note(doc), "계약의 해제")
+		original = frappe.db.get_value("Korea Tax Invoice", {"sales_invoice": doc.name, "original": ("is", "not set")})
+		with self.assertRaisesRegex(frappe.ValidationError, "이미 계약의 해제"):
+			tax_invoice._check_amendment("공급가액 변동", frappe.get_doc("Korea Tax Invoice", original), 5000, 500, "과세", False)
+
+	def test_amend_needs_original(self):
+		self.settings(BOLTA)
+		back = self.credit_note(self.invoice())
+		self.assertFalse(tax_invoice.get_state(back.name).can_issue)
+		with self.assertRaisesRegex(frappe.ValidationError, "당초 세금계산서를 찾을 수 없습니다"):
+			tax_invoice.preview(back.name, "환입")
+
+	def test_amend_popbill(self):
+		back, sent = self.credit_note(self.issued(POPBILL), qty=2), {}
+
+		def post(api, url, data, *args):
+			sent.update(json.loads(data))
+			return SimpleNamespace(code=1, message="발행 완료", ntsConfirmNum="NTS3")
+
+		with patch("popbill.TaxinvoiceService._httppost", post), self.popbill_in_use(False):
+			tax_invoice.issue(back.name, 1, "환입")
+		self.assertEqual((sent["modifyCode"], sent["orgNTSConfirmNum"], sent["supplyCostTotal"], sent["taxTotal"]), (3, "ORG-NTS", "-20000", "-2000"))
+		self.assertIn("당초 작성일자", sent["remark1"])
+
 	def test_wrong_key_for_environment(self):
 		settings = self.settings(BOLTA)
 		settings.test_mode = 0

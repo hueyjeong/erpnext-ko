@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 21:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-23 22:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "owner": "Administrator",
+ "sort_field": "write_date",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Orange",
+   "title": "미처리"
+  },
+  {
+   "color": "Green",
+   "title": "처리 완료"
+  },
+  {
+   "color": "Red",
+   "title": "확인 필요"
+  },
+  {
+   "color": "Gray",
+   "title": "제외"
+  }
+ ],
+ "field_order": [
+  "company",
+  "status",
+  "purchase_invoice",
+  "column_break_1",
+  "write_date",
+  "invoice_type",
+  "amend_reason",
+  "nts_confirm_number",
+  "is_test",
+  "external_id",
+  "supplier_section",
+  "supplier_name",
+  "supplier_tax_id",
+  "supplier_ceo",
+  "column_break_2",
+  "supplier_business_type",
+  "supplier_business_item",
+  "supplier_address",
+  "items_section",
+  "items",
+  "amount_section",
+  "supply_amount",
+  "tax_amount",
+  "column_break_3",
+  "total_amount",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "처리 상태",
+   "options": "미처리\n처리 완료\n확인 필요\n제외",
+   "default": "미처리",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "매입 청구서",
+   "options": "Purchase Invoice",
+   "in_list_view": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "write_date",
+   "fieldtype": "Date",
+   "label": "작성일자",
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_type",
+   "fieldtype": "Data",
+   "label": "종류",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amend_reason",
+   "fieldtype": "Data",
+   "label": "수정 사유",
+   "depends_on": "amend_reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nts_confirm_number",
+   "fieldtype": "Data",
+   "label": "국세청 승인번호",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_test",
+   "fieldtype": "Check",
+   "label": "테스트",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "볼타 내역 번호",
+   "search_index": 1,
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_section",
+   "fieldtype": "Section Break",
+   "label": "공급자"
+  },
+  {
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "label": "상호",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_tax_id",
+   "fieldtype": "Data",
+   "label": "사업자등록번호",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_ceo",
+   "fieldtype": "Data",
+   "label": "대표자명",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier_business_type",
+   "fieldtype": "Data",
+   "label": "업태",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_business_item",
+   "fieldtype": "Data",
+   "label": "종목",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_address",
+   "fieldtype": "Small Text",
+   "label": "주소",
+   "read_only": 1
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "품목"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "품목",
+   "options": "Korea Purchase Tax Invoice Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "금액"
+  },
+  {
+   "fieldname": "supply_amount",
+   "fieldtype": "Currency",
+   "label": "공급가액",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "세액",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "합계금액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "비고",
+   "read_only": 1
+  }
+ ],
+ "name": "Korea Purchase Tax Invoice",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "KPT-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "in_create": 1,
+ "title_field": "supplier_name",
+ "search_fields": "supplier_name,write_date,total_amount"
+}

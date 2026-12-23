@@ -8,9 +8,35 @@ required_apps = ["erpnext"]
 after_install = "erpnext_korea.install.after_install"
 after_migrate = "erpnext_korea.install.create_fields"
 
-doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
+setup_wizard_complete = "erpnext_korea.korea.after_setup_wizard"
+after_request = ["erpnext_korea.korea.add_csv_bom"]
+jinja = {"methods": ["erpnext_korea.korea.seal_image"]}
+
+doctype_js = {
+	"Sales Invoice": "public/js/sales_invoice.js",
+	"Customer": "public/js/party.js",
+	"Supplier": "public/js/party.js",
+	"Address": "public/js/address.js",
+}
 doc_events = {
 	"Sales Invoice": {"before_cancel": "erpnext_korea.tax_invoice.block_cancel"},
 	("Company", "Customer", "Supplier"): {"validate": "erpnext_korea.business_number.check_tax_id"},
+	("User", "Contact", "Employee", "Lead"): {
+		"before_insert": "erpnext_korea.korea.join_korean_name",
+		"before_validate": "erpnext_korea.korea.join_korean_name",
+	},
+	"Purchase Receipt": {"before_validate": "erpnext_korea.vat.prepare_nondeductible"},
+	"Purchase Invoice": {
+		"before_validate": "erpnext_korea.vat.prepare_nondeductible",
+		"validate": "erpnext_korea.collect.check_purchase_invoice",
+		"on_submit": "erpnext_korea.collect.on_submit_purchase_invoice",
+		"on_cancel": "erpnext_korea.collect.on_cancel_purchase_invoice",
+	},
+	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
 }
-scheduler_events = {"hourly": ["erpnext_korea.tax_invoice.refresh_pending"]}
+scheduler_events = {"hourly": ["erpnext_korea.tax_invoice.refresh_pending", "erpnext_korea.collect.collect_all"]}
+regional_overrides = {
+	"Korea, Republic of": {
+		"erpnext.accounts.doctype.purchase_invoice.purchase_invoice.make_regional_gl_entries": "erpnext_korea.vat.expense_nondeductible_vat"
+	}
+}

@@ -11,10 +11,10 @@
 {%- macro money(v) -%}{{ frappe.utils.fmt_money(v or 0, precision=0 if won else 2) }}{%- endmacro -%}
 {%- macro day(v) -%}{{ frappe.utils.formatdate(v, "yyyy년 MM월 dd일") if v else "" }}{%- endmacro -%}
 {%- macro address(v) -%}{{ (v or "") | replace("<br>", " ") | striptags }}{%- endmacro -%}
-{%- macro party(title, tax_id, name, ceo, addr, type, item, tel) -%}
+{%- macro party(title, tax_id, name, ceo, addr, type, item, tel, seal="") -%}
 <table class="party">
 	<tr><th class="side" rowspan="5">{{ title }}</th><th>등록번호</th><td colspan="3"><b>{{ tax_id or "" }}</b></td></tr>
-	<tr><th>상호</th><td>{{ name }}</td><th>성명</th><td>{{ ceo or "" }}</td></tr>
+	<tr><th>상호</th><td>{{ name }}</td><th>성명</th><td>{{ ceo or "" }}{% if seal %} <span class="seal">(인)<img src="{{ seal }}"></span>{% endif %}</td></tr>
 	<tr><th>주소</th><td colspan="3">{{ addr }}</td></tr>
 	<tr><th>업태</th><td>{{ type or "" }}</td><th>종목</th><td>{{ item or "" }}</td></tr>
 	<tr><th>전화</th><td colspan="3">{{ tel or "" }}</td></tr>
@@ -35,6 +35,8 @@
 .stmt .n { text-align: right; white-space: nowrap; }
 .stmt .c { text-align: center; }
 .stmt .sum { margin-top: 8px; }
+.stmt .seal { position: relative; white-space: nowrap; }
+.stmt .seal img { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; max-width: none; object-fit: contain; margin: -21px 0 0 -21px; }
 </style>
 <div class="stmt">
 	<h1>{{ title }}</h1>
@@ -46,7 +48,7 @@
 	</td><td class="n">문서번호: {{ doc.name }}</td></tr></table>
 	<table><tr>
 		<td style="width: 50%; padding: 0 3px 0 0; vertical-align: top">{{ party(other_role, doc.tax_id or other.tax_id, other_name, other.kr_ceo_name, address(doc.address_display), other.kr_business_type, other.kr_business_item, doc.contact_mobile) }}</td>
-		<td style="width: 50%; padding: 0 0 0 3px; vertical-align: top">{{ party(our_role, company.tax_id, company.company_name, company.kr_ceo_name, address(our_address), company.kr_business_type, company.kr_business_item, company.phone_no) }}</td>
+		<td style="width: 50%; padding: 0 0 0 3px; vertical-align: top">{{ party(our_role, company.tax_id, company.company_name, company.kr_ceo_name, address(our_address), company.kr_business_type, company.kr_business_item, company.phone_no, seal_image(doc.company)) }}</td>
 	</tr></table>
 	<table class="lines">
 		<thead><tr><th>번호</th><th>품목</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th></tr></thead>
