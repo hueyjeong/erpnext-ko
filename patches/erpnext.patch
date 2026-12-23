@@ -1,12 +1,13 @@
 diff --git a/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json b/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json
 new file mode 100644
-index 0000000..6d05a37
+index 0000000..d2757a9
 --- /dev/null
 +++ b/erpnext/accounts/doctype/account/chart_of_accounts/verified/kr_standard_chart_of_accounts.json
-@@ -0,0 +1,363 @@
+@@ -0,0 +1,378 @@
 +{
 + "country_code": "kr",
 + "name": "\ud55c\uad6d \uacc4\uc815\uacfc\ubaa9\ud45c",
++ "disable_default_financial_report_template": true,
 + "tree": {
 +  "\uc790\uc0b0": {
 +   "root_type": "Asset",
@@ -61,6 +62,7 @@ index 0000000..6d05a37
 +      }
 +     },
 +     "\uc784\uc2dc \uae30\ucd08 \uacc4\uc815": {
++      "account_number": "145",
 +      "account_type": "Temporary"
 +     }
 +    },
@@ -188,9 +190,11 @@ index 0000000..6d05a37
 +     "account_number": "262"
 +    },
 +    "\ubbf8\uccad\uad6c \uc785\uace0 \uc7ac\uace0": {
++     "account_number": "281",
 +     "account_type": "Stock Received But Not Billed"
 +    },
 +    "\ubbf8\uccad\uad6c \uc785\uace0 \uc790\uc0b0": {
++     "account_number": "282",
 +     "account_type": "Asset Received But Not Billed"
 +    }
 +   },
@@ -218,6 +222,7 @@ index 0000000..6d05a37
 +    "account_type": "Equity"
 +   },
 +   "\uae30\ucd08 \uc794\uc561 \uc790\ubcf8": {
++    "account_number": "399",
 +    "account_type": "Equity"
 +   }
 +  },
@@ -264,12 +269,15 @@ index 0000000..6d05a37
 +     "account_number": "455"
 +    },
 +    "\uc7ac\uace0 \uc870\uc815": {
++     "account_number": "468",
 +     "account_type": "Stock Adjustment"
 +    },
 +    "\uc7ac\uace0 \ud3c9\uac00\uc5d0 \ud3ec\ud568\ub41c \ube44\uc6a9": {
++     "account_number": "469",
 +     "account_type": "Expenses Included In Valuation"
 +    },
 +    "\uc790\uc0b0 \ud3c9\uac00\uc5d0 \ud3ec\ud568\ub41c \ube44\uc6a9": {
++     "account_number": "470",
 +     "account_type": "Expenses Included In Asset Valuation"
 +    }
 +   },
@@ -341,18 +349,25 @@ index 0000000..6d05a37
 +   },
 +   "\uc601\uc5c5\uc678\ube44\uc6a9": {
 +    "\uc774\uc790\ube44\uc6a9": {
-+     "account_number": "931"
++     "account_number": "951"
 +    },
-+    "\uc678\ud658\ucc28\uc190\uc775": {},
++    "\uc678\ud658\ucc28\uc190\uc775": {
++     "account_number": "952"
++    },
 +    "\uc678\ud654\ud658\uc0b0\uc190\uc2e4": {
 +     "account_number": "955"
 +    },
-+    "\uc790\uc0b0\ucc98\ubd84\uc190\uc775": {},
-+    "\uae30\ubd80\uae08": {
-+     "account_number": "933"
++    "\uc790\uc0b0\ucc98\ubd84\uc190\uc775": {
++     "account_number": "970"
 +    },
-+    "\uc81c\uac01": {},
++    "\uae30\ubd80\uae08": {
++     "account_number": "953"
++    },
++    "\uc81c\uac01": {
++     "account_number": "981"
++    },
 +    "\ub2e8\uc218 \uc870\uc815": {
++     "account_number": "982",
 +     "account_type": "Round Off"
 +    },
 +    "\uc7a1\uc190\uc2e4": {
@@ -382,6 +397,43 @@ index 1f7d7de..55bd975 100644
  
  	debit_credit_diff, trx_cur_debit_credit_diff = get_debit_credit_difference(gl_map, precision)
  
+diff --git a/erpnext/accounts/report/balance_sheet/balance_sheet.js b/erpnext/accounts/report/balance_sheet/balance_sheet.js
+index ae6ff1d..2a87ade 100644
+--- a/erpnext/accounts/report/balance_sheet/balance_sheet.js
++++ b/erpnext/accounts/report/balance_sheet/balance_sheet.js
+@@ -20,6 +20,7 @@ frappe.query_reports[BS_REPORT_NAME]["filters"].push(
+ 		label: __("Report Template"),
+ 		fieldtype: "Link",
+ 		options: "Financial Report Template",
++		default: frappe.defaults.get_default("balance_sheet_template"),
+ 		get_query: { filters: { report_type: BS_REPORT_NAME, disabled: 0 } },
+ 	},
+ 	{
+diff --git a/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js b/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
+index 7a64b32..0cf191e 100644
+--- a/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
++++ b/erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js
+@@ -20,6 +20,7 @@ frappe.query_reports[PL_REPORT_NAME]["filters"].push(
+ 		label: __("Report Template"),
+ 		fieldtype: "Link",
+ 		options: "Financial Report Template",
++		default: frappe.defaults.get_default("profit_and_loss_template"),
+ 		get_query: { filters: { report_type: PL_REPORT_NAME, disabled: 0 } },
+ 	},
+ 	{
+diff --git a/erpnext/controllers/accounts_controller.py b/erpnext/controllers/accounts_controller.py
+index b17fc34..df56e70 100644
+--- a/erpnext/controllers/accounts_controller.py
++++ b/erpnext/controllers/accounts_controller.py
+@@ -257,7 +257,7 @@ class AccountsController(TransactionBase):
+ 				msg = _(
+ 					"We can see {0} is made against {1}. If you want {1}'s outstanding to be updated, uncheck the '{2}' checkbox."
+ 				).format(
+-					frappe.bold(document_type),
++					frappe.bold(_(document_type)),
+ 					get_link_to_form(self.doctype, self.get("return_against")),
+ 					frappe.bold(_("Update Outstanding for Self")),
+ 				)
 diff --git a/erpnext/public/js/customer_overview.js b/erpnext/public/js/customer_overview.js
 index e92d9e3..9401165 100644
 --- a/erpnext/public/js/customer_overview.js

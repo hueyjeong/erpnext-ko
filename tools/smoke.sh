@@ -53,6 +53,11 @@ setup_complete({
 company = frappe.get_doc("Company", "시험상사")
 assert company.default_inventory_account == "146 - 상품 - T", company.default_inventory_account
 assert company.default_bank_account == "103 - 보통예금 - T", company.default_bank_account
+unnumbered = frappe.get_all("Account", {"company": company.name, "is_group": 0, "account_number": ("is", "not set")}, pluck="name")
+assert not unnumbered, unnumbered
+assert company.write_off_account and company.round_off_account and company.exchange_gain_loss_account and company.disposal_account, "기본 계정 없음"
+transfer = frappe.db.get_value("Mode of Payment Account", {"company": company.name, "parent": ("in", ["Wire Transfer", "계좌이체"])}, "default_account")
+assert transfer == company.default_bank_account, transfer
 for doctype, account in (("Sales Taxes and Charges Template", "255 - 부가세예수금 - T"), ("Purchase Taxes and Charges Template", "135 - 부가세대급금 - T")):
     tax = frappe.get_doc(doctype, {"company": company.name, "is_default": 1}).taxes[0]
     assert (tax.account_head, tax.rate) == (account, 10), (tax.account_head, tax.rate)
@@ -67,7 +72,7 @@ assert frappe.utils.flt(2.5, 0) == 3, "사사오입이 아님"
 
 import unittest
 
-suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill"])
+suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill", "erpnext_korea.tests.test_company"])
 assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 print("smoke OK")
 PY

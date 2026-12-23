@@ -52,6 +52,51 @@ def after_setup_wizard(args=None):
 		frappe.db.set_single_value("System Settings", "rounding_method", "Commercial Rounding")
 
 
+REPORT_TEMPLATES = {"profit_and_loss_template": "한국식 손익계산서", "balance_sheet_template": "한국식 재무상태표"}
+
+
+def setup_company(doc, method=None):
+	if doc.country != "Korea, Republic of":
+		return
+	set_transfer_account(doc)
+	set_report_templates()
+	if doc.flags.in_insert:
+		set_advance_accounts(doc)
+
+
+def set_transfer_account(doc):
+	"""계좌이체로 받거나 낼 때 기본 예금 계정이 채워지게 합니다. ERPNext는 현금만 채웁니다."""
+	if not doc.default_bank_account:
+		return
+	for name in {"Wire Transfer", frappe._("Wire Transfer", "ko")}:
+		if frappe.db.exists("Mode of Payment", name) and not frappe.db.exists("Mode of Payment Account", {"company": doc.name, "parent": name}):
+			mode = frappe.get_doc("Mode of Payment", name)
+			mode.append("accounts", {"company": doc.name, "default_account": doc.default_bank_account})
+			mode.save(ignore_permissions=True)
+
+
+def set_advance_accounts(doc):
+	"""미리 받거나 낸 돈을 외상매출금과 외상매입금에서 빼지 않고 선수금과 선급금으로 기록합니다."""
+	accounts = {}
+	for field, name, account_type in (
+		("default_advance_received_account", "선수금", "Receivable"),
+		("default_advance_paid_account", "선급금", "Payable"),
+	):
+		accounts[field] = frappe.db.get_value("Account", {"company": doc.name, "account_name": name, "is_group": 0})
+		if not accounts[field]:
+			return
+		# 계정과목표에서 정하면 ERPNext가 이 계정을 기본 외상매출금으로 고를 수 있어 여기서 정합니다.
+		frappe.db.set_value("Account", accounts[field], "account_type", account_type)
+	doc.db_set({"book_advance_payments_in_separate_party_account": 1, **accounts})
+
+
+def set_report_templates():
+	"""손익계산서와 재무상태표를 열면 한국식 양식이 먼저 보이게 합니다. 이미 고른 양식은 유지합니다."""
+	for key, name in REPORT_TEMPLATES.items():
+		if not frappe.db.get_default(key) and frappe.db.exists("Financial Report Template", name):
+			frappe.db.set_default(key, name)
+
+
 def seal_image(company):
 	"""비공개 파일도 PDF에 나오도록 직인을 문서 안에 넣습니다."""
 	url = frappe.get_cached_value("Company", company, "kr_seal")

@@ -2,3 +2,4 @@
 
 [post_model_sync]
 erpnext_korea.patches.choose_services
+erpnext_korea.patches.add_financial_reports

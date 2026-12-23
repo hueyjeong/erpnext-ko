@@ -74183,7 +74183,7 @@ msgstr "메가미터 단위 파장"
 #: erpnext/controllers/accounts_controller.py:258
 #, python-brace-format
 msgid "We can see {0} is made against {1}. If you want {1}'s outstanding to be updated, uncheck the '{2}' checkbox."
-msgstr "{0}이(가) {1}을(를) 대상으로 작성되었습니다. {1}의 미결제 금액을 업데이트하려면 '{2}' 체크박스를 해제하세요."
+msgstr "{1}에 대한 {0}입니다. {1}의 미결제 금액을 바로 줄이려면 '{2}' 체크를 해제하세요."
 
 #: erpnext/setup/setup_wizard/setup_wizard.py:26
 #: erpnext/setup/setup_wizard/setup_wizard.py:31
@@ -74780,7 +74780,7 @@ msgstr "자동 입력됨"
 
 #: erpnext/setup/setup_wizard/operations/install_fixtures.py:262
 msgid "Wire Transfer"
-msgstr "송금"
+msgstr "계좌이체"
 
 #. Label of the with_operations (Check) field in DocType 'BOM'
 #: erpnext/manufacturing/doctype/bom/bom.json:198

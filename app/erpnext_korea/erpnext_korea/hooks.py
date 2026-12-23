@@ -20,6 +20,7 @@ doctype_js = {
 }
 doc_events = {
 	"Sales Invoice": {"before_cancel": ["erpnext_korea.tax_invoice.block_cancel", "erpnext_korea.cash_receipt.block_cancel"]},
+	"Company": {"on_update": "erpnext_korea.korea.setup_company"},
 	("Company", "Customer", "Supplier"): {"validate": "erpnext_korea.business_number.check_tax_id"},
 	("User", "Contact", "Employee", "Lead"): {
 		"before_insert": "erpnext_korea.korea.join_korean_name",
