@@ -1,0 +1,18 @@
+# 한국어 이미지로 로컬 시험 환경을 띄웁니다. frappe_docker의 pwd.yml 위에 겹쳐 사용합니다.
+#   git clone --depth 1 https://github.com/frappe/frappe_docker.git
+#   docker compose -p erpnext-ko -f frappe_docker/pwd.yml -f compose.ko.yml up -d
+x-image: &image
+  image: ${IMAGE:-ghcr.io/hueyjeong/erpnext-ko:v16.64.0}
+services:
+  backend: *image
+  configurator: *image
+  create-site: *image
+  queue-long: *image
+  queue-short: *image
+  scheduler: *image
+  websocket: *image
+  frontend:
+    <<: *image
+    # 관리자 비밀번호가 기본값이므로 로컬에서만 접속합니다.
+    ports: !override
+      - "127.0.0.1:18080:8080"

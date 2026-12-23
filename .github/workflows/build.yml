@@ -1,0 +1,126 @@
+name: 한국어 이미지 빌드
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 매일 04:17 (한국 시간)
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "빌드할 ERPNext 버전 (예: v16.64.0, 비우면 최신 v16)"
+        type: string
+  push:
+    branches: [main]
+    paths: ["locale/**", "patches/**", "tools/**", "Containerfile", ".github/workflows/build.yml"]
+
+concurrency:
+  group: build
+
+permissions:
+  contents: write
+  packages: write
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: GHCR 로그인
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: 버전 결정
+        id: v
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version="$REQUESTED"
+          if [ -z "$version" ]; then
+            version=$(curl -fsS "https://hub.docker.com/v2/repositories/frappe/erpnext/tags?page_size=100&name=v16." \
+              | jq -r '.results[].name' | grep -E '^v16\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          fi
+          [[ "$version" =~ ^v16\.[0-9]+\.[0-9]+$ ]] || { echo "::error::버전 형식 오류: $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1; then
+            echo "$version 은 이미 배포되어 있습니다."
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 디스크 확보와 공식 이미지 받기
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          docker pull -q "frappe/erpnext:$VERSION"
+
+      - name: 새 버전의 원문에 맞춰 번역 동기화
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          mkdir -p pot
+          for app in frappe erpnext; do
+            docker run --rm --entrypoint cat "frappe/erpnext:$VERSION" "apps/$app/$app/locale/main.pot" > "pot/$app.pot"
+          done
+          python3 tools/po.py sync
+          python3 tools/po.py check
+          python3 tools/po.py export todo work/todo 100000
+
+      - name: 빌드
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: docker build --build-arg "VERSION=$VERSION" -t "$IMAGE:$VERSION" -f Containerfile .
+
+      - name: 새 사이트로 시험
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: bash tools/smoke.sh "$IMAGE:$VERSION"
+
+      - name: 배포
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          # 버전 태그는 번역을 고치면 갱신되고, 커밋이 붙은 태그는 되돌릴 때 씁니다.
+          docker tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-${GITHUB_SHA::7}"
+          docker push -q "$IMAGE:$VERSION-${GITHUB_SHA::7}"
+          docker push -q "$IMAGE:$VERSION"
+
+      - name: 동기화된 번역 저장
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          git diff --quiet -- locale && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore: ERPNext $VERSION 원문에 맞춰 번역 동기화" -- locale
+          git push -q
+
+      - name: 새로 번역할 문구 알림
+        if: steps.v.outputs.build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          count=$(cat work/todo/*.tsv 2>/dev/null | awk -F'\t' '$3 ~ /[^ ]/' | wc -l)
+          [ "$count" -gt 0 ] || exit 0
+          {
+            echo "ERPNext $VERSION 에 번역이 필요한 문구가 $count개 있습니다. 번역 전까지 영어로 표시됩니다."
+            echo
+            echo '```'
+            cat work/todo/*.tsv | awk -F'\t' '$3 ~ /[^ ]/ {print $3}' | cut -c1-120 | head -200
+            echo '```'
+          } > body.md
+          title="번역 필요: ERPNext $VERSION"
+          number=$(gh issue list --state open --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi

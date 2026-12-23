@@ -1,0 +1,10 @@
+# 원본 저장소와 작업용 파일은 올리지 않습니다
+/frappe/
+/erpnext/
+/frappe_docker/
+/work*/
+/crowdin/
+/pot/
+/.venv/
+/v15-ko.csv
+__pycache__/

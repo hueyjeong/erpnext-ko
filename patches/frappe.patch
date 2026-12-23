@@ -1,0 +1,62 @@
+diff --git a/frappe/geo/country_info.json b/frappe/geo/country_info.json
+index 133f3e0..e52e202 100644
+--- a/frappe/geo/country_info.json
++++ b/frappe/geo/country_info.json
+@@ -1470,6 +1470,8 @@
+   "currency": "KRW",
+   "currency_fraction_units": 0,
+   "currency_name": "Won",
++  "currency_symbol": "\u20a9",
++  "date_format": "yyyy-mm-dd",
+   "number_format": "#,###",
+   "isd": "+82"
+  },
+diff --git a/frappe/public/js/frappe/form/controls/datepicker_i18n.js b/frappe/public/js/frappe/form/controls/datepicker_i18n.js
+index 6e185ad..464bbf0 100644
+--- a/frappe/public/js/frappe/form/controls/datepicker_i18n.js
++++ b/frappe/public/js/frappe/form/controls/datepicker_i18n.js
+@@ -423,3 +423,44 @@ import "air-datepicker/dist/js/i18n/datepicker.zh.js";
+ 		firstDay: 1,
+ 	};
+ })(jQuery);
++
++(function ($) {
++	$.fn.datepicker.language["ko"] = {
++		days: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"],
++		daysShort: ["일", "월", "화", "수", "목", "금", "토"],
++		daysMin: ["일", "월", "화", "수", "목", "금", "토"],
++		months: [
++			"1월",
++			"2월",
++			"3월",
++			"4월",
++			"5월",
++			"6월",
++			"7월",
++			"8월",
++			"9월",
++			"10월",
++			"11월",
++			"12월",
++		],
++		monthsShort: [
++			"1월",
++			"2월",
++			"3월",
++			"4월",
++			"5월",
++			"6월",
++			"7월",
++			"8월",
++			"9월",
++			"10월",
++			"11월",
++			"12월",
++		],
++		today: "오늘",
++		clear: "지우기",
++		dateFormat: "yyyy-mm-dd",
++		timeFormat: "hh:ii",
++		firstDay: 0,
++	};
++})(jQuery);
