@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_invoice",
+  "company",
+  "customer",
+  "column_break_1",
+  "status",
+  "provider",
+  "is_test",
+  "amount_section",
+  "write_date",
+  "tax_type",
+  "column_break_2",
+  "supply_amount",
+  "tax_amount",
+  "total_amount",
+  "currency",
+  "result_section",
+  "nts_confirm_number",
+  "external_key",
+  "column_break_3",
+  "message"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "매출 청구서",
+   "options": "Sales Invoice",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "고객",
+   "options": "Customer",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "상태",
+   "options": "발행 요청\n확인 필요\n전송 중\n전송 성공\n전송 실패\n발행 실패\n발행 취소",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "발행 서비스",
+   "options": "팝빌\n볼타",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_test",
+   "fieldtype": "Check",
+   "label": "테스트 발행",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "발행 내용"
+  },
+  {
+   "fieldname": "write_date",
+   "fieldtype": "Date",
+   "label": "작성일자",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_type",
+   "fieldtype": "Select",
+   "label": "과세 형태",
+   "options": "과세\n영세\n면세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "supply_amount",
+   "fieldtype": "Currency",
+   "label": "공급가액",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "세액",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "합계금액",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "통화",
+   "options": "Currency",
+   "default": "KRW",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "국세청 전송 결과"
+  },
+  {
+   "fieldname": "nts_confirm_number",
+   "fieldtype": "Data",
+   "label": "국세청 승인번호",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_key",
+   "fieldtype": "Data",
+   "label": "발행 서비스 문서 번호",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "결과 메시지",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Tax Invoice",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KTI-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "in_create": 1,
+ "title_field": "customer"
+}

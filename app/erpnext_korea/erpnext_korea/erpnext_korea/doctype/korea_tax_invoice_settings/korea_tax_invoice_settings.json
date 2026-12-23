@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "provider",
+  "test_mode",
+  "contact_section",
+  "contact_name",
+  "contact_email",
+  "popbill_section",
+  "popbill_link_id",
+  "popbill_secret_key",
+  "popbill_user_id",
+  "bolta_section",
+  "bolta_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "발행 서비스",
+   "options": "팝빌\n볼타",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "test_mode",
+   "fieldtype": "Check",
+   "label": "테스트 환경",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "선택하면 국세청에 신고하지 않습니다. 해제하면 실제 세금계산서가 발행됩니다."
+  },
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "공급자 담당자"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "담당자명"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "담당자 이메일",
+   "options": "Email",
+   "reqd": 1,
+   "description": "테스트 환경에서는 안내 메일을 거래처 대신 이 주소로 보냅니다."
+  },
+  {
+   "fieldname": "popbill_section",
+   "fieldtype": "Section Break",
+   "label": "팝빌 연동 정보",
+   "depends_on": "eval:doc.provider=='팝빌'"
+  },
+  {
+   "fieldname": "popbill_link_id",
+   "fieldtype": "Data",
+   "label": "LinkID",
+   "mandatory_depends_on": "eval:doc.provider=='팝빌'"
+  },
+  {
+   "fieldname": "popbill_secret_key",
+   "fieldtype": "Password",
+   "label": "SecretKey",
+   "mandatory_depends_on": "eval:doc.provider=='팝빌'"
+  },
+  {
+   "fieldname": "popbill_user_id",
+   "fieldtype": "Data",
+   "label": "팝빌 아이디"
+  },
+  {
+   "fieldname": "bolta_section",
+   "fieldtype": "Section Break",
+   "label": "볼타 연동 정보",
+   "depends_on": "eval:doc.provider=='볼타'"
+  },
+  {
+   "fieldname": "bolta_api_key",
+   "fieldtype": "Password",
+   "label": "API 키",
+   "mandatory_depends_on": "eval:doc.provider=='볼타'",
+   "description": "테스트 키는 test_, 운영 키는 live_로 시작합니다."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Tax Invoice Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:company",
+ "naming_rule": "By fieldname",
+ "track_changes": 1
+}

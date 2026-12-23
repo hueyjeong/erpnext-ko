@@ -3,6 +3,7 @@ name = "erpnext_korea"
 description = "ERPNext 한국 업무 설정"
 requires-python = ">=3.14"
 license = { text = "GPL-3.0" }
+dependencies = ["popbill==1.64.2"]
 dynamic = ["version"]
 
 [build-system]

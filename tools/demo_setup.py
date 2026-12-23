@@ -71,8 +71,8 @@ supplier = frappe.db.exists("Supplier", {"supplier_name": "서울전자"}) or ma
     "Supplier", supplier_name="서울전자", supplier_group=leaf("Supplier Group")
 ).name
 
-frappe.db.set_value("Company", company, {"tax_id": "123-45-67890", "kr_ceo_name": "김한빛", "kr_business_type": "도매 및 소매업", "kr_business_item": "전자제품", "phone_no": "02-1234-5678"})
-frappe.db.set_value("Customer", customer, {"tax_id": "234-56-78901", "kr_ceo_name": "이대한", "kr_business_type": "소매업", "kr_business_item": "컴퓨터 주변기기"})
+frappe.db.set_value("Company", company, {"tax_id": "123-45-67891", "kr_ceo_name": "김한빛", "kr_business_type": "도매 및 소매업", "kr_business_item": "전자제품", "phone_no": "02-1234-5678"})
+frappe.db.set_value("Customer", customer, {"tax_id": "234-56-78904", "kr_ceo_name": "이대한", "kr_business_type": "소매업", "kr_business_item": "컴퓨터 주변기기"})
 for doctype, name, line1 in (("Company", company, "테헤란로 100"), ("Customer", customer, "해운대로 200")):
     if not frappe.db.exists("Dynamic Link", {"link_doctype": doctype, "link_name": name, "parenttype": "Address"}):
         make("Address", address_title=name, address_type="Billing", address_line1=line1, city="서울" if doctype == "Company" else "부산",
