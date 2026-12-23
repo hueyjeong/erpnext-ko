@@ -297,3 +297,881 @@ Korea Year End Person,연말정산 가족
 Korea Year End Income,연말정산 다른 소득
 Korea Payroll Filing,급여 신고
 Korea Payroll Filing Row,급여 신고 명세
+'employee_fieldname' must be one of {0}.,'employee_fieldname'은(는) {0} 중 하나여야 합니다.
+1 advance,가지급금 1건
+1 claim,청구 1건
+1 request,요청 1건
+1 salary slip,급여명세서 1건
+A document can only be verified or rejected,문서는 확인하거나 거부할 수만 있습니다
+A profile can have at most {0} sections,프로필에는 섹션을 최대 {0}개까지 둘 수 있습니다
+Across {0} leave types,휴가 유형 {0}개 합산
+Activities can only be planned while the onboarding is a draft,활동은 입사 절차가 임시 저장 상태일 때만 계획할 수 있습니다
+Add Checkin for Another Employee,다른 직원의 출퇴근 기록 추가
+Advance Amount must be greater than zero.,가지급금 금액은 0보다 커야 합니다.
+Advances to Settle,정산할 가지급금
+Amount Exceeds Available Balance,사용 가능한 잔액 초과
+An error occurred during marking attendance. Refer the full error log {0},근태 등록 중 오류가 발생했습니다. 전체 오류 로그를 확인하세요: {0}
+An unknown error occurred while fetching your geolocation,위치 정보를 가져오는 중 알 수 없는 오류가 발생했습니다
+Approve or reject the request before submitting it,확정하기 전에 요청을 승인하거나 거부하세요
+Are you sure you want to expire this allocation?,이 휴가 부여를 만료 처리하시겠습니까?
+Asks for {0},{0} 지급 요청
+Asset request must be a set of fields,자산 요청은 필드 집합이어야 합니다
+Asset {0} already has an open return request {1},자산 {0}에 이미 처리 중인 반납 요청 {1}이(가) 있습니다
+Assignment Failed,배정 실패
+Assignment must start between {0} and {1},배정 시작일은 {0}부터 {1} 사이여야 합니다
+Attendance has been marked as per employee check-ins.,직원의 출퇴근 기록에 따라 근태를 등록했습니다.
+Attendance marking has been queued. It may take a few minutes. You can monitor the job status {0},근태 등록이 대기열에 추가되었습니다. 몇 분 정도 걸릴 수 있습니다. 작업 상태는 {0}에서 확인할 수 있습니다
+Avg net pay {0} a month,월평균 실수령액 {0}
+Bank details must be a set of fields,은행 정보는 필드 집합이어야 합니다
+Bank/Cash Account Not Set,은행/현금 계정 미설정
+Bank/Cash Account Required,은행/현금 계정 필수
+Bank/Cash Account {0} must be a {1} Bank or Cash account of company {2},은행/현금 계정 {0}은(는) 회사 {2}의 {1} 유형 은행 또는 현금 계정이어야 합니다
+Bulk Assignment,일괄 배정
+"CTC set to {0}, the closest this salary structure can produce.",CTC를 이 급여 체계로 산출할 수 있는 가장 가까운 값인 {0}(으)로 설정했습니다.
+"Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry.","이 건에 대해 생성한 입출금 전표를 취소하고, 가지급금 계정의 유형을 매출채권으로 수정한 다음 입출금 전표를 새로 생성하세요."
+Cancelling Vehicle Log {0} will delete draft Expense Claim {1} because it only contains Vehicle Expenses.<br><br>Do you want to continue?,차량 운행 일지 {0}을(를) 취소하면 임시 저장 상태의 경비 청구서 {1}에 차량 경비만 있으므로 해당 청구서가 삭제됩니다.<br><br>계속하시겠습니까?
+Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?,차량 운행 일지 {0}을(를) 취소하면 임시 저장 상태의 경비 청구서 {1}이(가) 업데이트됩니다.<br><br>차량 경비 행은 삭제되고 다른 경비는 유지됩니다.<br><br>계속하시겠습니까?
+Cannot calculate payroll correction for salary component {0} because salary slip {1} has zero {2}.,급여명세서 {1}의 {2}이(가) 0이므로 급여 항목 {0}의 급여 정정을 계산할 수 없습니다.
+Cannot create Salary Slip: no active Salary Structure is assigned to employee {0}.,급여명세서를 생성할 수 없습니다: 직원 {0}에게 배정된 사용 중인 급여 체계가 없습니다.
+Check in to create your first log.,출근 체크하여 첫 기록을 남기세요.
+Checking In...,출근 체크 중...
+Checking Out...,퇴근 체크 중...
+Choose whether to request or return an asset,자산 요청 또는 반납 중에서 선택하세요
+Claims Awaiting Approval,승인 대기 중인 청구
+Claims to Reimburse,정산 지급할 청구
+Close Job Opening,채용 공고 마감
+Cloud Settings,클라우드 설정
+Complete or skip {0} on onboarding {1} before creating the employee,직원을 생성하기 전에 입사 절차 {1}의 {0}을(를) 완료하거나 건너뛰세요
+Component {0} is not a benefit in the Salary Structure Assignment {1},항목 {0}은(는) 급여 체계 배정 {1}의 복리후생이 아닙니다
+Confirm change in Frequency,주기 변경 확인
+Contact and login,연락처 및 로그인
+Could not load attendance,근태를 불러올 수 없습니다
+Could not load leave balances,휴가 잔여 일수를 불러올 수 없습니다
+Could not load overview,개요를 불러올 수 없습니다
+Could not load pending items,대기 항목을 불러올 수 없습니다
+Could not load salary slips,급여명세서를 불러올 수 없습니다
+Could not load the overview,개요를 불러올 수 없습니다
+Could not open Cloud Settings.,클라우드 설정을 열 수 없습니다.
+Create Assignments,배정 생성
+Date Range Too Long,기간이 너무 김
+Days left in the current allocation,현재 휴가 부여의 남은 일수
+"Dear {0},","{0} 님께,"
+Department {0} is not in {1},부서 {0}은(는) {1}에 속하지 않습니다
+Details must be a set of fields,세부 정보는 필드 집합이어야 합니다
+Document submission required,서류 제출 필요
+Duplicate Application,중복 지원
+Email Appointment Letter,임용 통지서 이메일 발송
+Email Offer Letter,채용 제안서 이메일 발송
+Emergency contact,비상 연락처
+Employee Advance return is scheduled via Additional Salary: {0} | <a href='{1}'> {2} </a>,직원 가지급금 반환이 추가 급여로 예정되었습니다: {0} | <a href='{1}'> {2} </a>
+Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}.,직원 가지급금 {0}의 반환 가능 금액은 {1}입니다. {3}에서 {2}의 공제가 이미 예정되어 있습니다.
+Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}.,직원 가지급금 {0}의 통화는 {1}이므로 같은 통화의 경비 청구서에서만 청구할 수 있습니다. 이 경비 청구서의 통화는 {2}입니다.
+"Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it.",직원 가지급금 {0}에 연결된 계정 {1}의 유형이 매출채권이 아닙니다. 지급하기 전에 계정 유형을 수정하세요.
+"Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}",직원 가지급금 {0}에 연결된 계정 {1}의 유형이 매출채권이 아닙니다. {2}
+Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1},직원 가지급금 {0}의 지급 내역이 해당 매출채권 계정과 일치하지 않습니다. 지급 후에 계정 유형을 변경하면 발생할 수 있습니다. {1}
+Employee Onboarding: {0} already exists for Job Offer: {1},직원 입사 절차: {0}이(가) 채용 제안서 {1}에 대해 이미 있습니다
+Employee must be a non-empty string.,직원은 비어 있지 않은 문자열이어야 합니다.
+Employee {0} does not belong to Company {1},직원 {0}은(는) 회사 {1} 소속이 아닙니다
+Employee {0} does not belong to company: {1},직원 {0}은(는) 다음 회사 소속이 아닙니다: {1}
+Employees will miss holiday reminders from {0} until {1}. <br> Do you want to proceed with this change?,직원들이 {0}부터 {1}까지 휴일 알림을 받지 못합니다. <br> 이 변경을 진행하시겠습니까?
+Employer Contribution,회사 부담금
+Employer contribution accrual for salaries from {0} to {1},{0}부터 {1}까지 급여의 회사 부담금 미지급 계상
+Enter a name for the activity,활동 이름을 입력하세요
+Error in calculating project profitability,프로젝트 수익성 계산 오류
+Expense Approver is mandatory,경비 승인자는 필수입니다
+Failed to personalize your setup,설정을 개인화하지 못했습니다
+Files must be uploaded from your profile,파일은 본인 프로필에서 업로드해야 합니다
+"Give a rejection reason, so {0} knows what to do next",{0}이(가) 다음 조치를 알 수 있도록 거부 사유를 입력하세요
+Give them a login to the employee portal,직원 포털 로그인 계정 부여
+Gross and net pay from submitted salary slips,확정된 급여명세서의 지급 합계와 실수령액
+HR has verified {0}. Ask HR to remove it.,인사팀에서 {0}을(를) 확인 완료했습니다. 삭제하려면 인사팀에 요청하세요.
+How many employees do you have?,직원이 몇 명입니까?
+Interview Type {0} is only applicable for Designation {1},면접 유형 {0}은(는) 직책 {1}에만 적용할 수 있습니다
+Interview scheduled successfully,면접 일정을 등록했습니다
+Invalid Shift,잘못된 근무조
+Job Offer Status Not Updated,채용 제안서 상태가 업데이트되지 않음
+Job Offer {0} already exists for {1},채용 제안서 {0}이(가) {1}에 대해 이미 있습니다
+Just the basics to create the record. Add the rest now or later.,레코드 생성에 필요한 기본 정보입니다. 나머지는 지금 또는 나중에 추가하세요.
+Keep the activity name within {0} characters,활동 이름은 {0}자 이내로 입력하세요
+Leave & Attendance,휴가 및 근태
+Leave Approver is mandatory,휴가 승인자는 필수입니다
+Leave Requests,휴가 신청
+Leave policy could not be assigned to the following employees:,다음 직원에게 휴가 정책을 배정할 수 없습니다:
+Leave(s) Allocated,부여된 휴가 일수
+Letter of Appointment - {0},임용 통지서 - {0}
+Linked Job Offer {0} was {1}. Please update the Job Offer status if this hire was intended.,연결된 채용 제안서 {0}의 상태가 {1}이었습니다. 의도한 채용이라면 채용 제안서 상태를 업데이트하세요.
+Links must start with http:// or https://,링크는 http:// 또는 https:// 형식으로 시작해야 합니다
+Marked attendance in this period,이 기간에 등록된 근태
+Monthly Pay,월 급여
+New bank,새 은행
+No attendance marked in this period,이 기간에 등록된 근태가 없습니다
+No check-ins yet,출퇴근 기록이 아직 없습니다
+No leave allocated,부여된 휴가 없음
+No salary slips in this period,이 기간에 급여명세서가 없습니다
+Not permitted to see this bank account,이 은행 계좌를 조회할 권한이 없습니다
+Not the Custodian,관리 책임자 아님
+Nothing awaiting approval,승인 대기 항목 없음
+Nothing outstanding,미정산 항목 없음
+Nothing to reimburse,정산 지급할 항목 없음
+Offer of Employment - {0},채용 제안서 - {0}
+"On submission, attendance will be marked under this shift.",확정하면 이 근무조로 근태가 등록됩니다.
+Onboarding Activities Pending,대기 중인 입사 절차 활동
+Only HR can approve or reject a Bank Details Change Request,은행 정보 변경 요청은 인사팀만 승인하거나 거부할 수 있습니다
+Only HR can approve or reject an Asset Request,자산 요청은 인사팀만 승인하거나 거부할 수 있습니다
+Only activities added on this onboarding can be removed; skip the others,이 입사 절차에서 추가한 활동만 삭제할 수 있습니다. 다른 활동은 건너뛰세요
+Only bank details and asset requests can be approved or rejected here,여기서는 은행 정보 요청과 자산 요청만 승인하거나 거부할 수 있습니다
+Only bank details and asset requests can be withdrawn here,여기서는 은행 정보 요청과 자산 요청만 철회할 수 있습니다
+Only draft interviews can be rescheduled,임시 저장 상태의 면접만 일정을 변경할 수 있습니다
+Only your own open requests can be changed,처리 중인 본인 요청만 변경할 수 있습니다
+Open Request Exists,처리 중인 요청이 있음
+"Optional. Leave blank to use the Mode of Payment set on this Advance, or the Company's Default Cash Account.",선택 사항입니다. 비워 두면 이 가지급금에 설정한 결제 수단 또는 회사의 기본 현금 계정을 사용합니다.
+Pass every activity of this onboarding once to reorder them,순서를 바꾸려면 이 입사 절차의 모든 활동을 한 번씩 전달하세요
+Pending Items,대기 항목
+Performance Management,성과 관리
+Pick an enabled print format for Employee Onboarding to send as the NDA,NDA로 발송할 직원 입사 절차의 사용 중인 인쇄 양식을 선택하세요
+"Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment.",고용 조건을 명시한 {0}의 임용 통지서를 첨부합니다.
+Please review the letter and confirm your acceptance at the earliest.,통지서를 검토하시고 가능한 한 빨리 수락 여부를 알려 주시기 바랍니다.
+Please select {0}.,{0}을(를) 선택하세요.
+Please set a Default Bank/Cash Account in the Company {0},회사 {0}에 기본 은행/현금 계정을 설정하세요
+"Please set a {0} on this document, or a Default Bank/Cash Account in the Company {1}",이 문서에 {0}을(를) 설정하거나 회사 {1}에 기본 은행/현금 계정을 설정하세요
+Please set expense and liability accounts in Salary Component {0},급여 항목 {0}에 비용 계정과 부채 계정을 설정하세요
+Please sign and return a copy of the letter as a token of your acceptance.,수락의 표시로 통지서 사본에 서명하여 회신해 주시기 바랍니다.
+Profile Sections,프로필 섹션
+Profile sections must be a list,프로필 섹션은 목록이어야 합니다
+Rejection Reason Missing,거부 사유 누락
+Reopen Job Opening,채용 공고 다시 열기
+Repeated Salary Component,중복된 급여 항목
+Reports to and branch,상급자 및 지점
+Request Closed,요청 마감
+Resend Offer Letter,채용 제안서 재발송
+Return Advance,가지급금 반환
+Returns {0},{0} 반납 요청
+Row #{0}: {1} cannot be required for creating the employee,행 #{0}: {1}은(는) 직원 생성의 필수 조건으로 지정할 수 없습니다
+Row #{0}: {1} is already on {2},행 #{0}: {1}은(는) 이미 {2}에 있습니다
+"Row #{0}: {1} needs the employee, so it cannot be required for creating the employee",행 #{0}: {1}에는 직원이 필요하므로 직원 생성의 필수 조건으로 지정할 수 없습니다
+"Row {0}: {1}, {2} and {3} are required against advance {4}.","행 {0}: 가지급금 {4}에는 {1}, {2}, {3}이(가) 필요합니다."
+Salary and bank,급여 및 은행
+"Salary slips, attendance, leaves and expense claims for this employee will show up here.","이 직원의 급여명세서, 근태, 휴가, 경비 청구서가 여기에 표시됩니다."
+"Say why the request is rejected, so {0} knows",{0}이(가) 알 수 있도록 요청을 거부하는 사유를 입력하세요
+Schedule Interview,면접 일정 등록
+"Set the status to Open, or discard the request to cancel it","상태를 열림으로 설정하거나, 취소하려면 요청을 폐기하세요"
+Shift Not Assigned,근무조 미배정
+Shift {0} is not assigned to Employee {1} for this period.,이 기간에 직원 {1}에게 근무조 {0}이(가) 배정되어 있지 않습니다.
+Show Employer Contributions,회사 부담금 표시
+Something went wrong while loading this employee's activity.,이 직원의 활동을 불러오는 중 문제가 발생했습니다.
+Standard Appointment Letter,표준 임용 통지서
+Status must be In Progress or Stuck,상태는 진행 중 또는 정체여야 합니다
+Submit the onboarding to start its activities,활동을 시작하려면 입사 절차를 확정하세요
+Take Home* (Income Tax applicable as per IT Act),실수령액* (소득세법에 따른 소득세 적용)
+Taken,사용
+The Assigned Salary Structure {0} for the employee {1} does not have a Salary Component configured for Salary Slip based on Timesheet.,직원 {1}에게 배정된 급여 체계 {0}에는 작업 시간표 기준 급여명세서용 급여 항목이 설정되어 있지 않습니다.
+The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet.,직원 {1}에게 배정된 급여 체계 {0}은(는) 작업 시간표 기준 급여명세서용으로 설정되어 있지 않습니다.
+The amount exceeds the available balance for Employee Advance {0}. Available amount for return: {1}.,금액이 직원 가지급금 {0}의 사용 가능한 잔액을 초과합니다. 반환 가능 금액: {1}.
+The onboarding is cancelled,입사 절차가 취소되었습니다
+The period from {0} to {1} cannot be longer than {2} days.,{0}부터 {1}까지의 기간은 {2}일을 초과할 수 없습니다.
+This job opening is not accepting applications,이 채용 공고는 지원을 받지 않습니다
+This offer is valid until {0}. Please review the letter and confirm your acceptance by then.,이 제안은 {0}까지 유효합니다. 제안서를 검토하시고 기한 내에 수락 여부를 알려 주시기 바랍니다.
+Timeline data is only available for Employee,타임라인 데이터는 직원에 대해서만 제공됩니다
+Too Many Employees,직원 수가 너무 많음
+Too Many Salary Slips,급여명세서 수가 너무 많음
+Too Many Withholding Cycles,지급 보류 주기 수가 너무 많음
+Total Cost to Company (CTC),총 인건비(CTC)
+Total Cost to Company (CTC)* (Includes Statutory Contributions),총 인건비(CTC)* (법정 부담금 포함)
+Total Employer Contribution,회사 부담금 합계
+Total Working Days must be greater than zero. Please review Salary Slip {0}.,총 근무일수는 0보다 커야 합니다. 급여명세서 {0}을(를) 검토하세요.
+Training Result {0} already exists for Training Event {1},교육 결과 {0}이(가) 교육 행사 {1}에 대해 이미 있습니다
+Unknown activity {0},알 수 없는 활동 {0}
+Unknown profile section,알 수 없는 프로필 섹션
+Unmarked days must be a list of dates.,근태 미기록 일수는 날짜 목록이어야 합니다.
+Updated the status of Job Offer {0} for {1} to {2},{1}의 채용 제안서 {0} 상태를 {2}(으)로 업데이트했습니다
+User denied location prompt. Please allow access to your location in your browser settings and try again.,위치 정보 요청이 거부되었습니다. 브라우저 설정에서 위치 접근을 허용한 후 다시 시도하세요.
+Value cannot be more than {0} for {1},{1}의 값은 {0}을(를) 초과할 수 없습니다
+Value is too large,값이 너무 큽니다
+View Additional Salary entries,추가 급여 항목 보기
+View Leave Balance,휴가 잔여 일수 보기
+"We are delighted to offer you the position of {0} at {1}. Please find attached your offer letter, which sets out the details of your role and compensation.",{1}의 {0} 직책을 제안하게 되어 매우 기쁩니다. 담당 업무와 보상 조건을 자세히 담은 채용 제안서를 첨부합니다.
+We look forward to welcoming you on {0}.,{0}에 뵙기를 기대합니다.
+We look forward to welcoming you to the team.,팀에서 함께하게 될 날을 기대합니다.
+What do you use for HR today?,현재 인사 업무에 무엇을 사용하십니까?
+You are not allowed to create or modify an Expense Claim for Employee {0},직원 {0}의 경비 청구서를 생성하거나 수정할 수 없습니다
+You are not permitted to access the CTC report of another employee.,다른 직원의 CTC 보고서에 접근할 권한이 없습니다.
+You are not permitted to update another employee's goal.,다른 직원의 목표를 업데이트할 권한이 없습니다.
+You can email at most 2500 salary slips at a time.,급여명세서는 한 번에 최대 2500건까지 이메일로 발송할 수 있습니다.
+You cannot approve or reject your own request,본인의 요청은 승인하거나 거부할 수 없습니다
+You cannot change this employee's details,이 직원의 세부 정보를 변경할 수 없습니다
+You cannot change {0} here,여기서는 {0}을(를) 변경할 수 없습니다
+You cannot change {0} in your own employee record,본인의 직원 레코드에서는 {0}을(를) 변경할 수 없습니다
+You cannot verify your own documents,본인의 서류는 직접 확인 처리할 수 없습니다
+You do not have access to Employee {0},직원 {0}에 대한 접근 권한이 없습니다
+You do not have access to employee profiles,직원 프로필에 대한 접근 권한이 없습니다
+You do not have access to the Organizational Chart,조직도에 대한 접근 권한이 없습니다
+You do not have access to the Organizational Chart of {0},{0}의 조직도에 대한 접근 권한이 없습니다
+You do not have access to this profile,이 프로필에 대한 접근 권한이 없습니다
+You do not have an employee record,직원 레코드가 없습니다
+You have already applied for this position.,이미 이 직책에 지원했습니다.
+"approved, not paid","승인됨, 미지급"
+day,일
+days,일
+goal,목표
+goals,목표
+one (1) day,1일
+one (1) month,1개월
+payment days,급여 계산일수
+this onboarding,이 입사 절차
+working days,근무일수
+{0} ({1}) days,{0}({1})일
+{0} ({1}) months,{0}({1})개월
+"{0} Rows {1}: Salary Component {2} is added more than once. Set a condition on each row, or combine them into one row.",{0} 행 {1}: 급여 항목 {2}이(가) 두 번 이상 추가되었습니다. 각 행에 조건을 설정하거나 한 행으로 합치세요.
+{0} absent,{0} 결근
+{0} advances,가지급금 {0}건
+{0} already has an open request {1},{0}에 이미 처리 중인 요청 {1}이(가) 있습니다
+{0} already started,{0}은(는) 이미 시작되었습니다
+{0} asked to change their salary account,{0}이(가) 급여 계좌 변경을 요청했습니다
+{0} cannot be more than 366.,{0}은(는) 366을 초과할 수 없습니다.
+{0} claims,청구 {0}건
+{0} days of {1},{1} {0}일
+{0} deducted,{0} 공제
+{0} does not hold asset {1},{0}은(는) 자산 {1}을(를) 보유하고 있지 않습니다
+"{0} has more than {1} active employees, too many to open at once. Find a person, or open teams one at a time.",{0}의 재직 직원이 {1}명을 초과하여 한 번에 펼칠 수 없습니다. 직원을 검색하거나 팀을 하나씩 펼치세요.
+{0} has not uploaded {1},{0}이(가) {1}을(를) 업로드하지 않았습니다
+{0} is already finished,{0}은(는) 이미 완료되었습니다
+{0} is already on the checklist,{0}은(는) 이미 체크리스트에 있습니다
+{0} is completed by its own record,{0}은(는) 해당 레코드가 생성·처리되면 완료됩니다
+{0} is no longer open,{0}은(는) 더 이상 열림 상태가 아닙니다
+{0} is not a request of {1},{0}은(는) {1}의 요청이 아닙니다
+{0} is not a valid {1},{0}은(는) 올바른 {1}이(가) 아닙니다
+{0} is not on the record,{0}이(가) 레코드에 없습니다
+{0} is required for a half day request,반일 신청에는 {0}이(가) 필요합니다
+{0} must be a whole number,{0}은(는) 정수여야 합니다
+{0} must be your own Employee record,{0}은(는) 본인의 직원 레코드여야 합니다
+{0} must have 7 to 15 digits,{0}은(는) 7~15자리 숫자여야 합니다
+{0} on leave,{0} 휴가
+{0} pending approval,{0} 승인 대기
+{0} raised an asset request,{0}이(가) 자산 요청을 등록했습니다
+{0} recorded outside shift hours. It will not be considered for attendance.,{0}이(가) 근무시간 외에 기록되었습니다. 근태 산정에 반영되지 않습니다.
+{0} requests,요청 {0}건
+{0} salary slips,급여명세서 {0}건
+{0} successful,{0} 완료
+{0} taken,{0} 사용
+{0} was assigned {1},{0}에게 {1}이(가) 배정되었습니다
+{0} worked,{0} 근무
+{0} yet to be paid,{0} 미지급
+12-month average,12개월 평균
+"A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary).","한 급여 기간에 적용하는 상여금, 소급 급여 또는 공제입니다. [추가 급여](https://docs.frappe.io/hr/additional-salary)를 참조하세요."
+A cancelled cheque or a bank statement of the new account,새 계좌의 통장 사본 또는 거래 내역서
+"A course you run for employees, with its trainer and what it covers. See [Training Program](https://docs.frappe.io/hr/training-program).","직원을 대상으로 운영하는 교육 과정과 강사, 교육 내용입니다. [교육 프로그램](https://docs.frappe.io/hr/training-program)을 참조하세요."
+"A kind of leave, such as casual or sick, and its rules. See [Leave Type](https://docs.frappe.io/hr/leave-type).","연차, 병가 같은 휴가의 종류와 그 규칙입니다. [휴가 유형](https://docs.frappe.io/hr/leave-type)을 참조하세요."
+"A measurable target for an employee, tracked against a KRA. See [Goal](https://docs.frappe.io/hr/goal).",핵심 성과 영역을 기준으로 추적하는 직원의 측정 가능한 목표입니다. [목표](https://docs.frappe.io/hr/goal)를 참조하세요.
+A punch from a biometric device or the mobile app. Auto attendance turns these into attendance. See [Employee Checkin](https://docs.frappe.io/hr/employee-checkin).,생체 인식 장치나 모바일 앱에서 찍은 출퇴근 체크입니다. 자동 근태가 이를 근태로 변환합니다. [출퇴근 기록](https://docs.frappe.io/hr/employee-checkin)을 참조하세요.
+A reviewer's ratings and comments on an employee for the cycle. See [Employee Performance Feedback](https://docs.frappe.io/hr/employee-performance-feedback).,평가 주기에 평가자가 직원에게 남기는 평점과 의견입니다. [직원 성과 피드백](https://docs.frappe.io/hr/employee-performance-feedback)을 참조하세요.
+"A role you are hiring for, which you can publish on your job portal. See [Job Opening](https://docs.frappe.io/hr/job-opening).",채용 중인 직무이며 채용 포털에 게시할 수 있습니다. [채용 공고](https://docs.frappe.io/hr/job-opening)를 참조하세요.
+A session of a training program and the employees attending it. See [Training Event](https://docs.frappe.io/hr/training-event).,교육 프로그램의 개별 회차와 참석 직원입니다. [교육 행사](https://docs.frappe.io/hr/training-event)를 참조하세요.
+A shift's working hours and the rules for marking attendance from check-ins. See [Shift Type](https://docs.frappe.io/hr/shift-type).,근무조의 근무시간과 출퇴근 기록으로 근태를 등록하는 규칙입니다. [근무 유형](https://docs.frappe.io/hr/shift-type)을 참조하세요.
+"Absences by Department, Fiscal Year to Last Month","부서별 결근, 회계연도 초부터 지난달까지"
+"Absences, Fiscal Year to Last Month","결근, 회계연도 초부터 지난달까지"
+Absent Days by Department,부서별 결근 일수
+Absent and Leave Days by Month,월별 결근 및 휴가 일수
+Accepted Applicants,합격 지원자
+Accepted Job Applicants,합격 지원자
+Active Employees,재직 직원
+"Active Employees, New Hires and Exits by Month","월별 재직 직원, 신규 입사자 및 퇴사자"
+Add a key result area,핵심 성과 영역 추가
+Add a leave type,휴가 유형 추가
+Add a salary component,급여 항목 추가
+Add an applicant,지원자 추가
+Add income tax slabs,소득세 구간 추가
+Add your employees,직원 추가
+Additional Terms,추가 조건
+Allow expense claims to be raised in a currency other than the company currency,회사 통화가 아닌 통화로 경비 청구 허용
+"An area an employee is measured on, such as quality or delivery. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).","품질, 납기 준수처럼 직원을 평가하는 영역입니다. [평가 템플릿](https://docs.frappe.io/hr/appraisal-template)을 참조하세요."
+"An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component).","기본급, 적립기금(Provident Fund)처럼 급여명세서에 표시되는 지급 또는 공제 항목입니다. [급여 항목](https://docs.frappe.io/hr/salary-component)을 참조하세요."
+An employee's claim for money they spent on work. The expense approver approves and submits it. See [Expense Claim](https://docs.frappe.io/hr/expense-claim).,직원이 업무에 지출한 비용의 청구입니다. 경비 승인자가 승인하고 확정합니다. [경비 청구서](https://docs.frappe.io/hr/expense-claim)를 참조하세요.
+An employee's request for time off. Their leave approver approves and submits it. See [Leave Application](https://docs.frappe.io/hr/leave-application).,직원의 휴가 신청입니다. 휴가 승인자가 승인하고 확정합니다. [휴가 신청서](https://docs.frappe.io/hr/leave-application)를 참조하세요.
+An employee's request to be marked present for days on duty or working from home. See [Attendance Request](https://docs.frappe.io/hr/attendance-request).,외근이나 재택근무한 날을 출근으로 인정해 달라는 직원의 신청입니다. [근태 정정 신청](https://docs.frappe.io/hr/attendance-request)을 참조하세요.
+An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview).,지원자와 면접관이 참여하는 면접 단계입니다. [면접](https://docs.frappe.io/hr/interview)을 참조하세요.
+Annual Gross Earning,연간 총 지급액
+Applicant Status,지원자 상태
+Applicant-to-Hire,지원 대비 채용
+Applicant-to-Hire Percentage,지원 대비 채용률
+Applicants (This Month),지원자(이번 달)
+Applicants by Country,국가별 지원자
+Applicants by Job Opening,채용 공고별 지원자
+Applicants by Source,지원 경로별 지원자
+Applications by Month,월별 지원 건수
+Appraisals (This Year),인사 평가(올해)
+Appraise an employee,직원 평가
+Approval and funding for a work trip before it happens. See [Travel Request](https://docs.frappe.io/hr/travel-request).,출장 전에 받는 승인과 경비 지원 신청입니다. [출장 신청서](https://docs.frappe.io/hr/travel-request)를 참조하세요.
+Approve a leave request,휴가 신청 승인
+Approve an expense claim,경비 청구 승인
+Approve an expense claim and pay the employee back.,경비 청구서를 승인하고 직원에게 비용을 지급합니다.
+"Approved Claim Lines, Fiscal Year","승인된 청구 내역, 회계연도"
+Approved Claims,승인된 청구
+Approved Claims (This Month),승인된 청구(이번 달)
+"Approved Claims, 12 Months","승인된 청구, 12개월"
+"Approved Claims, Fiscal Year","승인된 청구, 회계연도"
+Approved claims that have not been paid back yet.,승인되었지만 아직 지급되지 않은 청구입니다.
+Assign a shift,근무조 배정
+Assign it to an employee,직원에게 배정
+"Attendance, 12 Months","근태, 12개월"
+Average Gross Pay,평균 지급 합계
+"Average Monthly Gross, Fiscal Year to Date","월평균 지급 합계, 회계연도 누계"
+Average Time to Fill,평균 충원 소요 시간
+Awaiting Approval,승인 대기
+Benefit Claims,복리후생 청구
+Benefit Claims (This Month),복리후생 청구(이번 달)
+Benefit Ledger,복리후생 원장
+"Bookkeeping for once-per-site activation telemetry. The document name is the event name, so the primary key makes claiming a milestone atomic across concurrent transactions.","사이트당 한 번 수집하는 활성화 원격 측정 기록입니다. 문서 이름이 이벤트 이름이므로, 기본 키를 통해 동시 트랜잭션에서도 마일스톤 선점이 원자적으로 처리됩니다."
+Build a salary structure,급여 체계 만들기
+"Build a salary structure, assign it and run payroll.",급여 체계를 만들어 배정하고 급여를 처리합니다.
+Build an appraisal template,평가 템플릿 만들기
+Bundle leave types into a policy,휴가 유형을 정책으로 묶기
+CTC Break-up,CTC 내역
+Calculate Component Amount From,항목 금액 계산 기준
+Check each employee's tax,직원별 세금 확인
+Check leave balances,휴가 잔여 일수 확인
+Check the month's attendance,월 근태 확인
+Choose flexible benefits,선택적 복리후생 선택
+Claims by Type,유형별 청구
+"Comma separated, for example: Saturday, Sunday","쉼표로 구분합니다. 예: 토요일, 일요일"
+Compare scores across a cycle,평가 주기 내 점수 비교
+Compensation,보상
+Costing Details,원가 상세
+Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry).,기간 내 모든 직원의 급여명세서를 생성하고 급여를 장부에 반영합니다. [급여 일괄 처리](https://docs.frappe.io/hr/payroll-entry)를 참고하세요.
+Declare tax exemptions,소득 공제 신고
+Deduct the right tax,정확한 세금 공제
+Deductions by Component,구성 항목별 공제
+"Deductions by Component, 12 Months","구성 항목별 공제, 12개월"
+Define a shift,근무조 정의
+"Define a shift, put an employee on it and mark their attendance.",근무조를 정의하고 직원을 배정한 뒤 근태를 기록합니다.
+Department Wise Employee Count,부서별 직원 수
+Department Wise Salary(Last Month),부서별 급여(지난달)
+Department wise Expense Claims,부서별 경비 청구
+Department wise Timesheet Hours,부서별 작업 시간표 시간
+Designation Wise Employee Count,직책별 직원 수
+Designation Wise Openings,직책별 채용 공고
+Designation Wise Salary(Last Month),직책별 급여(지난달)
+Document Number,문서 번호
+Each employee's attendance for every day of the month.,직원별 해당 월의 일자별 근태입니다.
+"Each employee's goal, feedback and self appraisal scores in a cycle.","평가 주기 내 직원별 목표, 피드백, 자기 평가 점수입니다."
+Early Exit (This Month),조기 퇴근(이번 달)
+Earnings by Component,구성 항목별 지급액
+"Earnings by Component, 12 Months","구성 항목별 지급액, 12개월"
+Employed Today,현재 재직 인원
+Employee Advance Status,직원 가지급금 상태
+Employee Exits (This Year),직원 퇴사(올해)
+Employee Lifecycle,직원 생애주기
+Employee Profile,직원 프로필
+Employee Roster,직원 명부
+Employees Joining (This Quarter),입사 직원(이번 분기)
+Employees Paid,급여 지급 직원 수
+Employees Paid by Month,월별 급여 지급 직원 수
+"Employees Paid, 12 Months","급여 지급 직원 수, 12개월"
+"Employees Paid, Last Month","급여 지급 직원 수, 지난달"
+Employees Relieving (This Quarter),퇴사 직원(이번 분기)
+Employees by Age,연령별 직원
+Employees by Branch,지점별 직원
+Employees by Department,부서별 직원
+Employees by Designation,직책별 직원
+Employees by Grade,직급별 직원
+Employees by Type,고용 형태별 직원
+"Employees by branch, department, designation or grade.","지점, 부서, 직책 또는 직급별 직원입니다."
+Employer Contributions,회사 부담금
+Employment Policy,고용 정책
+Enable Multi-Currency Expense Claims,다중 통화 경비 청구서 사용
+"Every salary slip in a period, component by component.",기간 내 모든 급여명세서를 구성 항목별로 보여줍니다.
+Excemption Submission Proof,소득 공제 제출 증빙
+Exit Interview Scheduled: {{ doc.name }},퇴사 면담 예정: {{ doc.name }}
+Exits,퇴사
+Exits by Department (This FY),부서별 퇴사(이번 회계연도)
+"Exits, Fiscal Year to Date","퇴사, 회계연도 누계"
+Expense Claims (This Month),경비 청구(이번 달)
+Filled Job Requisitions,충원 완료된 채용 요청
+Fixed Components,고정 구성 항목
+"Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid.","이 휴가 1일당 지급하는 일급의 비율입니다. 예를 들어 0.60이면 휴가일에 일급의 60%를 지급하고 나머지 40%는 무급 휴가로 공제합니다. 전액 유급은 1, 전액 무급은 0을 입력하세요."
+Gender Diversity Ratio,성별 다양성 비율
+Get to know Frappe HR,Frappe HR 알아보기
+Give an employee an advance,직원에게 가지급금 지급
+Give an employee leave,직원에게 휴가 부여
+Give feedback,피드백 작성
+Goals In Progress,진행 중인 목표
+Grievances,고충
+Grievances by Type,유형별 고충
+Gross Pay by Department (This FY),부서별 지급 합계(이번 회계연도)
+"Gross Pay by Department, Fiscal Year to Date","부서별 지급 합계, 회계연도 누계"
+"Gross Pay, Fiscal Year to Date","지급 합계, 회계연도 누계"
+"Gross and Net Pay, 12 Months","지급 합계 및 실수령액, 12개월"
+"Gross earnings for one payroll cycle, before deductions. Shown as a row in the break-up; kept as a field because statutory wage ceilings are drawn on it.","한 급여 주기의 공제 전 총 지급액입니다. 급여 내역에 한 행으로 표시되며, 법정 임금 상한이 이 금액을 기준으로 정해지므로 필드로 보관합니다."
+Handle an exit,퇴사 처리
+Has a Number,번호 있음
+Has an Expiry Date,만료일 있음
+Headcount,인원수
+Hire your first employee,첫 직원 채용
+Hiring Pipeline,채용 진행 현황
+Hiring vs Attrition Count,채용 및 이탈 인원수
+Holidays in the year other than weekly offs,주휴일을 제외한 연간 휴일
+House Rent Allowance,주택 임차 수당
+How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application).,직원이 선택적 복리후생 금액을 구성 항목별로 나누는 방식입니다. [직원 복리후생 신청서](https://docs.frappe.io/hr/employee-benefit-application)를 참고하세요.
+How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule).,근속 연수에 따른 퇴직금 계산 방식입니다. [퇴직금 규칙](https://docs.frappe.io/hr/gratuity-rule)을 참고하세요.
+How many days of each leave type an employee gets in a year. See [Leave Policy](https://docs.frappe.io/hr/leave-policy).,직원이 연간 받는 휴가 유형별 일수입니다. [휴가 정책](https://docs.frappe.io/hr/leave-policy)을 참고하세요.
+How much of each leave type every employee has left.,직원별로 남아 있는 휴가 유형별 일수입니다.
+Human Resource,인사
+"If enabled, candidates who have already applied with the same email address will not be allowed to apply again",사용하면 같은 이메일 주소로 이미 지원한 지원자는 다시 지원할 수 없습니다
+Income Tax,소득세
+Is Summary,요약 여부
+Job Applicant Pipeline,지원자 진행 현황
+Job Applicants,지원자
+Job Applicants by Country,국가별 지원자
+Job Application Frequency,입사 지원 빈도
+Job Application Status,입사 지원 상태
+Job Offer Acceptance Rate,채용 제안 수락률
+Job Offer Status,채용 제안서 상태
+Job Offers,채용 제안서
+Job Offers (This Month),채용 제안서(이번 달)
+"Joiners & Leavers, Fiscal Year to Date","입사자 및 퇴사자, 회계연도 누계"
+Joins,입사
+Joins as Movements,입사를 인사 변동으로 표시
+"Joins, Fiscal Year to Date","입사, 회계연도 누계"
+Late Entry (This Month),지각(이번 달)
+Leave & Holidays,휴가 및 휴일
+Leave Applications by Type,유형별 휴가 신청서
+Leave Days,휴가 일수
+Leave Days by Leave Type,휴가 유형별 휴가 일수
+Leave Policy Name,휴가 정책 이름
+Leave Setup,휴가 설정
+"Leave by Leave Type, Fiscal Year to Last Month","휴가 유형별 휴가, 회계연도 누계(전월까지)"
+Leave for optional holiday,선택 휴일 휴가
+"Leave, Fiscal Year to Last Month","휴가, 회계연도 누계(전월까지)"
+Letter Body,통지서 본문
+Letter Date,통지서 일자
+Liability Account,부채 계정
+"Liability account credited for employer contributions. Applicable only for Employer Contribution components, where Account is debited as the expense.","회사 부담금이 대변에 기록되는 부채 계정입니다. 회사 부담금 구성 항목에만 적용되며, 이때 계정은 비용으로 차변에 기록됩니다."
+Loan Repayments,대출 상환
+Look at your workforce,인력 현황 살펴보기
+Make an offer,채용 제안
+Manage time off,휴가 관리
+Mark attendance,근태 기록
+Masters,기준 정보
+"Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance).",비용이 발생하기 전에 지급하고 나중에 경비 청구서에서 정산하는 금액입니다. [직원 가지급금](https://docs.frappe.io/hr/employee-advance)을 참고하세요.
+Month Spine,월 기준축
+Net Pay and Deductions by Month,월별 실수령액 및 공제
+"Net Pay, Fiscal Year to Date","실수령액, 회계연도 누계"
+New Bank Details,새 은행 정보
+New Hires,신규 입사자
+New Hires (This Year),신규 입사자(올해)
+New Hires and Exits (This FY),신규 입사자 및 퇴사자(이번 회계연도)
+Notice Period (Days),퇴사 통보 기간(일)
+Notice Period During Probation (Days),수습 기간 중 퇴사 통보 기간(일)
+Number of Employees on Leave (This Month),휴가 직원 수(이번 달)
+Number of Employees on Leave (Today),휴가 직원 수(오늘)
+Offer Acceptance Rate,채용 제안 수락률
+Offer Valid Till,제안 유효 기한
+On Leave Today,오늘 휴가
+"On Leave, Today and a Week Ago","휴가, 오늘과 1주 전"
+Onboard a new hire,신규 입사자 입사 절차 진행
+Onboardings,입사 절차
+Onboardings (This Month),입사 절차(이번 달)
+One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal).,한 평가 주기의 직원 1명에 대한 평점입니다. 평가 주기에서 대상 직원 전체의 평가를 생성할 수 있습니다. [인사 평가](https://docs.frappe.io/hr/appraisal)를 참고하세요.
+Ongoing Appraisal Cycles,진행 중인 평가 주기
+Open Job Openings,모집 중인 채용 공고
+Open Positions by Department,부서별 모집 직위
+Open Positions by Designation,직책별 모집 직위
+Open a job,채용 공고 열기
+"Open a job, add an applicant and make them an offer.",채용 공고를 열고 지원자를 추가한 뒤 채용을 제안합니다.
+"Openings, applicants and offers for each designation in a staffing plan.","인력 계획의 직책별 채용 공고, 지원자, 채용 제안 현황입니다."
+Owed to Employees,직원 미지급액
+Pay a one-off amount,일회성 금액 지급
+Pay the employee back,직원에게 비용 지급
+Pay via Payment Entry,입출금 전표로 지급
+Per Cycle,주기별
+Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).,이 작업으로 열리는 목록에서 승인된 청구를 선택한 뒤 생성 > 결제를 사용하세요. 결제가 청구서에 연결되고 청구서가 결제 완료로 표시됩니다. [경비 청구서](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim)를 참고하세요.
+Picking a template replaces the letter body with the template's text.,템플릿을 선택하면 통지서 본문이 템플릿 내용으로 바뀝니다.
+Plan a training program,교육 프로그램 계획
+Plan a work trip,출장 계획
+Please Share your Feedback For {{ doc.training_event }},{{ doc.training_event }}에 대한 피드백을 남겨 주세요
+Prevent Duplicate Applications,중복 지원 방지
+Print & Email,인쇄 및 이메일
+Probation Period (Days),수습 기간(일)
+Professional Tax,직업세
+Promotions,승진
+Promotions (This Month),승진(이번 달)
+Promotions by Year,연도별 승진
+Proof,증빙
+"Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).","신고한 내용의 증빙으로, 제출해야 최종 세액에 공제가 반영됩니다. [직원 소득 공제 증빙 제출](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission)을 참고하세요."
+Provident fund,퇴직 적립 기금
+Public Holidays,공휴일
+Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment).,지정한 날짜부터 기본급과 함께 직원에게 급여 체계를 적용합니다. [급여 체계 배정](https://docs.frappe.io/hr/salary-structure-assignment)을 참고하세요.
+Puts an employee on a shift from a date. See [Shift Assignment](https://docs.frappe.io/hr/shift-assignment).,지정한 날짜부터 직원을 근무조에 배정합니다. [근무 배정](https://docs.frappe.io/hr/shift-assignment)을 참고하세요.
+Record a check-in,출퇴근 기록 등록
+Rejected Applicants,불합격 지원자
+Rejected Claims (This Month),거부된 청구(이번 달)
+Rejected Job Applicants,불합격 지원자
+Rejection Reason,거부 사유
+Request attendance,근태 정정 신청
+Required from Every Employee,모든 직원 필수
+Retention Bonus alert for {{ doc.employee }},{{ doc.employee }} 근속 상여금 알림
+Review performance,성과 검토
+Review the salary register,급여 대장 검토
+Role & Joining,직무 및 입사
+"Role, pay, leave, probation and notice print from this offer.","직무, 급여, 휴가, 수습 기간, 통보 기간은 이 채용 제안서의 내용으로 인쇄됩니다."
+Run payroll,급여 처리
+Run your first payroll,첫 급여 처리
+Salary Slip Deductions,급여명세서 공제 항목
+Salary Slip Earnings,급여명세서 지급 항목
+Sanctioned Amount by Department (This FY),부서별 승인 금액(이번 회계연도)
+Sanctioned Amount by Expense Type (This FY),경비 유형별 승인 금액(이번 회계연도)
+Sanctioned Amount by Month,월별 승인 금액
+Schedule a training,교육 일정 등록
+Schedule an interview,면접 일정 등록
+Section Type,섹션 유형
+See what is still owed,미지급 금액 확인
+Send an appointment letter,임용 통지서 보내기
+Separations,퇴사 절차
+Separations (This Month),퇴사 절차(이번 달)
+Set a goal,목표 설정
+Set by the system on total rows. A row added by hand is a component.,합계 행에는 시스템이 설정합니다. 직접 추가한 행은 구성 항목입니다.
+"Set the payroll period and tax slabs, and record what employees declare.",급여 기준연도와 소득세 구간을 설정하고 직원의 신고 내용을 기록합니다.
+Set up a gratuity rule,퇴직금 규칙 설정
+Set up what employees are measured on and run an appraisal cycle.,직원 평가 기준을 설정하고 평가 주기를 진행합니다.
+Set your holidays,휴일 설정
+"Set your holidays and leave types, give leave and approve a request.",휴일과 휴가 유형을 설정하고 휴가를 부여한 뒤 신청을 승인합니다.
+Set your payroll period,급여 기준연도 설정
+Settle employee expenses,직원 경비 정산
+Shift Assignment Breakup,근무 배정 내역
+Shift Assignments,근무 배정
+Shift Setup,근무조 설정
+Show Organizational Chart to All Employees,모든 직원에게 조직도 표시
+Sign to show on appointment letter,임용 통지서에 표시할 서명
+Sign to show on offer letter,채용 제안서에 표시할 서명
+Someone who applied for a job opening. Applications from the job portal arrive here. See [Job Applicant](https://docs.frappe.io/hr/job-applicant).,채용 공고에 지원한 사람입니다. 채용 포털의 지원서가 여기에 접수됩니다. [지원자](https://docs.frappe.io/hr/job-applicant)를 참고하세요.
+Start an appraisal cycle,평가 주기 시작
+Submit proof of exemptions,소득 공제 증빙 제출
+Tax & Exemption Setup,세금 및 소득 공제 설정
+Tax Exemption Proofs (This Year),소득 공제 증빙(올해)
+"Taxable income, exemptions and tax for each employee in a payroll period.","급여 기준연도의 직원별 과세 소득, 소득 공제, 세액입니다."
+Terms of Appointment,임용 조건
+"The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).","직무의 핵심 성과 영역, 평가 기준과 가중치입니다. [평가 템플릿](https://docs.frappe.io/hr/appraisal-template)을 참고하세요."
+The days an employee can take of a leave type in a period. See [Leave Allocation](https://docs.frappe.io/hr/leave-allocation).,직원이 기간 내에 사용할 수 있는 휴가 유형별 일수입니다. [휴가 부여](https://docs.frappe.io/hr/leave-allocation)를 참고하세요.
+"The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure).","급여를 구성하는 지급 항목과 공제 항목, 각 항목의 계산 방식입니다. [급여 체계](https://docs.frappe.io/hr/salary-structure)를 참고하세요."
+The financial year that tax is calculated over. See [Payroll Period](https://docs.frappe.io/hr/payroll-period).,세금을 계산하는 기준이 되는 회계연도입니다. [급여 기준연도](https://docs.frappe.io/hr/payroll-period)를 참고하세요.
+The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter).,직무와 조건을 확정하는 공식 문서입니다. [임용 통지서](https://docs.frappe.io/hr/appointment-letter)를 참고하세요.
+The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration).,직원이 소득 공제를 받으려는 투자와 지출 내역입니다. [직원 소득 공제 신고서](https://docs.frappe.io/hr/employee-tax-exemption-declaration)를 참고하세요.
+"The people you manage, with their joining date, department and reporting manager. See [Employee](https://docs.frappe.io/hr/employee).","관리 대상 직원과 그 입사일, 부서, 상급자입니다. [직원](https://docs.frappe.io/hr/employee)을 참고하세요."
+"The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle).",평가 기간과 대상 직원 및 템플릿입니다. [평가 주기](https://docs.frappe.io/hr/appraisal-cycle)를 참고하세요.
+"The tasks to finish when someone joins, reused for every new hire. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).","입사 시 처리할 작업 목록으로, 신규 입사자마다 다시 사용합니다. [직원 입사 절차](https://docs.frappe.io/hr/employee-onboarding)를 참고하세요."
+The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab).,소득 구간별 세율입니다. [소득세 구간](https://docs.frappe.io/hr/income-tax-slab)을 참고하세요.
+The terms you offer the applicant. Submit it once they accept. See [Job Offer](https://docs.frappe.io/hr/job-offer).,지원자에게 제안하는 조건입니다. 지원자가 수락하면 확정하세요. [채용 제안서](https://docs.frappe.io/hr/job-offer)를 참고하세요.
+The weekly offs and public holidays your employees get. See [Holiday List](https://docs.frappe.io/hr/holiday-list).,직원에게 적용되는 주휴일과 공휴일입니다. [휴일 목록](https://docs.frappe.io/hr/holiday-list)을 참고하세요.
+Timesheet Activity Breakup,작업 시간표 활동 내역
+Total Absent (This Month),총 결근(이번 달)
+Total Applicants (This Month),총 지원자(이번 달)
+Total Applicants (This month),총 지원자(이번 달)
+Total Declaration Submitted,제출된 공제 신고 합계
+Total Employees,총 직원 수
+Total Incentive Given(Last month),총 성과급 지급액(지난달)
+Total Outgoing Salary(Last month),총 급여 지출액(지난달)
+Total Present (This Month),총 출근(이번 달)
+Total Salary Structure,총 급여 체계
+Track attendance and shifts,근태 및 근무조 관리
+Track hiring against your plan,계획 대비 채용 현황 추적
+Track the joining tasks for a new hire and the exit tasks when someone leaves.,신규 입사자의 입사 작업과 퇴사자의 퇴사 작업을 추적합니다.
+Tracks the exit tasks when an employee leaves. Submit it once they are done. See [Employee Separation](https://docs.frappe.io/hr/employee-separation).,직원 퇴사 시 처리할 작업을 추적합니다. 작업이 끝나면 확정하세요. [직원 퇴사 절차](https://docs.frappe.io/hr/employee-separation)를 참고하세요.
+Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).,신규 직원 1명의 입사 작업을 추적합니다. 작업이 끝나면 확정하세요. [직원 입사 절차](https://docs.frappe.io/hr/employee-onboarding)를 참고하세요.
+Training Scheduled: {{ doc.name }},교육 예정: {{ doc.name }}
+Training Type,교육 유형
+Trainings (This Month),교육(이번 달)
+Trainings by Type,유형별 교육
+Transfers (This Month),인사이동(이번 달)
+Transfers by Year,연도별 인사이동
+Unpaid Claims,미지급 청구
+Use placeholders like {{ ctc }} or {{ appointment_date }}.,{{ ctc }} 또는 {{ appointment_date }} 같은 자리표시자를 사용하세요.
+Use placeholders like {{ ctc }} or {{ appointment_date }}. The Print & Email preview shows the real values.,{{ ctc }} 또는 {{ appointment_date }} 같은 자리표시자를 사용하세요. 실제 값은 인쇄 및 이메일 미리보기에 표시됩니다.
+Verified On,검증일
+Welcome and see off employees,직원 입사 및 퇴사 지원
+When HR last accepted this document,인사팀이 이 문서를 마지막으로 승인한 시점
+"When unchecked, only users who can read all employees, such as HR, see the chart",선택 해제하면 인사 담당자처럼 모든 직원을 조회할 수 있는 사용자만 조직도를 볼 수 있습니다
+"Whether an employee was present, absent or on leave on a day. See [Attendance](https://docs.frappe.io/hr/attendance).","직원이 특정 일자에 출근, 결근, 휴가 중 어느 상태였는지 기록합니다. [근태](https://docs.frappe.io/hr/attendance)를 참고하세요."
+Workforce by Month,월별 인력
+Write an onboarding checklist,입사 절차 체크리스트 작성
+Y-O-Y Promotions,전년 대비 승진
+Y-O-Y Transfers,전년 대비 인사이동
+You can email this offer letter to the applicant once the job offer is submitted.,채용 제안서를 확정하면 이 문서를 지원자에게 이메일로 보낼 수 있습니다.
+since FY start,회계연도 시작 이후
+vs a week ago,1주 전 대비
+vs last FY,지난 회계연도 대비
+vs last month,지난달 대비
+vs last year,작년 대비
+Employment,근무 정보
+Your asset request {0} is approved,자산 요청 {0}이(가) 승인되었습니다
+Your asset request {0} is rejected,자산 요청 {0}이(가) 거부되었습니다
+Your bank details change request is approved,은행 정보 변경 요청이 승인되었습니다
+Your bank details change request is rejected,은행 정보 변경 요청이 거부되었습니다
+Create Employee Advance,직원 가지급금 만들기
+Create Expense Claim,경비 청구서 만들기
+Create Travel Request,출장 신청서 만들기
+Open Unpaid Claims,미지급 청구 보기
+Open Unpaid Expense Claim,미지급 경비 청구서 보기
+Open Expenses,경비 열기
+Open Leaves,휴가 열기
+Open Payroll,급여 열기
+Open Performance,성과 열기
+Open Recruitment,채용 열기
+Open Shift & Attendance,근무조 및 근태 열기
+Open Tax & Benefits,세금 및 복리후생 열기
+Open Tenure,재직 관리 열기
+Add Employee,직원 추가
+Create Holiday List,휴일 목록 만들기
+Apply for Leave,휴가 신청
+Create Leave Policy,휴가 정책 만들기
+Create Leave Type,휴가 유형 만들기
+Open Employee Leave Balance,직원 휴가 잔여 일수 보기
+Create Payroll Entry,급여 일괄 처리 만들기
+Create Salary Component,급여 항목 만들기
+Create Salary Structure,급여 체계 만들기
+Assign Salary Structure,급여 체계 배정
+Open Salary Register,급여 대장 보기
+Create Appraisal,인사 평가 만들기
+Create Appraisal Cycle,평가 주기 만들기
+Create Appraisal Template,평가 템플릿 만들기
+Give Feedback,피드백 작성
+Create Goal,목표 만들기
+Create KRA,핵심 성과 영역 만들기
+Open Appraisal Overview,평가 개요 보기
+Create Appointment Letter,임용 통지서 만들기
+Add Job Applicant,지원자 추가
+Open Recruitment Analytics,채용 분석 보기
+Create Attendance Request,근태 정정 신청
+Add Checkin,출퇴근 기록 추가
+Create Shift Type,근무 유형 만들기
+Open Monthly Attendance Sheet,월간 근태표 보기
+Create Benefit Application,복리후생 신청서 만들기
+Create Declaration,공제 신고서 만들기
+Create Gratuity Rule,퇴직금 규칙 만들기
+Create Income Tax Slab,소득세 구간 만들기
+Create Payroll Period,급여 기준연도 만들기
+Open Income Tax Computation,소득세 계산 내역 보기
+Start Onboarding,입사 절차 시작
+Create Template,템플릿 만들기
+Start Separation,퇴사 절차 시작
+Create Training Event,교육 행사 만들기
+Create Training Program,교육 프로그램 만들기
+Open Employee Analytics,직원 분석 보기
+Log Type: {0},출퇴근 구분: {0}
+fields are mandatory,항목은 필수입니다
+field is mandatory,항목은 필수입니다
+Tap,다음 버튼을 누른 뒤
+"and then ""Add to Home Screen""","""홈 화면에 추가""를 누르세요"
+Apply Filters,필터 적용
+Document {0} successfully!,문서 처리 완료: {0}
+submission,확정
+Request Compensatory Leave,대체 휴가 신청
+Back to Login,로그인으로 돌아가기
+An error occurred while attempting to log out!,로그아웃하는 중 오류가 발생했습니다
+Shift Request History,근무 변경 신청 내역
+Claim History,청구 내역
+Compensatory Leave Requests,대체 휴가 신청
+Failed to download PDF,PDF를 내려받지 못했습니다
+Needed by,필요한 날짜
+Request,요청
+"Say why, so they know what to do next",다음에 할 일을 알 수 있도록 사유를 적어 주세요
+Return rejected,반납 거부됨
+Return approved,반납 승인됨
+Return requested,반납 요청됨
+Rejected on {0},{0}에 거부됨
+HR hands it over next,인사팀이 곧 지급합니다
+Hand it back to HR,인사팀에 반납하세요
+"Asked on {0}, needed by {1}","{0}에 요청, {1}까지 필요"
+Asked on {0},{0}에 요청
+Request asset,자산 요청
+Assign asset,자산 지급
+Since {0},{0}부터
+Take back,회수
+Withdraw,철회
+Edit return of {0},{0} 반납 수정
+No assets assigned,지급된 자산 없음
+Change request,요청 변경
+Request an asset,자산 요청하기
+Your HR team has not set up any assets to request yet.,인사팀에서 아직 요청할 수 있는 자산을 등록하지 않았습니다.
+"Check back later, or ask HR directly.",나중에 다시 확인하거나 인사팀에 문의하세요.
+Send to HR,인사팀에 보내기
+Hand over,지급
+Edit request for {0},{0} 요청 수정
+Return {0},{0} 반납
+Review return request,반납 요청 검토
+Review asset request,자산 요청 검토
+Why is it rejected?,거부 사유는 무엇입니까?
+The employee sees this,직원에게 표시됩니다
+Account number,계좌번호
+A cancelled cheque or a bank statement of this account,이 계좌의 통장 사본 또는 거래 내역서
+Replaces {0},{0} 대체
+Leave empty to keep {0},{0}을(를) 유지하려면 비워 두세요
+Change requested,변경 요청됨
+{0} replaces {1},{1}에서 {0}(으)로 변경
+Proof added,증빙 첨부됨
+HR verifies the new account,인사팀이 새 계좌를 확인합니다
+HR checks the proof before approving,인사팀이 승인하기 전에 증빙을 확인합니다
+Salary moves to the new account,급여 계좌가 새 계좌로 바뀝니다
+From the first payroll after HR approves,인사팀 승인 후 첫 급여부터
+HR verified the new account,인사팀이 새 계좌를 확인했습니다
+Approved by {0},승인자: {0}
+From the first payroll after {0},{0} 이후 첫 급여부터
+HR rejected the change,인사팀이 변경을 거부했습니다
+Rejected by {0}: {1},{0}이(가) 거부함: {1}
+Cancel this change?,이 변경을 취소하시겠습니까?
+Your salary keeps going to {0}. You can request a change again later.,급여는 계속 {0}(으)로 지급됩니다. 나중에 다시 변경을 요청할 수 있습니다.
+You can add your bank details again later.,나중에 은행 정보를 다시 등록할 수 있습니다.
+Keep request,요청 유지
+Cancel change,변경 취소
+Approve this change?,이 변경을 승인하시겠습니까?
+Salary goes to {0} from the next payroll.,다음 급여부터 {0}(으)로 지급됩니다.
+Not yet,나중에
+Reject this change?,이 변경을 거부하시겠습니까?
+Salary keeps going to {0}.,급여는 계속 {0}(으)로 지급됩니다.
+The employee can send their bank details again.,직원이 은행 정보를 다시 보낼 수 있습니다.
+Add bank details,은행 정보 추가
+Request change,변경 요청
+Your salary is paid into this account. A change needs HR's approval.,급여가 이 계좌로 지급됩니다. 변경하려면 인사팀 승인이 필요합니다.
+Salary is paid into this account.,급여가 이 계좌로 지급됩니다.
+New account,새 계좌
+Account change,계좌 변경
+Fix what HR asked for and request the change again.,인사팀이 요청한 내용을 고친 뒤 다시 변경을 요청하세요.
+In review,검토 중
+Enter a whole number,정수를 입력하세요
+Enter a phone number of 7 to 15 digits,7~15자리 전화번호를 입력하세요
+On file,등록됨
+Expires {0},{0} 만료
+Due {0},{0}까지 제출
+Replace for them,대신 교체
+Upload for them,대신 업로드
+Ask for it again,다시 요청
+Expires on,만료일
+"Say what is wrong, so they can fix it",고칠 수 있도록 잘못된 점을 적어 주세요
+Ask for a document,서류 요청
+Add a document,서류 추가
+More for {0},{0} 더보기
+No documents yet,아직 서류가 없습니다
+PDF or image. A document you upload for them counts as on file at once.,PDF 또는 이미지 파일입니다. 대신 업로드한 서류는 바로 등록됩니다.
+PDF or image. HR checks each upload before it counts as on file.,PDF 또는 이미지 파일입니다. 인사팀이 확인하면 등록됩니다.
+Remove {0}?,{0}을(를) 삭제하시겠습니까?
+"It comes off their record, with the file they gave.",제출한 파일과 함께 직원 기록에서 삭제됩니다.
+Your upload is taken back before HR checks it.,인사팀이 확인하기 전에 업로드를 취소합니다.
+Keep,유지
+Ask for {0},{0} 요청
+Review {0},{0} 검토
+What is wrong with it?,무엇이 잘못되었습니까?
+1 year at {0},{0} 근속 1년
+{0} years at {1},{1} 근속 {0}년
+1 month at {0},{0} 근속 1개월
+{0} months at {1},{1} 근속 {0}개월
+Joined {0} recently,최근 {0} 입사
+1 direct report,직속 부하 1명
+{0} direct reports,직속 부하 {0}명
+Email copied,이메일을 복사했습니다
+Manages,관리 인원
+Copy email,이메일 복사
+Hide mobile,휴대폰 번호 숨기기
+Show mobile,휴대폰 번호 보기
+Birthday,생일
+Currently,요즘 하는 일
+Ask me about,저에게 물어보세요
+Photos,사진
+Things I wrote,제가 쓴 글
+About me,자기소개
+"Where you worked before, what you care about, life outside work.","이전 직장, 관심사, 일 외의 생활을 적어 보세요."
+How I like to work,제가 일하는 방식
+"Focus hours, how you prefer feedback, the best way to reach you.","집중 시간, 선호하는 피드백 방식, 연락하기 좋은 방법을 적어 보세요."
+"What you are working on, reading or learning.","지금 하는 일, 읽는 책, 배우는 것을 적어 보세요."
+"One line about you, at the top of your profile",프로필 맨 위에 표시할 한 줄 소개
+Add a line about you,한 줄 소개 추가
+Edit bio,소개 수정
+{0} has not written anything here yet.,{0} 님이 아직 작성한 내용이 없습니다.
+Read more,더 보기
+Ideas for your profile,프로필에 넣을 만한 내용
+"e.g. payroll, Figma, chess","예: 급여, Figma, 체스"
+section,섹션
+Add a topic,주제 추가
+Link {0} title,링크 {0} 제목
+Link {0} URL,링크 {0} URL
+Remove link,링크 삭제
+Add link,링크 추가
+Remove photo,사진 삭제
+Caption,설명
+Add photo,사진 추가
+Move up,위로 이동
+Move down,아래로 이동
+Open Employee record,직원 문서 열기
+Bank account,은행 계좌
+Public profile,공개 프로필
+Everyone at {0},{0} 전체 공개
+Contact and emergency,연락처 및 비상 연락처
+1 open request,처리 중인 요청 1건
+Salary account,급여 계좌
+{0} due,제출할 서류 {0}건
+Nothing due,제출할 서류 없음
+{0} assigned,{0}개 지급됨
+None assigned,지급된 자산 없음
+Job details,직무 정보
+Date of birth,생년월일
+Blood group,혈액형
+Marital status,혼인 여부
+Personal email,개인 이메일
+Current address,현재 주소
+Permanent address,주민등록 주소
+Same as current address,현재 주소와 동일
+Joined,입사일
+Holiday list,휴일 목록
+Notice period,퇴사 통보 기간
+Remove cover,커버 이미지 삭제
+Change cover,커버 이미지 변경
+Profile sections,프로필 섹션
+Only you and HR,본인과 인사팀만
+Only {0} and HR,{0} 님과 인사팀만
+Everyone at {0} sees this,{0} 전체에 공개됩니다
+Only you and HR see this,본인과 인사팀만 볼 수 있습니다
+Only {0} and HR see this,{0} 님과 인사팀만 볼 수 있습니다
+Personal details,인적 사항
+No emergency contact yet,비상 연락처가 아직 없습니다
+"Kept by HR. To change something here, talk to your manager or HR.",인사팀이 관리하는 정보입니다. 변경하려면 상급자나 인사팀에 문의하세요.
+Upload failed,업로드 실패
+The file could not be uploaded,파일을 업로드하지 못했습니다
+"Org chart. Drag to move, plus and minus to zoom, 0 to fit.","조직도입니다. 끌어서 이동하고, +와 -로 확대·축소하며, 0으로 화면에 맞춥니다."
+Reset to 100%,100%로 되돌리기
+Fit to screen,화면에 맞추기
+All departments,모든 부서
+All offices,모든 사무실
+Celebrating,축하할 일
+New joiners,신규 입사자
+My team,내 팀
+No department,부서 없음
+1 person,1명
+{0} people,{0}명
+Birthday today,오늘 생일
+1 year today,오늘 근속 1년
+{0} years today,오늘 근속 {0}년
+"Search name, role or office","이름, 직책, 사무실 검색"
+New joiner,신규 입사자
+1 report,부하 직원 1명
+{0} reports,부하 직원 {0}명
+Open profile,프로필 열기
+Email {0},{0}에게 이메일 보내기
+Hide team,팀 숨기기
+Show team,팀 보기
+Hide the team of {0},{0} 님의 팀 숨기기
+Show the team of {0},{0} 님의 팀 보기
+Directory,직원 찾기
+Org chart,조직도
+Top to bottom,위에서 아래로
+Right to left,오른쪽에서 왼쪽으로
+Left to right,왼쪽에서 오른쪽으로
+This person is not in this chart,이 조직도에 없는 직원입니다
+"The chart could not be exported. Try again, or with fewer teams open.",조직도를 내보내지 못했습니다. 다시 시도하거나 펼친 팀을 줄여 주세요.
+No active employees in {0},{0}에 재직 중인 직원이 없습니다
+Your HR team has not shared the Organizational Chart with employees,인사팀이 직원에게 조직도를 공개하지 않았습니다
+No company found,회사를 찾을 수 없습니다
+Find a person,직원 찾기
+No one found,검색 결과가 없습니다
+Type a name,이름 입력
+Find me,내 위치 찾기
+Export as image,이미지로 내보내기
+Half day,반차
+On leave,휴가 중
+Back {0},{0} 복귀

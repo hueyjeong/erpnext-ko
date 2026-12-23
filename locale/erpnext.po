@@ -22285,12 +22285,12 @@ msgstr "직원 "
 #. Account'
 #: erpnext/accounts/doctype/journal_entry_account/journal_entry_account.json:192
 msgid "Employee Advance"
-msgstr "직원 선급금"
+msgstr "직원 가지급금"
 
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts.py:26
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts_with_account_number.py:37
 msgid "Employee Advances"
-msgstr "직원 선급금"
+msgstr "직원 가지급금"
 
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts.py:184
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts_with_account_number.py:322
@@ -27277,7 +27277,7 @@ msgstr "직원 또는 장소에 인계"
 
 #: erpnext/accounts/report/accounts_payable/accounts_payable.js:169
 msgid "Handle Employee Advances"
-msgstr "직원 선급금 처리"
+msgstr "직원 가지급금 처리"
 
 #: erpnext/setup/setup_wizard/operations/install_fixtures.py:231
 msgid "Hardware"
@@ -44398,7 +44398,7 @@ msgstr "결제가 업데이트되었습니다."
 #. Account'
 #: erpnext/accounts/doctype/journal_entry_account/journal_entry_account.json:192
 msgid "Payroll Entry"
-msgstr "급여 전표"
+msgstr "급여 일괄 처리"
 
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts.py:156
 #: erpnext/accounts/doctype/account/chart_of_accounts/verified/standard_chart_of_accounts_with_account_number.py:262
