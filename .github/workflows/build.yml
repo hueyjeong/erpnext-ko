@@ -47,6 +47,9 @@ jobs:
           fi
           [[ "$version" =~ ^v16\.[0-9]+\.[0-9]+$ ]] || { echo "::error::버전 형식 오류: $version"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          hrms=$(git ls-remote --tags https://github.com/frappe/hrms 'v16.*' | sed 's|.*refs/tags/||' | grep -E '^v16\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          [ -n "$hrms" ] || { echo "::error::급여 앱의 버전을 찾지 못했습니다."; exit 1; }
+          echo "hrms=$hrms" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_EVENT_NAME" = schedule ] && docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1; then
             echo "$version 은 이미 배포되어 있습니다."
           else
@@ -65,11 +68,13 @@ jobs:
         if: steps.v.outputs.build
         env:
           VERSION: ${{ steps.v.outputs.version }}
+          HRMS: ${{ steps.v.outputs.hrms }}
         run: |
           mkdir -p pot
           for app in frappe erpnext; do
             docker run --rm --entrypoint cat "frappe/erpnext:$VERSION" "apps/$app/$app/locale/main.pot" > "pot/$app.pot"
           done
+          curl -fsS --retry 3 "https://raw.githubusercontent.com/frappe/hrms/$HRMS/hrms/locale/main.pot" > pot/hrms.pot
           python3 tools/po.py sync
           python3 tools/po.py check
           python3 tools/po.py export todo work/todo 100000
@@ -78,7 +83,8 @@ jobs:
         if: steps.v.outputs.build
         env:
           VERSION: ${{ steps.v.outputs.version }}
-        run: docker build --build-arg "VERSION=$VERSION" -t "$IMAGE:$VERSION" -f Containerfile .
+          HRMS: ${{ steps.v.outputs.hrms }}
+        run: docker build --build-arg "VERSION=$VERSION" --build-arg "HRMS_VERSION=$HRMS" -t "$IMAGE:$VERSION" -f Containerfile .
 
       - name: 새 사이트로 시험
         if: steps.v.outputs.build

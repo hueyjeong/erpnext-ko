@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "autoname": "KOT-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "creation": "2026-12-24 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "column_break_1",
+  "payroll_date",
+  "remarks",
+  "hours_section",
+  "overtime_hours",
+  "night_hours",
+  "column_break_2",
+  "holiday_hours",
+  "holiday_over_hours",
+  "pay_section",
+  "manual_wage",
+  "hourly_wage",
+  "calculation",
+  "column_break_3",
+  "overtime_amount",
+  "night_amount",
+  "holiday_amount",
+  "total_amount",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "직원",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "직원 이름",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payroll_date",
+   "fieldtype": "Date",
+   "label": "급여 반영일",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "이 날짜가 들어 있는 급여명세서에 반영합니다."
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "근무 내용"
+  },
+  {
+   "fieldname": "hours_section",
+   "fieldtype": "Section Break",
+   "label": "근로시간"
+  },
+  {
+   "fieldname": "overtime_hours",
+   "fieldtype": "Float",
+   "label": "연장근로 (시간)",
+   "in_list_view": 1,
+   "description": "1일 8시간 또는 1주 40시간을 넘은 시간입니다."
+  },
+  {
+   "fieldname": "night_hours",
+   "fieldtype": "Float",
+   "label": "야간근로 (시간)",
+   "in_list_view": 1,
+   "description": "밤 10시부터 다음 날 오전 6시 사이에 일한 시간입니다. 연장·휴일근로와 겹치면 양쪽에 모두 적습니다."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_hours",
+   "fieldtype": "Float",
+   "label": "휴일근로 8시간 이내 (시간)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "holiday_over_hours",
+   "fieldtype": "Float",
+   "label": "휴일근로 8시간 초과 (시간)"
+  },
+  {
+   "fieldname": "pay_section",
+   "fieldtype": "Section Break",
+   "label": "수당"
+  },
+  {
+   "fieldname": "manual_wage",
+   "fieldtype": "Check",
+   "label": "통상시급 직접 입력"
+  },
+  {
+   "fieldname": "hourly_wage",
+   "fieldtype": "Currency",
+   "label": "통상시급",
+   "precision": "2",
+   "read_only_depends_on": "eval:!doc.manual_wage",
+   "mandatory_depends_on": "manual_wage",
+   "description": "저장할 때 통상임금을 월 산정 시간으로 나누고 원 단위로 올려 계산합니다."
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Small Text",
+   "label": "계산 방법",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overtime_amount",
+   "fieldtype": "Currency",
+   "label": "연장근로수당",
+   "read_only": 1
+  },
+  {
+   "fieldname": "night_amount",
+   "fieldtype": "Currency",
+   "label": "야간근로수당",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday_amount",
+   "fieldtype": "Currency",
+   "label": "휴일근로수당",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "합계",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "정정 전 문서",
+   "options": "Korea Overtime",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "is_submittable": 1,
+ "allow_import": 1,
+ "links": [
+  {
+   "link_doctype": "Additional Salary",
+   "link_fieldname": "ref_docname"
+  }
+ ],
+ "modified": "2026-12-24 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Overtime",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name"
+}

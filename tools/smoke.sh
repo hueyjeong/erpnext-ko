@@ -20,7 +20,7 @@ bench set-config -g db_host db
 bench set-config -gp db_port 3306
 for k in redis_cache redis_queue redis_socketio; do bench set-config -g $k redis://redis:6379; done
 bench new-site smoke --mariadb-user-host-login-scope='%' --admin-password=smoke \
-  --db-root-username=root --db-root-password=smoke --install-app erpnext --install-app erpnext_korea < /dev/null | tail -2
+  --db-root-username=root --db-root-password=smoke --install-app erpnext --install-app hrms --install-app erpnext_korea < /dev/null | tail -2
 fc-list :lang=ko | grep -q Nanum || { echo "한글 글꼴 없음"; exit 1; }
 cd sites
 cat > /tmp/check.py <<'PY'
@@ -72,7 +72,7 @@ assert frappe.utils.flt(2.5, 0) == 3, "사사오입이 아님"
 
 import unittest
 
-suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill", "erpnext_korea.tests.test_company"])
+suite = unittest.defaultTestLoader.loadTestsFromNames(["erpnext_korea.tests.test_tax_invoice", "erpnext_korea.tests.test_vat", "erpnext_korea.tests.test_collect", "erpnext_korea.tests.test_cash_receipt", "erpnext_korea.tests.test_alimtalk", "erpnext_korea.tests.test_barobill", "erpnext_korea.tests.test_company", "erpnext_korea.tests.test_payroll", "erpnext_korea.tests.test_severance", "erpnext_korea.tests.test_year_end"])
 assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
 print("smoke OK")
 PY

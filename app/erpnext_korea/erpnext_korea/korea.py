@@ -69,6 +69,10 @@ def setup_company(doc, method=None):
 	set_transfer_account(doc)
 	if doc.flags.in_insert:
 		set_party_accounts(doc)
+		if "hrms" in frappe.get_installed_apps():
+			from erpnext_korea.payroll import set_accounts
+
+			set_accounts(doc.name, doc)
 
 
 def set_transfer_account(doc):

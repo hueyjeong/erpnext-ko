@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:valid_from",
+ "creation": "2026-12-24 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "valid_from",
+  "note",
+  "pension_section",
+  "pension_rate",
+  "column_break_1",
+  "pension_min",
+  "pension_max",
+  "health_section",
+  "health_rate",
+  "care_rate",
+  "column_break_2",
+  "health_min",
+  "health_max",
+  "employment_section",
+  "employment_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "적용 시작일",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "참고"
+  },
+  {
+   "fieldname": "pension_section",
+   "fieldtype": "Section Break",
+   "label": "국민연금"
+  },
+  {
+   "fieldname": "pension_rate",
+   "fieldtype": "Percent",
+   "label": "직원 부담률 (%)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "description": "회사도 같은 금액을 부담합니다."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pension_min",
+   "fieldtype": "Currency",
+   "label": "기준소득월액 하한",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pension_max",
+   "fieldtype": "Currency",
+   "label": "기준소득월액 상한",
+   "reqd": 1
+  },
+  {
+   "fieldname": "health_section",
+   "fieldtype": "Section Break",
+   "label": "건강보험과 장기요양보험"
+  },
+  {
+   "fieldname": "health_rate",
+   "fieldtype": "Percent",
+   "label": "건강보험 직원 부담률 (%)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "care_rate",
+   "fieldtype": "Percent",
+   "label": "장기요양보험료율 (%, 소득 대비 전체)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "description": "건강보험료율과 같은 기준으로 고시된 값입니다. 예: 0.9448"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "health_min",
+   "fieldtype": "Currency",
+   "label": "건강보험료 하한 (직원 부담)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "health_max",
+   "fieldtype": "Currency",
+   "label": "건강보험료 상한 (직원 부담)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employment_section",
+   "fieldtype": "Section Break",
+   "label": "고용보험"
+  },
+  {
+   "fieldname": "employment_rate",
+   "fieldtype": "Percent",
+   "label": "실업급여 직원 부담률 (%)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "description": "고용안정 부담률과 산재보험료율은 회사마다 달라 회사 화면에서 입력합니다."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Insurance Rate",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "states": []
+}

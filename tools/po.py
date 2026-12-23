@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = {
     "F": ROOT / "locale/frappe.po",
     "E": ROOT / "locale/erpnext.po",
+    "H": ROOT / "locale/hrms.po",
 }
 KEEP = "#. ERPNext override of the Frappe translation"
 QUOTED = re.compile(r'^"(.*)"$', re.M)
@@ -112,7 +113,7 @@ def apply(paths):
             if not line.strip():
                 continue
             eid, sep, text = line.partition("\t")
-            if not sep or not re.fullmatch(r"[FE]\d+", eid) or not text.strip():
+            if not sep or not re.fullmatch(r"[FEH]\d+", eid) or not text.strip():
                 print(f"{p}:{no} 형식 오류: {line[:80]}")
                 bad += 1
                 continue

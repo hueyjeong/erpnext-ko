@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "relation",
+  "person_name",
+  "birth_date",
+  "birth_order",
+  "column_break_1",
+  "income_exceeded",
+  "no_deduction",
+  "disabled",
+  "severe_illness",
+  "cost_section",
+  "medical",
+  "medical_premature",
+  "medical_infertility",
+  "column_break_2",
+  "education_type",
+  "education"
+ ],
+ "fields": [
+  {
+   "fieldname": "relation",
+   "fieldtype": "Select",
+   "label": "관계",
+   "options": "본인\n배우자\n직계존속\n자녀\n손자녀\n형제자매\n위탁아동\n기초생활수급자",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "person_name",
+   "fieldtype": "Data",
+   "label": "이름",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "birth_date",
+   "fieldtype": "Date",
+   "label": "생년월일",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "birth_order",
+   "fieldtype": "Select",
+   "label": "올해 출산·입양",
+   "options": "\n첫째\n둘째\n셋째 이상",
+   "depends_on": "eval:doc.relation=='자녀'"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "income_exceeded",
+   "fieldtype": "Check",
+   "label": "소득금액 100만원 초과",
+   "description": "근로소득만 있으면 총급여 500만원 초과일 때 선택합니다."
+  },
+  {
+   "fieldname": "no_deduction",
+   "fieldtype": "Check",
+   "label": "기본공제 받지 않음",
+   "description": "다른 가족이 공제받을 때 선택합니다."
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "장애인"
+  },
+  {
+   "fieldname": "severe_illness",
+   "fieldtype": "Check",
+   "label": "건강보험 산정특례자"
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "지출"
+  },
+  {
+   "fieldname": "medical",
+   "fieldtype": "Currency",
+   "label": "의료비",
+   "description": "실손보험금을 뺀 금액입니다. 안경은 1명당 50만원, 산후조리원은 출산 1회당 200만원까지 넣습니다.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "medical_premature",
+   "fieldtype": "Currency",
+   "label": "미숙아·선천성이상아 의료비"
+  },
+  {
+   "fieldname": "medical_infertility",
+   "fieldtype": "Currency",
+   "label": "난임시술비"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "education_type",
+   "fieldtype": "Select",
+   "label": "교육비 구분",
+   "options": "\n취학 전 아동, 초·중·고등학생\n대학생\n장애인 특수교육",
+   "depends_on": "eval:doc.relation!='본인'"
+  },
+  {
+   "fieldname": "education",
+   "fieldtype": "Currency",
+   "label": "교육비",
+   "description": "공제 대상 금액입니다. 교복은 50만원, 체험학습비는 30만원까지 넣습니다.",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Year End Person",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": []
+}

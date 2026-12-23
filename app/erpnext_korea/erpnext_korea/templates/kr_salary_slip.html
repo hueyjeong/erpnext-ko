@@ -1,0 +1,54 @@
+{%- macro money(v) -%}{{ "{:,.0f}".format(v or 0) }}{%- endmacro -%}
+{%- set e = frappe.db.get_value("Employee", doc.employee, ["date_of_birth", "employee_number", "bank_name", "bank_ac_no"], as_dict=True) or {} -%}
+{%- set earnings = doc.earnings | rejectattr("do_not_include_in_total") | list -%}
+{%- set deductions = doc.deductions | rejectattr("do_not_include_in_total") | list -%}
+<style>
+.kr-slip { font-family: "NanumGothic", "Malgun Gothic", sans-serif; font-size: 10pt; color: #000; }
+.kr-slip h2 { text-align: center; font-size: 17pt; letter-spacing: 4px; margin: 0 0 4mm; }
+.kr-slip table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+.kr-slip th, .kr-slip td { border: 1px solid #333; padding: 1.6mm 2mm; }
+.kr-slip th { background: #f2f2f2; color: #000; font-weight: 600; text-align: center; }
+.kr-slip .num { text-align: right; white-space: nowrap; }
+.kr-slip .total td, .kr-slip .total th { font-weight: 700; }
+</style>
+<div class="kr-slip">
+	<h2>{{ frappe.utils.getdate(doc.end_date).strftime("%Y년 %m월") }} 임금명세서</h2>
+	<table>
+		<tr><th style="width:16%">회사</th><td style="width:34%">{{ doc.company | e }}</td><th style="width:16%">지급일</th><td>{{ doc.posting_date }}</td></tr>
+		<tr><th>성명</th><td>{{ doc.employee_name | e }}</td><th>사번</th><td>{{ (e.employee_number or doc.employee) | e }}</td></tr>
+		<tr><th>생년월일</th><td>{{ e.date_of_birth or "" }}</td><th>부서 / 직책</th><td>{{ [doc.department and frappe.db.get_value("Department", doc.department, "department_name"), doc.designation] | select | join(" / ") | e }}</td></tr>
+		<tr><th>임금 계산 기간</th><td>{{ doc.start_date }} ~ {{ doc.end_date }}</td><th>계산일수 / 근무일수</th><td>{{ "%g" | format(doc.payment_days or 0) }}일 / {{ "%g" | format(doc.total_working_days or 0) }}일</td></tr>
+	</table>
+	<table>
+		<tr><th colspan="2">지급 항목</th><th colspan="2">공제 항목</th></tr>
+		{%- for i in range([earnings | length, deductions | length] | max) %}
+		<tr>
+			<td style="width:28%">{{ _(earnings[i].salary_component) | e if i < earnings | length else "" }}</td>
+			<td class="num" style="width:22%">{{ money(earnings[i].amount) if i < earnings | length else "" }}</td>
+			<td style="width:28%">{{ _(deductions[i].salary_component) | e if i < deductions | length else "" }}</td>
+			<td class="num">{{ money(deductions[i].amount) if i < deductions | length else "" }}</td>
+		</tr>
+		{%- endfor %}
+		<tr class="total"><th>지급액 합계</th><td class="num">{{ money(doc.gross_pay) }}</td><th>공제액 합계</th><td class="num">{{ money(doc.total_deduction) }}</td></tr>
+		<tr class="total"><th colspan="3">실수령액</th><td class="num">{{ money(doc.net_pay) }}</td></tr>
+	</table>
+	{%- set prorated = earnings | selectattr("depends_on_payment_days") | list %}
+	{%- set hourly = doc.salary_slip_based_on_timesheet and doc.total_working_hours %}
+	{%- set notes = [doc.get("kr_overtime_note"), doc.get("kr_calculation_note")] | select | join("\n") %}
+	{%- if (prorated and doc.payment_days != doc.total_working_days) or hourly or notes %}
+	<table>
+		<tr><th style="width:28%">항목</th><th>계산 방법</th></tr>
+		{%- if doc.payment_days != doc.total_working_days %}
+		{%- for row in prorated %}
+		<tr><td>{{ _(row.salary_component) | e }}</td><td>{{ money(row.additional_amount if row.additional_salary else row.default_amount) }}원 × {{ "%g" | format(doc.payment_days) }}일 ÷ {{ "%g" | format(doc.total_working_days) }}일</td></tr>
+		{%- endfor %}
+		{%- endif %}
+		{%- if hourly %}
+		<tr><td>시간급</td><td>{{ "%g" | format(doc.total_working_hours) }}시간 × {{ money(doc.hour_rate) }}원</td></tr>
+		{%- endif %}
+		{%- if notes %}
+		<tr><td>연장·야간·휴일근로 등</td><td style="white-space:pre-line">{{ notes | e }}</td></tr>
+		{%- endif %}
+	</table>
+	{%- endif %}
+</div>

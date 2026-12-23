@@ -6,6 +6,7 @@ app_license = "GPL-3.0"
 required_apps = ["erpnext"]
 
 after_install = "erpnext_korea.install.after_install"
+after_app_install = "erpnext_korea.payroll.setup"
 after_migrate = "erpnext_korea.install.create_fields"
 
 extend_bootinfo = "erpnext_korea.korea.add_boot_info"
@@ -39,6 +40,7 @@ doc_events = {
 		"on_cancel": "erpnext_korea.card.on_cancel_journal_entry",
 	},
 	"Bank Account": {"on_update": "erpnext_korea.collect.reset_bank_cursor"},
+	"Salary Slip": {"validate": "erpnext_korea.payroll.validate_slip"},
 }
 scheduler_events = {
 	"cron": {"30 8 * * *": ["erpnext_korea.card.collect_all"]},
@@ -52,6 +54,8 @@ scheduler_events = {
 override_doctype_class = {"Notification": "erpnext_korea.alimtalk.KoreaNotification"}
 regional_overrides = {
 	"Korea, Republic of": {
+		"hrms.payroll.doctype.salary_slip.salary_slip.apply_regional_deductions": "erpnext_korea.payroll.add_deductions",
+		"hrms.payroll.doctype.salary_slip.salary_slip.apply_regional_employer_contributions": "erpnext_korea.payroll.add_employer_contributions",
 		"erpnext.accounts.doctype.purchase_invoice.purchase_invoice.make_regional_gl_entries": "erpnext_korea.vat.expense_nondeductible_vat"
 	}
 }

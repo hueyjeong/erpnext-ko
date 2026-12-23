@@ -1,0 +1,311 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "column_break_1",
+  "start_date",
+  "last_day",
+  "posting_date",
+  "service_days",
+  "wage_section",
+  "wages",
+  "average_section",
+  "annual_bonus",
+  "annual_leave_pay",
+  "column_break_2",
+  "average_days",
+  "average_daily_wage",
+  "ordinary_daily_wage",
+  "result_section",
+  "severance_pay",
+  "tax_years",
+  "total_tax",
+  "irp_amount",
+  "no_irp",
+  "column_break_3",
+  "deferred_tax",
+  "income_tax",
+  "local_tax",
+  "net_pay",
+  "accounting_section",
+  "expense_account",
+  "cost_center",
+  "column_break_4",
+  "journal_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "직원",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "직원 이름",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "입사일 (중간정산했으면 그다음 날)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_day",
+   "fieldtype": "Date",
+   "label": "마지막 근무일",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "지급일",
+   "reqd": 1,
+   "default": "Today",
+   "description": "퇴직일부터 14일 안에 지급해야 합니다."
+  },
+  {
+   "fieldname": "service_days",
+   "fieldtype": "Int",
+   "label": "재직일수",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wage_section",
+   "fieldtype": "Section Break",
+   "label": "평균임금 (퇴직 전 3개월)"
+  },
+  {
+   "fieldname": "wages",
+   "fieldtype": "Table",
+   "label": "임금",
+   "options": "Korea Severance Wage",
+   "description": "비워 두고 저장하면 급여명세서에서 불러옵니다. 상여금과 연차수당은 아래에 따로 입력합니다."
+  },
+  {
+   "fieldname": "average_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "annual_bonus",
+   "fieldtype": "Currency",
+   "label": "퇴직 전 12개월의 상여금",
+   "description": "비워 두면 급여명세서에서 불러옵니다. 3개월분(12분의 3)을 더합니다."
+  },
+  {
+   "fieldname": "annual_leave_pay",
+   "fieldtype": "Currency",
+   "label": "전년도분 미사용 연차수당",
+   "description": "퇴직하기 전해에 발생해 받은 수당입니다. 3개월분(12분의 3)을 더합니다. 퇴직하면서 새로 받는 수당은 넣지 않습니다."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_days",
+   "fieldtype": "Int",
+   "label": "산정기간 일수",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_daily_wage",
+   "fieldtype": "Currency",
+   "label": "1일 평균임금",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "ordinary_daily_wage",
+   "fieldtype": "Currency",
+   "label": "1일 통상임금",
+   "precision": "2",
+   "description": "비워 두면 급여 체계에서 계산합니다. 평균임금보다 크면 이 금액으로 퇴직금을 계산합니다."
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "퇴직금과 세금"
+  },
+  {
+   "fieldname": "severance_pay",
+   "fieldtype": "Currency",
+   "label": "퇴직금",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_years",
+   "fieldtype": "Int",
+   "label": "세법상 근속연수",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_tax",
+   "fieldtype": "Currency",
+   "label": "퇴직소득세 (산출세액)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "irp_amount",
+   "fieldtype": "Currency",
+   "label": "IRP 입금액",
+   "description": "비워 두면 전액 IRP로 입금하는 것으로 봅니다. 만 55세 이상이거나 퇴직금이 300만원 이하면 0원으로 시작합니다."
+  },
+  {
+   "fieldname": "no_irp",
+   "fieldtype": "Check",
+   "label": "IRP로 입금하지 않음"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deferred_tax",
+   "fieldtype": "Currency",
+   "label": "이연 퇴직소득세",
+   "read_only": 1,
+   "description": "IRP로 입금한 금액의 세금은 나중에 찾을 때 냅니다."
+  },
+  {
+   "fieldname": "income_tax",
+   "fieldtype": "Currency",
+   "label": "원천징수할 소득세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "local_tax",
+   "fieldtype": "Currency",
+   "label": "원천징수할 지방소득세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_pay",
+   "fieldtype": "Currency",
+   "label": "실지급액",
+   "read_only": 1,
+   "description": "IRP 입금액을 포함합니다."
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "회계"
+  },
+  {
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "퇴직금 계정",
+   "options": "Account",
+   "description": "충당부채를 쌓아 두었으면 퇴직급여충당부채를 고릅니다."
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "코스트 센터",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "전표",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "정정 전 문서",
+   "options": "Korea Severance Pay",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Severance Pay",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KSP-.YYYY.-.####",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1,
+ "title_field": "employee_name",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

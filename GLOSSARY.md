@@ -191,3 +191,41 @@
 | Knowledge source / Embedding | 지식 소스 / 임베딩 | Memory (AI) | 메모리 |
 | Conversation / Chat / Thread | 대화 / 채팅 / 스레드 | Island (화면 구성요소) | Island |
 | Mailbox / Inbox | 메일함 / 받은 메일함 | App password | 앱 비밀번호 |
+
+## 인사와 급여
+| 원문 | 번역 | 참고 |
+|---|---|---|
+| Employee / Employee Checkin | 직원 / 출퇴근 기록 | Check-in 출근, Check-out 퇴근 |
+| Attendance / Attendance Request | 근태 / 근태 정정 신청 | Present 출근, Absent 결근, Half Day 반일, Work From Home 재택근무, On Leave 휴가 |
+| Leave / Leave Type / Leave Application | 휴가 / 휴가 유형 / 휴가 신청서 | Leaves 휴가 일수 |
+| Leave Allocation / Leave Policy / Leave Period | 휴가 부여 / 휴가 정책 / 휴가 기간 | Allocated 부여됨 |
+| Leave Encashment / Compensatory Leave Request | 미사용 휴가 수당 / 대체 휴가 신청 | Encash 수당 지급 |
+| Leave Without Pay (LWP) / Leave Block List | 무급 휴가 / 휴가 제한일 | Loss of Pay도 무급 휴가 |
+| Carry Forward / Earned Leave | 이월 / 발생 휴가 | |
+| Holiday List / Weekly Off | 휴일 목록 / 주휴일 | |
+| Shift / Shift Type / Shift Assignment / Shift Request | 근무조 / 근무 유형 / 근무 배정 / 근무 변경 신청 | Shift Schedule 근무 일정, Roster 근무표 |
+| Overtime / Overtime Slip / Overtime Type | 초과근무 / 초과근무 내역서 / 초과근무 유형 | |
+| Payroll / Payroll Entry / Payroll Period | 급여 / 급여 일괄 처리 / 급여 기준연도 | Payroll Date 급여 기준일, Payroll Frequency 급여 주기 |
+| Salary Slip | 급여명세서 | |
+| Salary Structure / Salary Structure Assignment | 급여 체계 / 급여 체계 배정 | |
+| Salary Component / Additional Salary | 급여 항목 / 추가 급여 | |
+| Earning / Deduction | 지급 항목 / 공제 항목 | |
+| Gross Pay / Total Deduction / Net Pay | 지급 합계 / 공제 합계 / 실수령액 | Base 기본급, Variable 변동급 |
+| Working Days / Payment Days | 근무일수 / 급여 계산일수 | |
+| Income Tax Slab / Tax Exemption | 소득세 구간 / 소득 공제 | Exemption Declaration 공제 신고, Proof 증빙 |
+| Arrear / Payroll Correction / Salary Withholding | 소급 급여 / 급여 정정 / 급여 지급 보류 | |
+| Gratuity / Retention Bonus / Incentive | 퇴직금 / 근속 상여금 / 성과급 | |
+| Benefit / Flexible Benefits | 복리후생 / 선택적 복리후생 | |
+| Bank Entry / Accrual | 은행 전표 / 미지급 급여 계상 | |
+| Expense Claim / Expense Claim Type | 경비 청구서 / 경비 유형 | Sanctioned Amount 승인 금액, Claimed 청구 금액 |
+| Employee Advance / Travel Request / Itinerary | 직원 가지급금 / 출장 신청서 / 일정 | |
+| Appraisal / Appraisal Cycle / Goal / KRA | 인사 평가 / 평가 주기 / 목표 / 핵심 성과 영역 | Self Appraisal 자기 평가 |
+| Job Opening / Job Applicant / Job Offer | 채용 공고 / 지원자 / 채용 제안서 | Job Requisition 채용 요청, Staffing Plan 인력 계획 |
+| Interview / Interview Round / Interviewer | 면접 / 면접 단계 / 면접관 | |
+| Onboarding / Separation / Exit Interview | 입사 절차 / 퇴사 절차 / 퇴사 면담 | |
+| Date of Joining / Relieving Date | 입사일 / 퇴사일 | |
+| Full and Final Statement / Settlement | 퇴직 정산서 / 퇴직 정산 | |
+| Promotion / Transfer / Grievance / Training | 승진 / 인사이동 / 고충 처리 / 교육 | |
+| Employee Referral / Skill Map | 직원 추천 / 보유 기술 | |
+| Reports To / Approver | 상급자 / 승인자 | Leave Approver 휴가 승인자 |
+| Vehicle Log / Daily Work Summary | 차량 운행 일지 / 일일 업무 보고 | |

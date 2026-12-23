@@ -4,3 +4,4 @@
 erpnext_korea.patches.choose_services
 erpnext_korea.patches.add_financial_reports
 erpnext_korea.patches.translate_names
+erpnext_korea.patches.add_payroll

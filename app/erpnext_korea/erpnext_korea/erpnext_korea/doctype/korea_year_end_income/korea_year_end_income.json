@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "kind",
+  "workplace",
+  "tax_id",
+  "from_date",
+  "to_date",
+  "column_break_1",
+  "gross",
+  "nontaxable",
+  "pension",
+  "health_insurance",
+  "employment_insurance",
+  "income_tax",
+  "local_tax"
+ ],
+ "fields": [
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "구분",
+   "options": "종전 근무지\n이 회사 (급여명세서 없음)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Data",
+   "label": "근무처",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "사업자등록번호"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "시작일"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "종료일"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross",
+   "fieldtype": "Currency",
+   "label": "총급여 (과세)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nontaxable",
+   "fieldtype": "Currency",
+   "label": "비과세 (신고 대상)"
+  },
+  {
+   "fieldname": "pension",
+   "fieldtype": "Currency",
+   "label": "국민연금"
+  },
+  {
+   "fieldname": "health_insurance",
+   "fieldtype": "Currency",
+   "label": "건강보험·장기요양"
+  },
+  {
+   "fieldname": "employment_insurance",
+   "fieldtype": "Currency",
+   "label": "고용보험"
+  },
+  {
+   "fieldname": "income_tax",
+   "fieldtype": "Currency",
+   "label": "소득세",
+   "description": "종전 근무지는 원천징수영수증의 결정세액을 넣습니다.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "local_tax",
+   "fieldtype": "Currency",
+   "label": "지방소득세"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Year End Income",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": []
+}

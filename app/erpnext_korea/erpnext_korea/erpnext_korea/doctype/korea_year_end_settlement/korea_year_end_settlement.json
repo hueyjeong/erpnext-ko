@@ -1,0 +1,647 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "column_break_1",
+  "year",
+  "settlement_type",
+  "payroll_date",
+  "income_section",
+  "slip_months",
+  "own_gross",
+  "own_nontaxable",
+  "column_break_2",
+  "own_income_tax",
+  "own_local_tax",
+  "incomes_section",
+  "incomes",
+  "people_section",
+  "people",
+  "personal_section",
+  "woman_deduction",
+  "column_break_3",
+  "single_parent",
+  "column_break_4",
+  "married",
+  "deduction_section",
+  "card_credit",
+  "card_debit",
+  "card_culture",
+  "card_market",
+  "card_transit",
+  "column_break_5",
+  "rent_loan",
+  "mortgage_interest",
+  "mortgage_limit",
+  "housing_savings",
+  "column_break_6",
+  "small_business_fund",
+  "personal_pension",
+  "employee_stock",
+  "growth_fund",
+  "other_income_deduction",
+  "credit_section",
+  "insurance",
+  "insurance_disabled",
+  "pension_savings",
+  "retirement_pension",
+  "isa_transfer",
+  "monthly_rent",
+  "column_break_7",
+  "donation_political",
+  "donation_hometown",
+  "donation_hometown_disaster",
+  "donation_special",
+  "donation_stock_union",
+  "donation_general",
+  "donation_religious",
+  "column_break_8",
+  "sme_rate",
+  "sme_pay",
+  "other_tax_credit",
+  "result_section",
+  "gross",
+  "earned_income",
+  "personal_deduction",
+  "pension_deduction",
+  "other_deduction",
+  "tax_base",
+  "calculated_tax",
+  "column_break_9",
+  "sme_reduction",
+  "earned_credit",
+  "marriage_credit",
+  "child_credit",
+  "pension_credit",
+  "insurance_credit",
+  "medical_credit",
+  "education_credit",
+  "donation_credit",
+  "rent_credit",
+  "standard_credit",
+  "other_credit",
+  "column_break_10",
+  "final_tax",
+  "final_local_tax",
+  "paid_tax",
+  "paid_local_tax",
+  "due_tax",
+  "due_local_tax",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "직원",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "직원 이름",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "회사",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "귀속연도",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "settlement_type",
+   "fieldtype": "Select",
+   "label": "구분",
+   "options": "계속 근로\n중도 퇴사",
+   "default": "계속 근로",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payroll_date",
+   "fieldtype": "Date",
+   "label": "급여 반영일",
+   "reqd": 1,
+   "description": "이 날짜가 들어 있는 급여명세서에 더 내거나 돌려받을 세금을 넣습니다. 계속 근로자는 다음 해 2월 급여입니다."
+  },
+  {
+   "fieldname": "income_section",
+   "fieldtype": "Section Break",
+   "label": "소득과 이미 낸 세금"
+  },
+  {
+   "fieldname": "slip_months",
+   "fieldtype": "Int",
+   "label": "급여명세서가 있는 달 수",
+   "read_only": 1
+  },
+  {
+   "fieldname": "own_gross",
+   "fieldtype": "Currency",
+   "label": "이 회사 총급여",
+   "read_only": 1
+  },
+  {
+   "fieldname": "own_nontaxable",
+   "fieldtype": "Currency",
+   "label": "비과세 (신고 대상)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "own_income_tax",
+   "fieldtype": "Currency",
+   "label": "이미 뗀 소득세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "own_local_tax",
+   "fieldtype": "Currency",
+   "label": "이미 뗀 지방소득세",
+   "read_only": 1
+  },
+  {
+   "fieldname": "incomes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "incomes",
+   "fieldtype": "Table",
+   "label": "종전 근무지와 급여명세서가 없는 기간",
+   "options": "Korea Year End Income"
+  },
+  {
+   "fieldname": "people_section",
+   "fieldtype": "Section Break",
+   "label": "본인과 부양가족"
+  },
+  {
+   "fieldname": "people",
+   "fieldtype": "Table",
+   "label": "가족",
+   "options": "Korea Year End Person",
+   "description": "본인은 저장할 때 자동으로 추가됩니다."
+  },
+  {
+   "fieldname": "personal_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "woman_deduction",
+   "fieldtype": "Check",
+   "label": "부녀자 공제",
+   "description": "종합소득금액 3,000만원 이하인 여성으로, 배우자가 있거나 부양가족이 있는 세대주일 때 선택합니다."
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "single_parent",
+   "fieldtype": "Check",
+   "label": "한부모 공제",
+   "description": "배우자 없이 자녀를 부양할 때 선택합니다. 부녀자 공제보다 먼저 적용합니다."
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "married",
+   "fieldtype": "Check",
+   "label": "혼인세액공제",
+   "description": "올해 혼인신고를 했고 이 공제를 처음 받을 때 선택합니다. 2026년 신고분까지 적용합니다."
+  },
+  {
+   "fieldname": "deduction_section",
+   "fieldtype": "Section Break",
+   "label": "소득공제 자료",
+   "description": "간소화 자료의 지출 금액을 그대로 넣으면 한도와 공제율은 자동으로 계산합니다."
+  },
+  {
+   "fieldname": "card_credit",
+   "fieldtype": "Currency",
+   "label": "신용카드",
+   "description": "전통시장, 대중교통, 문화체육 사용분을 뺀 금액입니다."
+  },
+  {
+   "fieldname": "card_debit",
+   "fieldtype": "Currency",
+   "label": "체크카드·현금영수증",
+   "description": "전통시장, 대중교통, 문화체육 사용분을 뺀 금액입니다."
+  },
+  {
+   "fieldname": "card_culture",
+   "fieldtype": "Currency",
+   "label": "문화체육 (도서, 공연, 체육시설 등)"
+  },
+  {
+   "fieldname": "card_market",
+   "fieldtype": "Currency",
+   "label": "전통시장"
+  },
+  {
+   "fieldname": "card_transit",
+   "fieldtype": "Currency",
+   "label": "대중교통"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rent_loan",
+   "fieldtype": "Currency",
+   "label": "주택임차차입금 원리금 상환액"
+  },
+  {
+   "fieldname": "mortgage_interest",
+   "fieldtype": "Currency",
+   "label": "장기주택저당차입금 이자 상환액"
+  },
+  {
+   "fieldname": "mortgage_limit",
+   "fieldtype": "Select",
+   "label": "이자 상환액 공제 한도 (원)",
+   "options": "\n6000000\n8000000\n10000000\n15000000\n18000000\n20000000",
+   "depends_on": "mortgage_interest",
+   "mandatory_depends_on": "mortgage_interest",
+   "description": "상환기간 15년 이상: 고정금리이면서 비거치식 2,000만원, 둘 중 하나 1,800만원, 그 밖 800만원. 10년 이상 15년 미만: 고정금리 또는 비거치식 600만원. 1,000만원과 1,500만원은 2011년 이전 차입분입니다."
+  },
+  {
+   "fieldname": "housing_savings",
+   "fieldtype": "Currency",
+   "label": "주택마련저축"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "small_business_fund",
+   "fieldtype": "Currency",
+   "label": "노란우산공제",
+   "description": "총급여 8,000만원 이하인 법인 대표자만 해당합니다."
+  },
+  {
+   "fieldname": "personal_pension",
+   "fieldtype": "Currency",
+   "label": "개인연금저축 (2000년 이전 가입)"
+  },
+  {
+   "fieldname": "employee_stock",
+   "fieldtype": "Currency",
+   "label": "우리사주조합 출연금"
+  },
+  {
+   "fieldname": "growth_fund",
+   "fieldtype": "Currency",
+   "label": "국민성장집합투자증권저축"
+  },
+  {
+   "fieldname": "other_income_deduction",
+   "fieldtype": "Currency",
+   "label": "그 밖의 소득공제",
+   "description": "투자조합 출자처럼 이 화면에 없는 공제입니다. 직접 계산한 공제액을 넣습니다."
+  },
+  {
+   "fieldname": "credit_section",
+   "fieldtype": "Section Break",
+   "label": "세액공제 자료"
+  },
+  {
+   "fieldname": "insurance",
+   "fieldtype": "Currency",
+   "label": "보장성보험료"
+  },
+  {
+   "fieldname": "insurance_disabled",
+   "fieldtype": "Currency",
+   "label": "장애인전용 보장성보험료"
+  },
+  {
+   "fieldname": "pension_savings",
+   "fieldtype": "Currency",
+   "label": "연금저축"
+  },
+  {
+   "fieldname": "retirement_pension",
+   "fieldtype": "Currency",
+   "label": "퇴직연금 (본인 납입)"
+  },
+  {
+   "fieldname": "isa_transfer",
+   "fieldtype": "Currency",
+   "label": "ISA 만기 연금계좌 납입액"
+  },
+  {
+   "fieldname": "monthly_rent",
+   "fieldtype": "Currency",
+   "label": "월세액"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "donation_political",
+   "fieldtype": "Currency",
+   "label": "정치자금 기부금"
+  },
+  {
+   "fieldname": "donation_hometown",
+   "fieldtype": "Currency",
+   "label": "고향사랑 기부금"
+  },
+  {
+   "fieldname": "donation_hometown_disaster",
+   "fieldtype": "Currency",
+   "label": "고향사랑 기부금 (특별재난지역)"
+  },
+  {
+   "fieldname": "donation_special",
+   "fieldtype": "Currency",
+   "label": "특례기부금"
+  },
+  {
+   "fieldname": "donation_stock_union",
+   "fieldtype": "Currency",
+   "label": "우리사주조합 기부금"
+  },
+  {
+   "fieldname": "donation_general",
+   "fieldtype": "Currency",
+   "label": "일반기부금 (종교단체 외)"
+  },
+  {
+   "fieldname": "donation_religious",
+   "fieldtype": "Currency",
+   "label": "일반기부금 (종교단체)"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sme_rate",
+   "fieldtype": "Select",
+   "label": "중소기업 취업자 감면율 (%)",
+   "options": "\n70\n90"
+  },
+  {
+   "fieldname": "sme_pay",
+   "fieldtype": "Currency",
+   "label": "감면 대상 총급여",
+   "depends_on": "sme_rate",
+   "mandatory_depends_on": "sme_rate"
+  },
+  {
+   "fieldname": "other_tax_credit",
+   "fieldtype": "Currency",
+   "label": "그 밖의 세액공제",
+   "description": "이월 기부금, 외국납부세액처럼 이 화면에 없는 공제입니다. 직접 계산한 공제액을 넣습니다."
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "계산 결과"
+  },
+  {
+   "fieldname": "gross",
+   "fieldtype": "Currency",
+   "label": "총급여",
+   "read_only": 1
+  },
+  {
+   "fieldname": "earned_income",
+   "fieldtype": "Currency",
+   "label": "근로소득금액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "personal_deduction",
+   "fieldtype": "Currency",
+   "label": "인적공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pension_deduction",
+   "fieldtype": "Currency",
+   "label": "연금보험료공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_deduction",
+   "fieldtype": "Currency",
+   "label": "특별소득공제와 그 밖의 소득공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_base",
+   "fieldtype": "Currency",
+   "label": "과세표준",
+   "read_only": 1
+  },
+  {
+   "fieldname": "calculated_tax",
+   "fieldtype": "Currency",
+   "label": "산출세액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sme_reduction",
+   "fieldtype": "Currency",
+   "label": "중소기업 취업자 감면",
+   "read_only": 1
+  },
+  {
+   "fieldname": "earned_credit",
+   "fieldtype": "Currency",
+   "label": "근로소득세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marriage_credit",
+   "fieldtype": "Currency",
+   "label": "혼인세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "child_credit",
+   "fieldtype": "Currency",
+   "label": "자녀세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pension_credit",
+   "fieldtype": "Currency",
+   "label": "연금계좌세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "insurance_credit",
+   "fieldtype": "Currency",
+   "label": "보험료세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "medical_credit",
+   "fieldtype": "Currency",
+   "label": "의료비세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "education_credit",
+   "fieldtype": "Currency",
+   "label": "교육비세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "donation_credit",
+   "fieldtype": "Currency",
+   "label": "기부금세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rent_credit",
+   "fieldtype": "Currency",
+   "label": "월세액세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "standard_credit",
+   "fieldtype": "Currency",
+   "label": "표준세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_credit",
+   "fieldtype": "Currency",
+   "label": "그 밖의 세액공제",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "final_tax",
+   "fieldtype": "Currency",
+   "label": "결정세액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_local_tax",
+   "fieldtype": "Currency",
+   "label": "결정세액 (지방소득세)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_tax",
+   "fieldtype": "Currency",
+   "label": "기납부세액",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_local_tax",
+   "fieldtype": "Currency",
+   "label": "기납부세액 (지방소득세)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_tax",
+   "fieldtype": "Currency",
+   "label": "차감징수세액",
+   "read_only": 1,
+   "description": "음수는 직원에게 돌려줄 금액입니다.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_local_tax",
+   "fieldtype": "Currency",
+   "label": "차감징수세액 (지방소득세)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "정정 전 문서",
+   "options": "Korea Year End Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERPNext Korea",
+ "name": "Korea Year End Settlement",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KYE-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1,
+ "title_field": "employee_name",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}
